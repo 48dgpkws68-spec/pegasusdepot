@@ -1043,6 +1043,64 @@ def page_post(a):
     h = head(f'{a.get("meta_title") or a["title"]} · Pegasus Depot', a.get('meta') or a['excerpt'], depth, blog_image(a), f'blog/{a["slug"]}.html', og_type='article', extra_meta=f'<meta property="article:published_time" content="{a["date"]}"><meta property="article:modified_time" content="{a.get("modified") or a["date"]}"><meta name="author" content="{AUTHOR}">')
     return h + header(depth) + ''.join(jsonld(x) for x in ld) + body + footer(depth)
 
+def de_money(n):
+    return f'{n:,.2f}'.replace(',', '\x00').replace('.', ',').replace('\x00', '.') + ' €'
+
+def page_de_lemans():
+    """Duitse landingspagina voor de bestseller (directeur 29 nov 2026, #19a). Alleen feiten uit catalog.json; prijzen en verzendtarief worden uitgelezen, niet overgetypt."""
+    t = P['le-mans']; r = '../'; slug = 'de/dachluefter-le-mans.html'
+    zone = next(z for z in BRAND['shipping']['zones'] if 'Germany' in z['countries'])
+    ship = de_money(zone['price'])
+    LBL = {'02-2200': '12V · Weiß', '02-2200-ZW': '12V · Schwarz', '02-2300': '24V · Weiß', '02-2300-ZW': '24V · Schwarz', '02-2900': 'Ohne Motor · Weiß'}
+    vs = [v for v in t['variants'] if v['sku'] in LBL and v.get('price') is not None and buyable(v)]
+    motor = [v for v in vs if v['sku'] != '02-2900']; pmin = min(v['price'] for v in motor)
+    rows = ''.join(f'<tr><th>{LBL[v["sku"]]}<br><small style="font-weight:400;color:var(--text-2)">Art.-Nr. {v["sku"]}</small></th><td><b>{de_money(v["price"])}</b> inkl. MwSt.<br><small style="color:var(--text-2)">{de_money(ex_price(v))} netto</small></td><td style="text-align:right"><button class="btn {"btn-dark" if i == 0 else "btn-ghost"}" data-add-sku="{v["sku"]}" data-product="le-mans" data-umami-event="koopknop-klik" data-umami-event-plek="de-lemans" data-umami-event-sku="{v["sku"]}">In den Warenkorb</button></td></tr>' for i, v in enumerate(vs))
+    specs = [('Luftleistung', '850 m³/h'), ('Funktion', 'Saugen und Blasen (umkehrbar)'), ('Spannung', '12V oder 24V DC'), ('Leistung', '80 W (ca. 6 A bei 12V)'), ('Nenndrehzahl', '2600 U/min'), ('Geräusch', '52 dB(A) bei voller Drehzahl'),
+             ('Dachausschnitt', 'Ø 230 mm (Außenring Ø 245 mm)'), ('Außenmaße', '385 x 312 mm, 64 mm hoch'), ('Gewicht', '1,3 kg'), ('Material', 'Dachring aus ABS, Haube aus PA6'), ('Farben', 'Weiß RAL 9010 oder Schwarz RAL 9005'), ('Prüfung', 'EMV-geprüfter Motor, Prüfbericht verfügbar')]
+    faq = [("12V oder 24V: welche Spannung brauche ich?", "12V für Pkw, Kastenwagen und die meisten Wohnmobile, 24V für Lkw, Reisebusse und Linienbusse. Prüfen Sie vor der Bestellung die Bordspannung Ihres Fahrzeugs."),
+           ("Passt der Le Mans neben Solarmodule?", "Der Lüfter ragt nur 64 mm über das Dach, bei einer Grundfläche von 385 x 312 mm. Der Dachausschnitt beträgt 230 mm, der Dachring deckt bis 245 mm ab."),
+           ("Wie laut ist der Lüfter?", "Bei voller Drehzahl misst der Le Mans 52 dB(A). Mit dem optionalen Drehzahlregler läuft er mit einem Bruchteil der Drehzahl und entsprechend leiser."),
+           ("Was kostet der Versand nach Deutschland?", f"{ship} pro Bestellung, auch nach Österreich. Die Lieferzeit beträgt 2 bis 3 Werktage. Bestellungen, die an Werktagen vor 15:00 Uhr eingehen, verlassen unser Lager in den Niederlanden am selben Tag.")]
+    url = f'{SITE_URL}/{slug}'
+    offers = [{"@type": "Offer", "sku": v['sku'], "name": LBL[v['sku']], "price": f"{v['price']:.2f}", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": url, "shippingDetails": SHIPPING_LD, "hasMerchantReturnPolicy": RETURN_LD, **({"gtin13": v['gtin']} if v.get('gtin') else {})} for v in vs]
+    prices = [float(o['price']) for o in offers]
+    desc = f'Elektrischer Dachlüfter Le Mans: 850 m³/h saugen und blasen, 12V oder 24V, nur 64 mm hoch, EMV-geprüft. Versand nach Deutschland in 2 bis 3 Werktagen.'
+    ld = [{"@context": "https://schema.org", "@type": "Product", "name": "Le Mans Dachlüfter 850 m³/h", "sku": t['variants'][0]['sku'], "description": desc, "brand": {"@type": "Brand", "name": "Pegasus Depot"}, "image": [f"{SITE_URL}/{sq(t['images'][0], 1400)}"], "url": url, "inLanguage": "de",
+           "offers": {"@type": "AggregateOffer", "lowPrice": f"{min(prices):.2f}", "highPrice": f"{max(prices):.2f}", "priceCurrency": "EUR", "offerCount": len(offers), "offers": offers, "availability": "https://schema.org/InStock", "url": url}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    acc = [('switch-fan', '3-Wege-Schalter (Blasen / Aus / Saugen)'), ('speedcontrol', 'Drehzahlregler'), ('v12-valve', 'Innenventil'), ('snowfilter', 'Schneefilter')]
+    acc_html = ''.join(f'<li><a href="{r}products/{i}.html" hreflang="en" style="color:var(--gold);text-decoration:underline">{n}</a></li>' for i, n in acc if i in P)
+    body = f"""
+<section class="section ivory"><div class="wrap">
+  <div class="crumbs light-crumbs" style="padding:0 0 20px"><a href="/">Home</a> / <span>Le Mans Dachlüfter</span></div>
+  <div class="split"><div class="media"><img src="{r}{sq(t['images'][0],1000)}" alt="Le Mans Dachlüfter in Weiß" fetchpriority="high"><span class="tag">Le Mans · 850 m³/h</span></div>
+  <div><div class="eyebrow">Unser Bestseller · 12V und 24V</div><h1 class="h1" style="margin:12px 0 16px">Le Mans Dachlüfter für Wohnmobil, Pferdetransporter und Kastenwagen</h1>
+  <p class="lead">Elektrischer Dachlüfter mit 850 m³/h, der in beide Richtungen arbeitet: warme und feuchte Luft absaugen oder frische Luft einblasen. Die flache Haube ragt nur 64 mm über das Dach.</p>
+  <ul class="checks"><li>{ICON['check']}<div><b>Saugen und Blasen</b>Umkehrbar, 850 m³/h, 80 W, 2600 U/min.</div></li><li>{ICON['check']}<div><b>EMV-geprüfter Motor</b>Prüfbericht verfügbar, als 12V und als 24V.</div></li><li>{ICON['check']}<div><b>Versand nach Deutschland</b>{ship} pro Bestellung, Lieferzeit 2 bis 3 Werktage.</div></li></ul>
+  <div class="price" style="margin:6px 0 6px"><span class="pr"><b>ab {de_money(pmin)}</b><small>inkl. MwSt.</small></span></div>
+  <p class="note" style="margin:0 0 4px">Mit Motor ab {de_money(pmin)}, zuzüglich {ship} Versand pro Bestellung.</p></div></div>
+</div></section>
+<section class="section"><div class="wrap" style="max-width:860px"><h2 class="h2" style="margin-bottom:18px">Ausführung wählen</h2>
+  <table class="spec-table">{rows}</table>
+  <p class="note" style="margin-top:14px">Die Ausführung ohne Motor nutzt denselben Dachausschnitt von 230 mm. Warenkorb und Kasse sind auf Englisch, bezahlt wird in Euro.</p>
+</div></section>
+<section class="section ivory"><div class="wrap" style="max-width:860px"><h2 class="h2" style="margin-bottom:18px">Technische Daten</h2>
+  <table class="spec-table">{''.join(f'<tr><th>{k}</th><td>{v}</td></tr>' for k, v in specs)}</table>
+  <h3 class="h3" style="margin:30px 0 10px">Passendes Zubehör</h3><p class="lead" style="margin-bottom:10px">Alles passt in dieselbe Öffnung von 230 mm. Die Zubehörseiten sind auf Englisch.</p><ul style="line-height:2;padding-left:20px">{acc_html}</ul>
+  <p style="margin-top:18px"><a class="link" href="{r}products/le-mans.html" hreflang="en" data-umami-event="de-naar-productpagina">Alle Details und Maßzeichnung auf der englischen Produktseite {ICON['arrow']}</a></p>
+</div></section>
+<section class="section"><div class="wrap" style="max-width:860px"><h2 class="h2" style="margin-bottom:18px">Versand nach Deutschland und Österreich</h2>
+  <p class="lead" style="margin-bottom:14px">Wir versenden aus unserem Lager in den Niederlanden. Bestellungen, die an Werktagen vor 15:00 Uhr eingehen, gehen am selben Tag raus. Nach Deutschland und Österreich beträgt die Lieferzeit 2 bis 3 Werktage, der Versand kostet {ship} pro Bestellung. Für die Schweiz erstellen wir vor der Bestellung ein persönliches Angebot.</p>
+  <p class="lead" style="margin-bottom:26px">Unbenutzte Ware in der Originalverpackung können Sie innerhalb von 30 Tagen zurückgeben. Auf alle Produkte gilt eine Herstellergarantie von 2 Jahren. Alle Bedingungen stehen auf der Seite <a href="{r}shipping-returns.html" hreflang="en" style="color:var(--gold);text-decoration:underline">Shipping &amp; returns</a> (Englisch).</p>
+  <h2 class="h2" style="margin-bottom:18px">Häufige Fragen</h2>{faq_block([{'q': q, 'a': a} for q, a in faq])}
+  <p class="note" style="margin-top:22px">Fragen zum Produkt? Schreiben Sie an <a href="mailto:{esc(BRAND['email'])}" style="color:var(--gold)">{esc(BRAND['email'])}</a>.</p>
+</div></section>"""
+    h = head('Le Mans Dachlüfter 850 m³/h, 12V/24V · Pegasus Depot', desc, 1, t['images'][2], slug, og_type='product', extra_meta=''.join(jsonld(x) for x in ld))
+    html = h + header(1) + body + footer(1)
+    en_u, nl_u = f'{SITE_URL}/products/le-mans.html', f'{SITE_URL}/nl/products/le-mans.html'
+    html = html.replace('<html lang="en"', '<html lang="de"', 1).replace('__ALT_URL__', nl_u)
+    return html.replace('__HREFLANG__', f'<link rel="alternate" hreflang="de" href="{url}"><link rel="alternate" hreflang="en" href="{en_u}"><link rel="alternate" hreflang="nl" href="{nl_u}"><link rel="alternate" hreflang="x-default" href="{en_u}">')
+
 def page_404():
     body = f'''<section class="section ivory"><div class="wrap center" style="max-width:680px"><div class="eyebrow">404</div><h1 class="h1" style="margin:12px 0 14px">That page drove off.</h1><p class="lead" style="margin:0 auto 24px">The page you are looking for does not exist or has moved. Try the shop or search for an article number.</p><div class="hero-cta" style="justify-content:center"><a class="btn btn-gold" href="shop.html">Go to the shop</a><a class="btn btn-ghost" href="/{PREFIX}">Home</a></div></div></section>'''
     return simple_page('404.html', 'Page not found', 'Page not found.', body, noindex=True)
@@ -1186,6 +1244,7 @@ def main():
         here = f'{SITE_URL}/{PREFIX}{"" if path.endswith("index.html") else path[len(PREFIX):]}'
         en, nl = (here, alt) if LANG == 'en' else (alt, here)
         html = html.replace('__HREFLANG__', '' if path == '404.html' else f'<link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="nl" href="{nl}"><link rel="alternate" hreflang="x-default" href="{en}">').replace('__ALT_URL__', alt)
+        if path.endswith('products/le-mans.html'): html = html.replace('<link rel="alternate" hreflang="x-default"', f'<link rel="alternate" hreflang="de" href="{SITE_URL}/de/dachluefter-le-mans.html"><link rel="alternate" hreflang="x-default"', 1)
         html = add_img_dims(html, path)
         if 'name="robots" content="noindex' not in html and path != '404.html':
             _t = H.unescape((re.search(r'<title>(.*?)</title>', html) or [None, ''])[1])
@@ -1234,6 +1293,7 @@ def build_pages(w):
     w(PREFIX + 'checkout.html', page_checkout()); w(PREFIX + 'thank-you.html', page_thanks())
     if LANG != 'en': return
     w('404.html', page_404())
+    w('de/dachluefter-le-mans.html', page_de_lemans())
     # retired product URLs keep a noindex stub that forwards to the nearest live page
     (ROOT / 'bundles').mkdir(exist_ok=True)
     for old, target in list(RETIRED.items()) + [('bundles/' + k, t) for k, t in KIT_REDIRECTS.items()]:
