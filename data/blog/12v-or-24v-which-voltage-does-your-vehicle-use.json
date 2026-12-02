@@ -3,6 +3,8 @@
   "title": "12V or 24V: Which Voltage Does Your Vehicle Use?",
   "meta": "Does your van, camper, coach or horsebox run on 12V or 24V? How to check in minutes, why it matters for ventilators and roof hatches, and converters.",
   "excerpt": "Fitting a ventilator or roof hatch to the wrong voltage is the most common ordering mistake we see. A few minutes with the handbook or a multimeter saves a lot of trouble.",
+  "answer": "Vans and campers almost always run on 12 V, while trucks, buses, coaches and heavy chassis usually run on 24 V. Check for certain with a multimeter across the main battery with the engine off: around 12.5 to 12.8 V means 12 V, around 25 to 26 V means 24 V. A motorhome on a truck chassis can have both.",
+  "date": "2026-06-04",
   "keywords": [
     "12V or 24V",
     "vehicle voltage",

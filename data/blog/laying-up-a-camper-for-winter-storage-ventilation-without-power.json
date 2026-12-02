@@ -3,7 +3,15 @@
  "title": "Laying Up a Camper for Winter: Ventilation Without Power",
  "meta": "Putting your camper or van into winter storage? Why a sealed vehicle turns damp over the months, how much a fan would cost your battery and how a wind-driven or passive vent keeps air moving without power.",
  "excerpt": "A camper that stands closed for four months is a slow condensation experiment. Here is how to keep a little air moving through the storage season without leaving a fan draining the battery.",
- "keywords": ["camper winter storage", "lay up motorhome for winter", "winterise camper ventilation", "camper storage damp", "wind driven roof vent", "ventilation without power"],
+ "answer": "Keep a camper in winter storage dry with ventilation that needs no power: a wind-driven Turbo III or a motorless vent at the highest point of the roof, plus a low inlet. Without solar or mains a powered fan is not a storage solution, because even the 3 W Winglet uses about 6 Ah a day at 12 V.",
+ "keywords": [
+  "camper winter storage",
+  "lay up motorhome for winter",
+  "winterise camper ventilation",
+  "camper storage damp",
+  "wind driven roof vent",
+  "ventilation without power"
+ ],
  "vehicle": "campers",
  "read_min": 5,
  "date": "2026-11-04",
@@ -30,9 +38,21 @@
   }
  ],
  "faq": [
-  {"q": "Can I leave my roof fan running while the camper is in storage?", "a": "Only if it has solar or a mains hook-up and you check the battery. Even the 3 W Winglet uses about 6 Ah a day at 12 V, which empties a leisure battery within weeks. For unattended storage a wind-driven or motorless vent is the safer choice."},
-  {"q": "Does the Turbo III work when the camper is parked?", "a": "Yes, as long as there is wind: the cowl turns and extracts air. The 120 m³/h figure applies at motorway speed; parked, the flow is much smaller and depends on the weather. Indoors, without wind, a passive vent at the highest point does the job better."},
-  {"q": "Should I close all vents for winter?", "a": "No. Never close the fixed safety vents near the gas installation. A sealed camper is what gives you damp in spring. Keep a small, permanent path for air from low to high and only close a valve during heavy driven snow."},
-  {"q": "Do I still need a dehumidifier in storage?", "a": "Ventilation and a moisture absorber or dehumidifier do different jobs and can be combined. Ventilation replaces moist air with outside air; an absorber pulls water out of air that is not moving. In a well ventilated camper the absorber simply fills up more slowly."}
+  {
+   "q": "Can I leave my roof fan running while the camper is in storage?",
+   "a": "Only if it has solar or a mains hook-up and you check the battery. Even the 3 W Winglet uses about 6 Ah a day at 12 V, which empties a leisure battery within weeks. For unattended storage a wind-driven or motorless vent is the safer choice."
+  },
+  {
+   "q": "Does the Turbo III work when the camper is parked?",
+   "a": "Yes, as long as there is wind: the cowl turns and extracts air. The 120 m³/h figure applies at motorway speed; parked, the flow is much smaller and depends on the weather. Indoors, without wind, a passive vent at the highest point does the job better."
+  },
+  {
+   "q": "Should I close all vents for winter?",
+   "a": "No. Never close the fixed safety vents near the gas installation. A sealed camper is what gives you damp in spring. Keep a small, permanent path for air from low to high and only close a valve during heavy driven snow."
+  },
+  {
+   "q": "Do I still need a dehumidifier in storage?",
+   "a": "Ventilation and a moisture absorber or dehumidifier do different jobs and can be combined. Ventilation replaces moist air with outside air; an absorber pulls water out of air that is not moving. In a well ventilated camper the absorber simply fills up more slowly."
+  }
  ]
 }

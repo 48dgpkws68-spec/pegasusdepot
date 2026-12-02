@@ -3,6 +3,8 @@
  "title": "Speedcontrol: A Speed Controller for Rooftop Ventilators, Why and How",
  "meta": "Why a roof ventilator needs a speed controller, how the Speedcontrol 30-3004 wires in with a 3-way switch, and noise and power at low speed.",
  "excerpt": "A full-size roof ventilator has two speeds without a controller: off and loud. The Speedcontrol 30-3004 gives it every speed in between. Here is why that matters, how to wire it with a 3-way switch, and what it does to noise and battery draw.",
+ "answer": "A full-size roof ventilator needs a speed controller because without one it has only two settings: off and loud. The Speedcontrol 30-3004 is stepless, works on 12 V and 24 V and is wired battery, fuse, Speedcontrol, switch, motor. It is made for the brushed Le Mans and Round, not for the brushless Le Mans LL.",
+ "date": "2026-12-01",
  "keywords": [
   "speed controller roof ventilator",
   "Speedcontrol 30-3004",

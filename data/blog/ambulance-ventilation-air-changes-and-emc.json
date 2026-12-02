@@ -3,6 +3,8 @@
   "title": "Ambulance Ventilation: Air Changes and EMC Explained",
   "meta": "Ambulance ventilation explained: air changes per hour as a rule of thumb, extract and supply layouts, EMC and brushless motors, and switches a crew can use.",
   "excerpt": "In an ambulance the ventilation system is clinical equipment, not a comfort extra. This guide covers air changes per hour, the airflow path, why the motor's EMC behaviour matters, and controls a crew can use with gloves on.",
+  "answer": "An ambulance patient compartment needs considerably more air changes per hour than a camper or bus, and the exact figure comes from the specification your vehicle is built to. Choose a ventilator that reaches that rate at a moderate, quiet speed. For EMC, pick a properly suppressed motor: the brushless Le Mans LL has no brushes to arc at all.",
+  "date": "2026-06-13",
   "keywords": [
     "ambulance ventilation",
     "patient compartment ventilation",

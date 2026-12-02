@@ -3,6 +3,7 @@
  "title": "12V of 24V: welke spanning heeft je voertuig?",
  "meta": "Rijdt je bestelwagen, camper, touringcar of paardenvrachtwagen op 12V of 24V? Zo check je het in minuten, waarom het telt voor ventilators en dakluiken.",
  "excerpt": "Een dakventilator of dakluik op de verkeerde spanning monteren is de meest voorkomende bestelfout die we zien. Een paar minuten met het handboek of een multimeter bespaart een hoop gedoe.",
+ "answer": "Bestelwagens en campers rijden bijna altijd op 12 V, vrachtwagens, touringcars en zware chassis meestal op 24 V. Meet het zeker met een multimeter over de hoofdaccupolen met de motor uit: ongeveer 12,5 tot 12,8 V betekent 12 V, ongeveer 25 tot 26 V betekent 24 V. Een camper op een vrachtwagenchassis kan allebei hebben.",
  "keywords": [
   "12V of 24V",
   "spanning voertuig",

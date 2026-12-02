@@ -625,3 +625,9 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 .lang-bar a.btn{padding:8px 14px;font-size:13px}
 .lang-bar .x{background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;color:var(--ink)}
 @media(max-width:720px){.announce .lang-hint+span{display:none}.lang{margin-right:2px}.lang>*{padding:5px 8px}}
+/* 2 dec 2026 blogmotor: kort antwoord bovenaan een gids */
+.short-answer{margin:6px 0 26px;padding:18px 22px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px}
+.short-answer b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:6px}
+.short-answer p{margin:0;font-size:17px;line-height:1.65;color:var(--text)}
+.short-answer a{color:var(--gold-deep);font-weight:600;border-bottom:1px solid rgba(156,123,62,.35)}
+.post-body .spec-table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:15px}

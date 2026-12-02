@@ -3,6 +3,7 @@
  "title": "Hoeveel dakventilatoren heeft je voertuig nodig? De luchtstroomberekening",
  "meta": "Bereken het aantal dakventilatoren uit inhoud en luchtverversingen per uur, met rekenvoorbeelden voor bestelwagen, paardentrailer, touringcar en hondenbus.",
  "excerpt": "Eén ventilator of drie? Het antwoord is een korte berekening: de inhoud van de opbouw in kubieke meters, het aantal luchtverversingen per uur dat het gebruik vraagt en de m³/h die elke dakventilator levert. Hier is hij, met vier rekenvoorbeelden.",
+ "answer": "Vermenigvuldig de binneninhoud van de opbouw in kubieke meters met het aantal luchtverversingen per uur dat het gebruik vraagt en deel dat door de luchtverplaatsing per dakventilator, bijvoorbeeld 850 m³/h voor een Le Mans. Richtwaarden lopen van 6 tot 10 voor slapen tot 30 tot 50 voor honden in benches. Rond naar boven af, nooit naar beneden.",
  "keywords": [
   "luchtverversingen per uur voertuig",
   "luchtstroomberekening dakventilator",

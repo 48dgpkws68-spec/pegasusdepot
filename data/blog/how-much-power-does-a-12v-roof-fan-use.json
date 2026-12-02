@@ -1,0 +1,71 @@
+{
+  "slug": "how-much-power-does-a-12v-roof-fan-use",
+  "title": "How Much Power Does a 12V Roof Fan Use?",
+  "meta_title": "12V Roof Fan Power Use: Amps, Watts, Battery",
+  "meta": "How much power does a 12V roof fan use? Amps and watts per fan, amp-hours per night at full and reduced speed, and how to size battery and solar panel.",
+  "excerpt": "A full-size roof fan on full speed can empty a lead-acid leisure battery in one night, while the same fan turned down barely registers. Here are the real numbers per fan, per night and per battery.",
+  "answer": "Electric 12V roof fans use between 3 W and 80 W. The full-size <a href='products/le-mans.html'>Le Mans</a> draws 80 W, approx. 6 A at 12 V, which adds up to roughly 50 Ah over an 8-hour night at full speed. The brushless Le Mans LL takes 34 W, the Winglet 3 W and a wind-driven Turbo nothing at all.",
+  "date": "2026-12-02",
+  "keywords": [
+    "12v roof fan power consumption",
+    "roof fan amps",
+    "12v roof fan battery drain",
+    "roof fan amp hours per night",
+    "camper roof fan solar panel",
+    "80 w roof ventilator 12v"
+  ],
+  "vehicle": "campers",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "How many amps does a 12V roof fan draw?",
+      "html": "<p>An electric 12V roof fan draws between a quarter of an amp and about 6.7 A, depending on the motor. Watts tell you what the motor needs; amps are what your battery sees, and you get them by dividing the watts by the system voltage. The table lists every roof fan we sell with its catalogue power rating.</p><table><tr><th>Fan</th><th>Power</th><th>Current at 12 V</th><th>Current at 24 V</th><th>Airflow</th><th>Price incl. VAT</th></tr><tr><td><a href='products/le-mans.html'>Le Mans</a> and <a href='products/rooftop-round.html'>Round</a></td><td>80 W</td><td>approx. 6 A (6.7 A for battery sums)</td><td>about 3.3 A</td><td>850 m³/h</td><td>€ 127.05</td></tr><tr><td><a href='products/le-mans-ll.html'>Le Mans LL</a> brushless</td><td>34 W</td><td>about 2.8 A</td><td>about 1.4 A</td><td>515 m³/h (12 V), 565 m³/h (24 V)</td><td>€ 187.55</td></tr><tr><td><a href='products/winglet.html'>Winglet</a></td><td>3 W</td><td>about 0.25 A</td><td>12 V only</td><td>65 m³/h</td><td>€ 102.85</td></tr><tr><td><a href='products/turbo-ii.html'>Turbo II</a> and <a href='products/turbo-iii.html'>Turbo III</a></td><td>none, wind-driven</td><td>0 A</td><td>0 A</td><td>approx. 245 and 120 m³/h at 100 km/h</td><td>€ 108.90 and € 96.80</td></tr></table><p>The catalogue gives the Le Mans as 80 W, approx. 6 A at 12 V. Divide 80 W by a flat 12 V and you get 6.7 A, which is the figure we use for battery sums because it errs on the safe side. Trade buyers pay € 105.00 ex VAT for a Le Mans or Round, € 155.00 for the LL and € 85.00 for the electric Winglet.</p>"
+    },
+    {
+      "h2": "Amp-hours per night: full speed versus a Speedcontrol",
+      "html": "<p>At full speed a Le Mans uses about 53 Ah in an 8-hour night; turned down to half speed with a <a href='products/speedcontrol.html'>Speedcontrol</a> it uses roughly 7 Ah. Amp-hours are simply amps multiplied by hours, so every row below assumes 8 hours of running on a 12 V system.</p><table><tr><th>Fan and setting</th><th>Power</th><th>Current at 12 V</th><th>Ah per 8-hour night</th><th>Basis</th></tr><tr><td>Le Mans or Round, 100%</td><td>80 W</td><td>6.7 A</td><td>53 Ah</td><td>Catalogue spec</td></tr><tr><td>Le Mans or Round, 70%</td><td>about 27 W</td><td>about 2.3 A</td><td>about 18 Ah</td><td>Estimate</td></tr><tr><td>Le Mans or Round, 50%</td><td>about 10 W</td><td>about 0.8 A</td><td>about 7 Ah</td><td>Estimate</td></tr><tr><td>Le Mans or Round, 30%</td><td>about 2 to 3 W</td><td>about 0.2 A</td><td>about 2 Ah</td><td>Estimate, best case</td></tr><tr><td>Le Mans LL, full speed</td><td>34 W</td><td>2.8 A</td><td>23 Ah</td><td>Catalogue spec</td></tr><tr><td>Le Mans LL with integrated control, half speed</td><td>about 4 W</td><td>about 0.35 A</td><td>about 3 Ah</td><td>Estimate</td></tr><tr><td>Winglet</td><td>3 W</td><td>0.25 A</td><td>2 Ah</td><td>Catalogue spec</td></tr><tr><td>Turbo II or Turbo III</td><td>0 W</td><td>0 A</td><td>0 Ah</td><td>Wind-driven</td></tr></table><p>Only the full-speed rows come from the specs. The reduced-speed rows are fan-law estimates: the power a fan needs falls roughly with the cube of its speed, so half speed needs about an eighth of the power. Real motors lose a little more than the law predicts at the bottom of the range, so treat the 30% row as a best case and plan with double it. The <a href='blog/speedcontrol-speed-controller-for-rooftop-ventilators-why-and-how.html'>Speedcontrol guide</a> covers the wiring and the noise at each setting; here we only need the current.</p><p>One more number worth knowing is air moved per watt. At full speed the Le Mans moves about 11 m³/h per watt, the LL about 15 and the Winglet about 22. A Le Mans at half speed moves an estimated 425 m³/h on about 10 W, over 40 m³/h per watt. On a battery, a big fan turning slowly is the most economical way to move air.</p>"
+    },
+    {
+      "h2": "How much of a leisure battery can you actually use?",
+      "html": "<p>Count on about half the rated capacity of a lead-acid battery and about 80 per cent of a lithium one. A 100 Ah label does not mean 100 Ah to spend.</p><ul><li><strong>Lead-acid (flooded, AGM or gel):</strong> regularly discharging below about 50 per cent shortens its life sharply, so a 100 Ah battery gives about 50 Ah of everyday use.</li><li><strong>Lithium iron phosphate (LiFePO4):</strong> it tolerates deep discharge far better, and 80 per cent is a common planning figure, so about 80 Ah from a 100 Ah battery.</li></ul><p>The fan is rarely the only load. Add the fridge, lights, water pump and phone chargers from the ratings on their own labels, using the same sum of watts divided by volts, multiplied by hours, before deciding how much is left for air. If you have a battery monitor, run the fan at your usual night setting for ten minutes and read the current off the display. That measured number beats any table, including ours.</p>"
+    },
+    {
+      "h2": "Worked example: one fan overnight on a 100 Ah leisure battery",
+      "html": "<p>A Le Mans with a Speedcontrol uses about 12.5 Ah in a typical camper night, a quarter of what a 100 Ah lead-acid battery can give. The same fan left on full speed would use more than the whole usable capacity. The night: a two-berth camper on a 12 V system, fan above the bed, 8 hours of running. With the controller, the fan runs 1 hour at full speed after dinner to flush out the heat, then 7 hours at half speed.</p><table><tr><th>Set-up</th><th>Use per night</th><th>Ah per night</th><th>Share of 50 Ah (lead-acid)</th><th>Share of 80 Ah (lithium)</th></tr><tr><td>Le Mans, no controller</td><td>8 h at 100%</td><td>53 Ah</td><td>107%, battery flat</td><td>67%</td></tr><tr><td>Le Mans with Speedcontrol</td><td>1 h at 100%, 7 h at 50%</td><td>about 12.5 Ah</td><td>25%</td><td>16%</td></tr><tr><td>Le Mans LL</td><td>8 h at full speed</td><td>23 Ah</td><td>45%</td><td>28%</td></tr><tr><td>Winglet</td><td>8 h</td><td>2 Ah</td><td>4%</td><td>3%</td></tr></table><p>The sum for the controller row: 1 h at 6.7 A is 6.7 Ah, plus 7 h at about 0.83 A is 5.8 Ah, together about 12.5 Ah. On a 100 Ah lead-acid battery with nothing else connected and no charging, that is four nights of fan before you reach the 50 per cent line. Without the controller you cross that line before morning.</p><p>On price: a Le Mans (€ 127.05) plus a Speedcontrol (€ 90.75) costs € 217.80, plus a 3-way switch from € 12.10, and gives you 850 m³/h when you need it, blowing or extracting. The Le Mans LL with integrated speed control (02-4250, € 199.65) is the better pick where a fan must extract hard all day on battery. For a small camper kitchen or washroom, the Winglet at 3 W can simply be left on. Our <a href='vehicles/campers.html'>camper ventilation page</a> shows what suits which layout.</p>"
+    },
+    {
+      "h2": "Sizing the battery and the solar panel",
+      "html": "<p>Size the battery from your daily amp-hours and the solar panel from your daily watt-hours. Work through it in four steps:</p><ol><li>Add up the amp-hours of every load over 24 hours, fan included. Use the night table above for the fan.</li><li>Divide by the usable share: 0.5 for lead-acid, 0.8 for lithium. That gives the smallest battery for one day without charging. Multiply by the number of days you want to stand without sun or hook-up.</li><li>Convert to watt-hours by multiplying the amp-hours by 12. The fan with the controller from the example: 12.5 Ah at 12 V is 150 Wh per day.</li><li>Divide by the yield of the panel. As a rough planning figure, a flat-mounted panel in a Northern European summer gives about 3 Wh per day for each watt-peak, after charging losses. In winter it is a fraction of that.</li></ol><p>So the fan on the controller needs about 50 Wp of panel in summer (150 divided by 3). The same fan flat out all night needs about 640 Wh, or roughly 210 Wp of panel for ventilation alone. Put the other way round, the Speedcontrol saves you around 160 Wp of solar for this one load. In winter, count on the alternator or a hook-up for most of the charging and keep the fan at the lowest setting that keeps the windows clear.</p>"
+    },
+    {
+      "h2": "12 V versus 24 V: same watts, half the amps",
+      "html": "<p>A 24 V fan uses the same power as its 12 V twin but draws half the current. The 24 V Le Mans takes the same 80 W, so about 3.3 A, and the 24 V LL about 1.4 A at 34 W. That halves the amp-hour figures in the tables above, but it does not halve the energy: a 24 V battery bank is usually two 12 V batteries in series, and its amp-hours are counted at 24 V. Compare the two systems in watt-hours and the fan costs the same on either.</p><p>Where 24 V does help is the cable. Half the current means a quarter of the power lost in the same cable, which matters on the long roof runs of a coach or horse lorry. The <a href='products/speedcontrol.html'>Speedcontrol</a> accepts 11 to 30 V DC, so it works on both systems; the Winglet is 12 V only. Not sure which system you have? Our guide <a href='blog/12v-or-24v-which-voltage-does-your-vehicle-use.html'>12V or 24V: which voltage does your vehicle use?</a> shows three ways to check in minutes.</p>"
+    },
+    {
+      "h2": "Fans that use no power at all",
+      "html": "<p>Wind-driven and motorless ventilators take nothing from the battery, but they only move air when there is wind or when you drive. The <a href='products/turbo-ii.html'>Turbo II</a> extracts around 245 m³/h at 100 km/h and the Turbo III around 120 m³/h; parked on a still night, both drop to very little. The venturi <a href='products/exhaust-ventilator.html'>exhaust ventilator</a> (€ 66.55) also works without power. For a camper that is mostly driven or stored, that can be enough, as our guide on <a href='blog/laying-up-a-camper-for-winter-storage-ventilation-without-power.html'>ventilation without power</a> explains.</p><p>A middle route is the motorless Le Mans (€ 66.55): the same 230 mm cut-out as the electric version, no draw at all, and it can be upgraded to electric later. Cut the roof once, then decide on the battery budget when you know how you use the vehicle.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many amps does a 12V roof fan use?",
+      "a": "It depends on the motor. A full-size 80 W fan such as the Le Mans or Round draws approx. 6 A at 12 V, or 6.7 A if you calculate with a flat 12 V. The brushless Le Mans LL draws about 2.8 A and the Winglet about 0.25 A. Wind-driven Turbo ventilators draw nothing."
+    },
+    {
+      "q": "Will a roof fan drain my leisure battery overnight?",
+      "a": "A full-size fan on full speed can. Eight hours at 80 W is about 53 Ah, more than the 50 Ah a 100 Ah lead-acid battery gives in everyday use. Turned down to half speed with a Speedcontrol, the same night costs an estimated 7 Ah."
+    },
+    {
+      "q": "What size solar panel do I need to run a roof fan?",
+      "a": "Convert the fan's daily use to watt-hours and divide by about 3 Wh per watt-peak for a flat panel in a Northern European summer. A Le Mans on a speed controller needs roughly 50 Wp in summer; the same fan on full all night needs roughly 210 Wp. In winter the yield is a fraction of that."
+    },
+    {
+      "q": "Does a 24V roof fan use less power than a 12V one?",
+      "a": "No. The power is the same, 80 W for a Le Mans on either voltage. At 24 V the current halves to about 3.3 A, which means less loss in long cable runs, but the energy taken from the battery bank is the same."
+    },
+    {
+      "q": "Does the Speedcontrol use power itself?",
+      "a": "At the zero position it draws no current at all, according to its specification. In use it switches the supply on and off rapidly instead of burning off the surplus as heat, so turning the fan down really does save battery."
+    }
+  ]
+}

@@ -3,6 +3,8 @@
  "title": "How Many Roof Ventilators Does Your Vehicle Need? The Airflow Calculation",
  "meta": "Work out how many roof ventilators a vehicle needs from body volume and air changes per hour, with worked examples for a van, horsebox, coach and dog van.",
  "excerpt": "One fan or three? The answer is a short calculation: body volume in cubic metres, the air changes per hour the use demands, and the m³/h each ventilator delivers. Here it is, with four worked examples.",
+ "answer": "Multiply the internal body volume in m³ by the air changes per hour the use needs, then divide by the airflow per ventilator, such as 850 m³/h for a Le Mans. Guide figures run from 6 to 10 for sleeping to 30 to 50 for dogs in kennels. Round up and always pair an extractor with an inlet.",
+ "date": "2026-09-02",
  "keywords": [
   "air changes per hour vehicle",
   "roof ventilator airflow calculation",
