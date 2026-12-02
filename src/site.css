@@ -631,3 +631,8 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 .short-answer p{margin:0;font-size:17px;line-height:1.65;color:var(--text)}
 .short-answer a{color:var(--gold-deep);font-weight:600;border-bottom:1px solid rgba(156,123,62,.35)}
 .post-body .spec-table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:15px}
+.post-body table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:15px;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.post-body th,.post-body td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:var(--text-2);line-height:1.5}
+.post-body th{background:var(--paper-2);color:var(--text);font-weight:600}
+.post-body tr:last-child td{border-bottom:0}
+@media (max-width:640px){.post-body table{display:block;overflow-x:auto;font-size:14px}}
