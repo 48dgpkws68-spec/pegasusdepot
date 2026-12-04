@@ -1,0 +1,71 @@
+{
+  "slug": "how-to-wire-a-12v-roof-fan-fuse-cable-and-switch",
+  "title": "How to Wire a 12V Roof Fan: Fuse, Cable and Switch",
+  "meta_title": "How to Wire a 12V Roof Fan: Fuse, Cable, Switch",
+  "meta": "Wiring a 12V or 24V roof fan: which fuse, which cable size for your run length, how a 3-way switch reverses airflow and where a speed controller fits.",
+  "excerpt": "A roof fan is one of the simplest 12V circuits in a van, yet undersized cable and missing fuses cause most of the problems we see. Here is the fuse, the cable size per length and the switch wiring, with a worked example.",
+  "answer": "Wire a 12V roof fan on its own fused circuit: a 10 A fuse close to the battery, 2.5 mm² cable for runs up to about 6 metres and a 3-way on-off-on switch to choose suction or blowing. The <a href=\"products/le-mans.html\">Le Mans</a> draws about 6 A at 12V.",
+  "date": "2026-12-04",
+  "keywords": [
+    "how to wire a 12v roof fan",
+    "roof fan fuse size",
+    "roof vent fan cable size",
+    "3-way switch roof fan wiring",
+    "24v roof fan wiring truck",
+    "roof fan speed controller"
+  ],
+  "vehicle": "commercial-vans",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "What does a roof fan circuit need?",
+      "html": "<p>A roof fan circuit needs four parts: a fuse at the battery end, two conductors of the right size, a switch and the fan itself. Nothing more is required for a basic install, and every extra connection is one more place for a voltage drop.</p><ul><li><strong>Fuse</strong> as close to the battery or distribution point as you can get it. It protects the cable, not the fan.</li><li><strong>Cable</strong> sized for the current and the length of the run, positive and negative both.</li><li><strong>Switch</strong>: a <a href=\"products/switch-round.html\">3-way switch</a> if the fan is reversible, a simple on/off switch if it only extracts.</li><li><strong>Optional</strong>: a <a href=\"products/speedcontrol.html\">Speedcontrol</a> between switch and fan for stepless speed.</li></ul><p>Run the fan from your leisure battery or the vehicle's fused distribution, never by tapping into a random existing wire behind the dashboard.</p>"
+    },
+    {
+      "h2": "How much current does the fan draw?",
+      "html": "<p>The current sets both the fuse and the cable size, so start there. Divide the rated power by the system voltage and you have the current at full speed.</p><table><tr><th>Fan</th><th>Power</th><th>Current at 12V</th><th>Current at 24V</th></tr><tr><td><a href=\"products/le-mans.html\">Le Mans</a></td><td>80 W</td><td>approx. 6 A (spec sheet)</td><td>approx. 3.3 A</td></tr><tr><td><a href=\"products/rooftop-round.html\">Round</a></td><td>80 W</td><td>approx. 6.7 A</td><td>approx. 3.3 A</td></tr><tr><td><a href=\"products/le-mans-ll.html\">Le Mans LL brushless</a></td><td>34 W</td><td>approx. 2.8 A</td><td>approx. 1.4 A</td></tr><tr><td><a href=\"products/winglet.html\">Winglet</a></td><td>3 W</td><td>0.25 A</td><td>12V only</td></tr></table><p>The 24V column is calculated from the rated power. For running hours and battery capacity, see our guide on <a href=\"blog/how-much-power-does-a-12v-roof-fan-use.html\">how much power a 12V roof fan uses</a>.</p>"
+    },
+    {
+      "h2": "Which fuse should you use?",
+      "html": "<p>Use a fuse rated above the fan's running current and at or below what the cable can carry. For an 80 W fan at 12V that means a 10 A blade fuse; at 24V a 5 A fuse already leaves headroom.</p><ul><li>Le Mans or Round at 12V: 10 A.</li><li>Le Mans or Round at 24V: 5 A.</li><li>Le Mans LL at 12V: 5 A.</li><li>Winglet: 1 to 2 A.</li></ul><p>A motor draws more than its running current for a moment at start-up, which is why you do not fuse right at the rated current. Do not go bigger than the cable allows either: a 20 A fuse on 1.5 mm² cable will let the cable overheat before the fuse blows. If you also fit a speed controller, the fuse stays the same because the controller only lowers the current.</p>"
+    },
+    {
+      "h2": "Which cable size for which length?",
+      "html": "<p>For most van installs 2.5 mm² is the right choice at 12V; 1.5 mm² is enough on short runs and on 24V. The limit is voltage drop, not heat: a fan fed with too little voltage runs slower and moves less air.</p><p>The table below shows the voltage drop for a Le Mans at full speed (6 A at 12V, 3.3 A at 24V), for the one-way distance from fuse to fan. Both conductors count, so the copper length is twice the distance. Aim for under 3 percent.</p><table><tr><th>Distance fuse to fan</th><th>1.5 mm² at 12V</th><th>2.5 mm² at 12V</th><th>4 mm² at 12V</th><th>1.5 mm² at 24V</th></tr><tr><td>2 m</td><td>0.28 V (2.3%)</td><td>0.17 V (1.4%)</td><td>0.11 V (0.9%)</td><td>0.16 V (0.6%)</td></tr><tr><td>4 m</td><td>0.56 V (4.7%)</td><td>0.34 V (2.8%)</td><td>0.21 V (1.8%)</td><td>0.31 V (1.3%)</td></tr><tr><td>6 m</td><td>0.84 V (7.0%)</td><td>0.50 V (4.2%)</td><td>0.32 V (2.6%)</td><td>0.47 V (1.9%)</td></tr><tr><td>8 m</td><td>1.12 V (9.3%)</td><td>0.67 V (5.6%)</td><td>0.42 V (3.5%)</td><td>0.62 V (2.6%)</td></tr></table><p>Calculated with copper at 0.0175 ohm mm²/m. In a panel van the fan is usually 2 to 4 metres from the battery, so 2.5 mm² keeps you inside the target. In a long coachbuilt camper or a bus with the battery at the front, step up to 4 mm² at 12V, or check whether the vehicle runs on 24V (see <a href=\"blog/12v-or-24v-which-voltage-does-your-vehicle-use.html\">12V or 24V: which voltage does your vehicle use</a>).</p>"
+    },
+    {
+      "h2": "How do you wire a 3-way switch for suction and blowing?",
+      "html": "<p>A 3-way on-off-on switch reverses the polarity to the fan motor, so one position extracts and the other blows in. The Le Mans and Round are reversible and the switches below are made for them.</p><ol><li>Feed the fused positive and the negative to the switch input terminals.</li><li>Connect the two fan wires to the switch output terminals.</li><li>Inside the switch the outputs are crossed over between the two positions, so the motor sees plus and minus swapped.</li><li>Centre position is off.</li></ol><p>Follow the terminal layout on the datasheet that comes with the switch, as the pin numbering differs between switch bodies. Pick the form that fits your panel: the <a href=\"products/switch-round.html\">round 89-4002</a> for a Ø 20 mm hole, the <a href=\"products/switch-square.html\">square 89-4005</a>, or the <a href=\"products/switch-fan.html\">illuminated 89-4008</a> with fan symbols, rated 25 A at 12V and 15 A at 24V. All three cost between € 12.10 and € 14.52 incl. VAT. The Winglet only extracts and uses its own <a href=\"products/switch-rocker.html\">on/off rocker switch</a>.</p>"
+    },
+    {
+      "h2": "Where does the Speedcontrol go?",
+      "html": "<p>The <a href=\"products/speedcontrol.html\">Speedcontrol 30-3004</a> goes between the fuse and the switch, so the switch still decides the direction and the controller sets the speed from 0 to 100 percent. It accepts 11 to 30 VDC input, so the same unit works on 12V vans and 24V trucks and buses.</p><ul><li>Fused positive and negative into the controller input.</li><li>Controller output to the 3-way switch input.</li><li>Switch output to the fan.</li><li>Mount the 80 x 60 x 20 mm housing where air can reach it, and the 4k7 potentiometer in the panel.</li></ul><p>With 25 A continuous output it has plenty of margin for one fan, or several fans on one circuit. It costs € 90.75 incl. VAT (€ 75.00 ex VAT). Running a fan at half speed overnight is quieter than full speed and also draws less from the battery.</p>"
+    },
+    {
+      "h2": "Worked example: Le Mans in a 12V panel van",
+      "html": "<p>Here is a typical install in a medium panel van with the leisure battery under the passenger seat and the fan in the middle of the roof.</p><ol><li>Fan: <a href=\"products/le-mans.html\">Le Mans</a> 12V, 80 W, approx. 6 A.</li><li>Distance battery to fan along the cable route: 4 metres.</li><li>Cable: 2.5 mm² two-core, 2.8 percent drop at full speed (table above).</li><li>Fuse: 10 A in the leisure battery fuse box.</li><li>Control: Speedcontrol in the overhead panel, then the illuminated 89-4008 switch for direction.</li><li>Parts from us: Le Mans from € 66.55, Speedcontrol € 90.75, switch € 14.52 incl. VAT, plus € 9.50 shipping in the Netherlands.</li></ol><p>Without the Speedcontrol the 3-way switch alone does the job at full speed, which keeps the parts list under € 80 for fan and switch. Fleets and bodybuilders fitting several vans can order through a <a href=\"trade.html\">trade account</a>, and more parts for this vehicle type are on the <a href=\"vehicles/commercial-vans.html\">commercial vans page</a>.</p>"
+    },
+    {
+      "h2": "Common wiring mistakes",
+      "html": "<p>Most callbacks on roof fans come down to the same few wiring faults, and all of them are easy to avoid.</p><ul><li><strong>Thin cable from a kit</strong> on a long run: the fan works but turns slowly.</li><li><strong>Fuse at the fan end</strong>: the whole cable to the roof is unprotected.</li><li><strong>Poor earth</strong> to a painted body panel: run the negative back to the battery or a proper earth point.</li><li><strong>No grommet</strong> where the cable passes the roof or a panel edge.</li><li><strong>24V fan on 12V</strong> or the reverse: check the label before you connect.</li></ul><p>Plan the cable route before cutting the roof opening, so the wire comes down inside the trim and not through the middle of the Ø 230 mm hole.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What size fuse for a 12V roof vent fan?",
+      "a": "For an 80 W fan like the Le Mans or Round at 12V, use a 10 A fuse. At 24V a 5 A fuse is enough. Fit the fuse close to the battery so it protects the whole cable."
+    },
+    {
+      "q": "What gauge wire for a 12V roof fan?",
+      "a": "Use 2.5 mm² for runs up to about 4 metres and 4 mm² for longer runs at 12V. On 24V, 1.5 mm² keeps the voltage drop under 3 percent up to 8 metres for an 80 W fan."
+    },
+    {
+      "q": "How do I make my roof fan blow in and out?",
+      "a": "Use a 3-way on-off-on switch. It swaps the polarity to the motor so one position extracts and the other blows in, with off in the centre. This only works with a reversible fan such as the Le Mans or Round."
+    },
+    {
+      "q": "Can I control the speed of a 12V roof fan?",
+      "a": "Yes, with a speed controller between the fuse and the direction switch. The Speedcontrol 30-3004 works from 11 to 30 VDC and regulates from 0 to 100 percent, so it suits both 12V and 24V vehicles."
+    }
+  ]
+}

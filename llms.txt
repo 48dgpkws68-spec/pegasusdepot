@@ -120,8 +120,9 @@ Alle 35 producten met de prijs uit de productfeed. Prijzen excl. btw staan op el
 
 
 <!-- blogmotor:start -->
-## Guides (28, Dutch versions under /nl/blog/)
+## Guides (29, Dutch versions under /nl/blog/)
 
+- [How to Wire a 12V Roof Fan: Fuse, Cable and Switch](https://pegasusdepot.com/blog/how-to-wire-a-12v-roof-fan-fuse-cable-and-switch.html): Wire a 12V roof fan on its own fused circuit: a 10 A fuse close to the battery, 2.5 mm² cable for runs up to about 6 metres and a 3-way on-off-on switch to choose suction or blowing. The Le Mans draws about 6 A at 12V.
 - [How Much Power Does a 12V Roof Fan Use?](https://pegasusdepot.com/blog/how-much-power-does-a-12v-roof-fan-use.html): Electric 12V roof fans use between 3 W and 80 W. The full-size Le Mans draws 80 W, approx. 6 A at 12 V, which adds up to roughly 50 Ah over an 8-hour night at full speed. The brushless Le Mans LL takes 34 W, the Winglet 3 W and a wind-driven Turbo nothing at all.
 - [How to Keep a Van Cool in Summer Without Air Conditioning](https://pegasusdepot.com/blog/how-to-keep-a-van-cool-in-summer-without-air-conditioning.html): Extract hot air at the roof and let cooler air in low on the shady side. One 850 m³/h Le Mans roof fan plus a Ø 129 mm floor ventilator keeps a 9 m³ van within about 2 to 3°C of the outside air on a sunny afternoon. Shade, reflective screens and roof insulation cut the heat coming in.
 - [Speedcontrol: A Speed Controller for Rooftop Ventilators, Why and How](https://pegasusdepot.com/blog/speedcontrol-speed-controller-for-rooftop-ventilators-why-and-how.html): A full-size roof ventilator needs a speed controller because without one it has only two settings: off and loud. The Speedcontrol 30-3004 is stepless, works on 12 V and 24 V and is wired battery, fuse, Speedcontrol, switch, motor. It is made for the brushed Le Mans and Round, not for the brushless Le Mans LL.

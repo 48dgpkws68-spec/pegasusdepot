@@ -1,0 +1,72 @@
+{
+  "slug": "12v-dakventilator-aansluiten-zekering-kabel-schakelaar",
+  "title": "12V dakventilator aansluiten: zekering, kabel en schakelaar",
+  "meta_title": "12V dakventilator aansluiten: zekering en kabel",
+  "meta": "Een 12V of 24V dakventilator aansluiten: welke zekering, welke kabeldikte bij jouw lengte, hoe een 3-standenschakelaar de luchtrichting omdraait.",
+  "excerpt": "Een dakventilator is een van de simpelste 12V-circuits in een bus, toch zien we vaak te dunne kabel en ontbrekende zekeringen. Hier vind je de zekering, de kabeldikte per lengte en het schakelschema, met een rekenvoorbeeld.",
+  "answer": "Sluit een 12V dakventilator aan op een eigen gezekerd circuit: een zekering van 10 A dicht bij de accu, 2,5 mm² kabel tot ongeveer 6 meter en een 3-standenschakelaar (aan-uit-aan) voor afzuigen of inblazen. De <a href=\"products/le-mans.html\">Le Mans</a> trekt ongeveer 6 A op 12V.",
+  "date": "2026-12-04",
+  "keywords": [
+    "12v dakventilator aansluiten",
+    "zekering dakventilator",
+    "kabeldikte dakventilator",
+    "3 standen schakelaar dakventilator",
+    "24v dakventilator vrachtwagen aansluiten",
+    "toerenregelaar dakventilator",
+    "ventilatie bestelbus aansluiten"
+  ],
+  "vehicle": "commercial-vans",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "Wat heb je nodig voor een dakventilator-circuit?",
+      "html": "<p>Een dakventilator-circuit bestaat uit vier delen: een zekering aan de accukant, twee aders van de juiste dikte, een schakelaar en de ventilator zelf. Meer is niet nodig voor een basisinstallatie, elke extra verbinding is weer een plek waar spanning verloren gaat.</p><ul><li><strong>Zekering</strong> zo dicht mogelijk bij de accu of het verdeelpunt. Die beschermt de kabel, niet de ventilator.</li><li><strong>Kabel</strong> op dikte voor de stroom en de lengte, plus en min allebei.</li><li><strong>Schakelaar</strong>: een <a href=\"products/switch-round.html\">3-standenschakelaar</a> als de ventilator omkeerbaar is, een gewone aan/uit-schakelaar als hij alleen afzuigt.</li><li><strong>Optioneel</strong>: een <a href=\"products/speedcontrol.html\">Speedcontrol</a> tussen schakelaar en ventilator voor traploze snelheid.</li></ul><p>Voed de ventilator vanaf je huishoudaccu of de gezekerde verdeler van het voertuig, nooit door op een willekeurige draad achter het dashboard in te prikken.</p>"
+    },
+    {
+      "h2": "Hoeveel stroom trekt de ventilator?",
+      "html": "<p>De stroom bepaalt zowel de zekering als de kabeldikte, dus daar begin je. Deel het vermogen door de spanning en je hebt de stroom op volle snelheid.</p><table><tr><th>Ventilator</th><th>Vermogen</th><th>Stroom op 12V</th><th>Stroom op 24V</th></tr><tr><td><a href=\"products/le-mans.html\">Le Mans</a></td><td>80 W</td><td>ca. 6 A (specificatie)</td><td>ca. 3,3 A</td></tr><tr><td><a href=\"products/rooftop-round.html\">Round</a></td><td>80 W</td><td>ca. 6,7 A</td><td>ca. 3,3 A</td></tr><tr><td><a href=\"products/le-mans-ll.html\">Le Mans LL brushless</a></td><td>34 W</td><td>ca. 2,8 A</td><td>ca. 1,4 A</td></tr><tr><td><a href=\"products/winglet.html\">Winglet</a></td><td>3 W</td><td>0,25 A</td><td>alleen 12V</td></tr></table><p>De 24V-kolom is berekend uit het vermogen. Voor draaiuren en accucapaciteit lees je onze gids <a href=\"blog/hoeveel-stroom-verbruikt-een-12v-dakventilator.html\">hoeveel stroom een 12V dakventilator verbruikt</a>.</p>"
+    },
+    {
+      "h2": "Welke zekering gebruik je?",
+      "html": "<p>Kies een zekering boven de draaistroom van de ventilator en niet hoger dan wat de kabel aankan. Voor een ventilator van 80 W op 12V is dat een steekzekering van 10 A; op 24V geeft 5 A al genoeg ruimte.</p><ul><li>Le Mans of Round op 12V: 10 A.</li><li>Le Mans of Round op 24V: 5 A.</li><li>Le Mans LL op 12V: 5 A.</li><li>Winglet: 1 tot 2 A.</li></ul><p>Een motor trekt bij het opstarten even meer dan zijn draaistroom, daarom zeker je niet precies op de nominale stroom af. Ga ook niet zwaarder dan de kabel toelaat: een zekering van 20 A op 1,5 mm² kabel laat de kabel heet worden voordat de zekering springt. Plaats je ook een toerenregelaar, dan blijft de zekering gelijk, want de regelaar verlaagt alleen de stroom.</p>"
+    },
+    {
+      "h2": "Welke kabeldikte bij welke lengte?",
+      "html": "<p>Voor de meeste bussen is 2,5 mm² de juiste keuze op 12V; 1,5 mm² volstaat bij korte afstanden en op 24V. De grens is spanningsverlies, niet warmte: een ventilator die te weinig spanning krijgt draait langzamer en verplaatst minder lucht.</p><p>De tabel toont het spanningsverlies voor een Le Mans op volle snelheid (6 A op 12V, 3,3 A op 24V), bij de enkele afstand van zekering tot ventilator. Beide aders tellen mee, dus de koperlengte is twee keer de afstand. Mik op minder dan 3 procent.</p><table><tr><th>Afstand zekering tot ventilator</th><th>1,5 mm² op 12V</th><th>2,5 mm² op 12V</th><th>4 mm² op 12V</th><th>1,5 mm² op 24V</th></tr><tr><td>2 m</td><td>0,28 V (2,3%)</td><td>0,17 V (1,4%)</td><td>0,11 V (0,9%)</td><td>0,16 V (0,6%)</td></tr><tr><td>4 m</td><td>0,56 V (4,7%)</td><td>0,34 V (2,8%)</td><td>0,21 V (1,8%)</td><td>0,31 V (1,3%)</td></tr><tr><td>6 m</td><td>0,84 V (7,0%)</td><td>0,50 V (4,2%)</td><td>0,32 V (2,6%)</td><td>0,47 V (1,9%)</td></tr><tr><td>8 m</td><td>1,12 V (9,3%)</td><td>0,67 V (5,6%)</td><td>0,42 V (3,5%)</td><td>0,62 V (2,6%)</td></tr></table><p>Berekend met koper op 0,0175 ohm mm²/m. In een bestelbus zit de ventilator meestal 2 tot 4 meter van de accu, dan blijf je met 2,5 mm² binnen het doel. In een lange integraal camper of een bus met de accu voorin stap je op 12V over op 4 mm², of je controleert of het voertuig op 24V draait (zie <a href=\"blog/12v-of-24v-welke-spanning-heeft-je-voertuig.html\">12V of 24V: welke spanning heeft je voertuig</a>).</p>"
+    },
+    {
+      "h2": "Hoe sluit je een 3-standenschakelaar aan voor afzuigen en inblazen?",
+      "html": "<p>Een 3-standenschakelaar (aan-uit-aan) draait de polariteit naar de motor om, zodat de ene stand afzuigt en de andere inblaast. De Le Mans en Round zijn omkeerbaar en de schakelaars hieronder zijn ervoor gemaakt.</p><ol><li>Sluit de gezekerde plus en de min aan op de ingangscontacten van de schakelaar.</li><li>Sluit de twee draden van de ventilator aan op de uitgangscontacten.</li><li>In de schakelaar zijn de uitgangen tussen de twee standen gekruist, dus de motor krijgt plus en min omgewisseld.</li><li>De middenstand is uit.</li></ol><p>Volg de aansluitvolgorde op het datablad bij de schakelaar, want de nummering verschilt per schakelaarhuis. Kies de vorm die in je paneel past: de <a href=\"products/switch-round.html\">ronde 89-4002</a> voor een gat van Ø 20 mm, de <a href=\"products/switch-square.html\">vierkante 89-4005</a> of de <a href=\"products/switch-fan.html\">verlichte 89-4008</a> met ventilatorsymbolen, goed voor 25 A op 12V en 15 A op 24V. Ze kosten alle drie tussen € 12,10 en € 14,52 incl. btw. De Winglet zuigt alleen af en gebruikt zijn eigen <a href=\"products/switch-rocker.html\">aan/uit-wipschakelaar</a>.</p>"
+    },
+    {
+      "h2": "Waar komt de Speedcontrol?",
+      "html": "<p>De <a href=\"products/speedcontrol.html\">Speedcontrol 30-3004</a> komt tussen de zekering en de schakelaar, zodat de schakelaar de richting bepaalt en de regelaar de snelheid van 0 tot 100 procent. Hij accepteert 11 tot 30 VDC, dus dezelfde regelaar werkt in een 12V-bus en in 24V-vrachtwagens en bussen.</p><ul><li>Gezekerde plus en min naar de ingang van de regelaar.</li><li>Uitgang van de regelaar naar de ingang van de 3-standenschakelaar.</li><li>Uitgang van de schakelaar naar de ventilator.</li><li>Monteer de behuizing van 80 x 60 x 20 mm op een plek met wat lucht eromheen, de potmeter van 4k7 in het paneel.</li></ul><p>Met 25 A continu heeft hij ruim marge voor één ventilator of meerdere op één circuit. Hij kost € 90,75 incl. btw (€ 75,00 excl. btw). Een ventilator die 's nachts op halve snelheid draait is stiller en trekt ook minder uit de accu.</p>"
+    },
+    {
+      "h2": "Rekenvoorbeeld: Le Mans in een 12V bestelbus",
+      "html": "<p>Zo ziet een typische installatie eruit in een middelgrote bestelbus met de huishoudaccu onder de bijrijdersstoel en de ventilator midden op het dak.</p><ol><li>Ventilator: <a href=\"products/le-mans.html\">Le Mans</a> 12V, 80 W, ca. 6 A.</li><li>Afstand accu tot ventilator langs de kabelroute: 4 meter.</li><li>Kabel: 2,5 mm² tweeaderig, 2,8 procent verlies op volle snelheid (zie tabel).</li><li>Zekering: 10 A in de zekeringkast van de huishoudaccu.</li><li>Bediening: Speedcontrol in het plafondpaneel, daarna de verlichte schakelaar 89-4008 voor de richting.</li><li>Onderdelen bij ons: Le Mans vanaf € 66,55, Speedcontrol € 90,75, schakelaar € 14,52 incl. btw, plus € 9,50 verzending binnen Nederland.</li></ol><p>Zonder Speedcontrol doet de 3-standenschakelaar het werk op volle snelheid, dan blijf je voor ventilator en schakelaar onder € 80. Vloten en opbouwers die meerdere bussen uitrusten bestellen via een <a href=\"trade.html\">zakelijk account</a>, meer onderdelen voor dit type voertuig vind je op de <a href=\"vehicles/commercial-vans.html\">pagina bedrijfswagens</a>.</p>"
+    },
+    {
+      "h2": "Veelgemaakte fouten bij het aansluiten",
+      "html": "<p>De meeste klachten over dakventilatoren komen neer op dezelfde paar aansluitfouten, die je allemaal makkelijk voorkomt.</p><ul><li><strong>Dunne kabel uit een set</strong> over een lange afstand: de ventilator werkt maar draait traag.</li><li><strong>Zekering aan de ventilatorkant</strong>: de hele kabel naar het dak is onbeschermd.</li><li><strong>Slechte massa</strong> op een gelakt plaatdeel: leid de min terug naar de accu of een goed massapunt.</li><li><strong>Geen doorvoertule</strong> waar de kabel door het dak of langs een plaatrand gaat.</li><li><strong>24V-ventilator op 12V</strong> of andersom: controleer het label voordat je aansluit.</li></ul><p>Plan de kabelroute voordat je het dakgat zaagt, zodat de draad binnen de bekleding naar beneden komt en niet midden door het gat van Ø 230 mm.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welke zekering voor een 12V dakventilator?",
+      "a": "Voor een ventilator van 80 W zoals de Le Mans of Round op 12V gebruik je een zekering van 10 A. Op 24V is 5 A genoeg. Plaats de zekering dicht bij de accu zodat hij de hele kabel beschermt."
+    },
+    {
+      "q": "Welke kabeldikte voor een 12V dakventilator?",
+      "a": "Gebruik 2,5 mm² tot ongeveer 4 meter en 4 mm² bij langere afstanden op 12V. Op 24V houdt 1,5 mm² het spanningsverlies onder 3 procent tot 8 meter voor een ventilator van 80 W."
+    },
+    {
+      "q": "Hoe laat ik mijn dakventilator inblazen en afzuigen?",
+      "a": "Gebruik een 3-standenschakelaar (aan-uit-aan). Die wisselt de polariteit naar de motor zodat de ene stand afzuigt en de andere inblaast, met uit in het midden. Dit werkt alleen bij een omkeerbare ventilator zoals de Le Mans of Round."
+    },
+    {
+      "q": "Kan ik de snelheid van een 12V dakventilator regelen?",
+      "a": "Ja, met een toerenregelaar tussen de zekering en de richtingschakelaar. De Speedcontrol 30-3004 werkt op 11 tot 30 VDC en regelt van 0 tot 100 procent, dus hij past in 12V- en 24V-voertuigen."
+    }
+  ]
+}
