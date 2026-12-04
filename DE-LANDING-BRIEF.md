@@ -26,3 +26,31 @@ FAQ (4, FAQPage): 12V oder 24V? · Passt er neben Solarmodule (64 mm)? · Wie la
 Techniek: hreflang de + en + nl + x-default, canonical, og-tags, Product JSON-LD met echte prijs, in sitemap.xml en llms.txt, Umami pagina + koopknop plek de-lemans, daarna `cd ../seo-gap && python3 indexnow.py pegasusdepot`.
 
 Niet doen: geen 'getestet'-claim, geen beoordelingscijfers, geen nieuwe garantie- of retourbeloftes, geen bol-affiliatelinks, geen em- of en-dashes, geen levering beloven buiten de tabel.
+
+---
+
+# Brief Duitse pagina Turbo III (directeur, 4 dec 2026, GROTE_ZETTEN #21a)
+
+Bouwvoorwaarde: pas bouwen na de meting van de-lemans op 13 dec (10+ DE/AT/CH-bezoekers, 2+ koopknop-kliks) of als die meting dan nog niet kan. Model: page_de_lemans() in build.py.
+
+URL: /de/dachluefter-turbo-iii.html
+Title (max 60): Turbo III Lüfter ohne Strom, 120 m³/h · Pegasus Depot
+Description (120-160): Windbetriebener Dachlüfter Turbo III: ca. 120 m³/h bei 100 km/h, null Watt, nur 59,5 mm hoch, Ausschnitt 80 mm. Versand nach Deutschland in 2 bis 3 Werktagen.
+H1: Turbo III Dachlüfter ohne Strom für Boot, Hundebox und Kastenwagen
+
+Feiten (alleen uit data/catalog.json, id turbo-iii; niets erbij verzinnen):
+- windbetrieben, kein Stromverbrauch, Funktion Absaugen
+- ca. 120 m³/h bei 100 km/h (weniger bei niedriger Geschwindigkeit und im Stand)
+- Haube Ø 210 mm, nur 59,5 mm hoch, 2 Kugellager
+- Dachausschnitt Ø 80 mm, Einbautiefe 14,5 mm, Dachstärke 1 bis 17 mm
+- mit Innengitter und Auf/Zu-Ventil, Montage ohne Kleber
+- ABS, Weiß oder Schwarz, 0,55 kg
+
+Prijzen: uitlezen uit catalog.json (02-6000 Weiß en 02-6100 Schwarz, nu 96,80 incl. btw), niet overtypen. Verzending: zone Germany uit BRAND['shipping'] (zoals de-lemans).
+
+FAQ (4, FAQPage, vertaald uit catalog faq): Hilft er gegen Kondenswasser im Winter? · Kann ich ihn im Winter schließen? · Wie viel Luft bewegt er? · Passt er unter meinen Dachträger?
+
+Interne link: van en naar /de/dachluefter-le-mans.html ('Mit Strom und auch im Stand: Le Mans').
+Techniek: hreflang de + en + nl + x-default, canonical, og-tags, Product JSON-LD met echte prijs en gtin, sitemap.xml, llms.txt, Umami plek de-turbo, daarna indexnow.
+Niet doen: geen 'getestet', geen beoordelingscijfers, geen nieuwe beloftes, geen bol-affiliatelinks, geen em- of en-dashes.
+Meetpunt 18 dec (of 14 d na livegang): 10+ DE/AT/CH-bezoekers, 1+ koopknop-klik.
