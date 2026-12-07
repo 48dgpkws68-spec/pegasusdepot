@@ -344,7 +344,6 @@
   "Vehicle ventilation, explained by people who install it.": "Voertuigventilatie, uitgelegd door mensen die het zelf monteren.",
   "Buying guides, installation notes and answers to the questions bodybuilders, fleet managers and owners ask us every week.": "Koopgidsen, montagetips en antwoorden op de vragen die carrosseriebouwers, wagenparkbeheerders en eigenaren ons elke week stellen.",
   "Fast out, easy back.": "Snel weg, makkelijk terug.",
-  "Orders placed before 15:00 CET on working days ship the same day from our warehouse in the Netherlands. Netherlands and Belgium: next working day. Germany, France, Austria, Denmark: 2 to 3 working days. Rest of EU: 3 to 5 working days. UK, Switzerland, Norway: 4 to 7 working days, duties may apply.": "Bestellingen op werkdagen voor 15:00 uur gaan dezelfde dag weg uit ons magazijn in Nederland. Nederland en België: volgende werkdag. Duitsland, Frankrijk, Oostenrijk, Denemarken: 2 tot 3 werkdagen. Rest van de EU: 3 tot 5 werkdagen. VK, Zwitserland, Noorwegen: 4 tot 7 werkdagen, invoerrechten mogelijk.",
   "Netherlands & Belgium": "Nederland & België",
   "Germany, France, Luxembourg, Austria, Denmark": "Duitsland, Frankrijk, Luxemburg, Oostenrijk, Denemarken",
   "Rest of EU": "Rest van de EU",
@@ -437,7 +436,6 @@
   "Pegasus Depot · Vehicle Ventilation & Roof Hatches": "Pegasus Depot · Voertuigventilatie & dakluiken",
   "In stock in the Netherlands, shipped within 24h across Europe.": "Op voorraad in Nederland, binnen 24 uur verzonden door heel Europa.",
   "EU shipping from €{n}, Netherlands next day": "Verzending in de EU vanaf €9,50, Nederland volgende dag",
-  "Orders placed before 15:00 CET ship the same working day from our warehouse in the Netherlands. Shipping starts at €{n} in the Netherlands (roof hatches add a flat €{m} oversize fee).": "Bestellingen voor 15:00 uur worden dezelfde werkdag verzonden vanuit ons magazijn in Nederland. Verzending kost in Nederland €9,50 (dakluiken krijgen een vaste toeslag van €{m} voor groot formaat).",
   "incl. 21% VAT · shipping from €{n} · ex-VAT invoicing for trade accounts": "incl. 21% btw · verzending vanaf €9,50 · zakelijke accounts factuur excl. btw",
   "incl. 21% VAT · +€{n} flat oversize fee on orders with roof hatches": "incl. 21% btw · +€{n} vaste toeslag groot formaat bij bestellingen met dakluiken",
   "{p} per order": "{p} per bestelling",
@@ -471,7 +469,6 @@
   "Add black to cart": "Zwart in winkelwagen",
   "Specs and winter FAQ": "Specificaties en winter-FAQ",
   "Turbo III · Ø 80 mm": "Turbo III · Ø 80 mm",
-  "Order before 15:00 CET on a working day: ships the same day, Netherlands and Belgium next working day.": "Op werkdagen vóór 15:00 besteld: dezelfde dag verzonden, in Nederland en België de volgende werkdag in huis.",
   "Roof hatches add a flat oversize fee of": "Voor dakluiken komt er een vaste toeslag bij van",
   "Business orders": "Zakelijk bestellen",
   "Order on proforma, without a trade account.": "Bestel op proforma, zonder zakelijk account.",
@@ -498,7 +495,6 @@
   "and we will check whether we can ship to you.": "dan kijken wij of we naar jou kunnen verzenden.",
   "Ask for a proforma": "Vraag een proforma aan",
   "In time for the holidays.": "Op tijd voor de feestdagen.",
-  "Order before 15:00 on a working day and it ships the same day: Netherlands and Belgium next working day, Germany, France, Austria or Denmark in 2 to 3 working days, the rest of the EU in 3 to 5. Unused items can go back within 30 days.": "Bestel vóór 15:00 op een werkdag en het gaat dezelfde dag de deur uit: Nederland en België de volgende werkdag, Duitsland, Frankrijk, Oostenrijk of Denemarken in 2 tot 3 werkdagen, de rest van de EU in 3 tot 5. Ongebruikte artikelen mogen binnen 30 dagen retour.",
   "Add 12V white to cart": "12V wit in winkelwagen",
   "Add 12V black to cart": "12V zwart in winkelwagen",
   "The Le Mans is also in our own bol.com store": "De Le Mans staat ook in onze eigen bol-winkel",
@@ -529,5 +525,9 @@
   "4 to 7 working days, duties may apply": "4 tot 7 werkdagen, invoerrechten mogelijk",
   "Quote before you order": "Offerte voordat je bestelt",
   "UK, Switzerland, Norway": "VK, Zwitserland, Noorwegen",
-  "Short answer": "Kort antwoord"
+  "Short answer": "Kort antwoord",
+  "Order before 15:00 CET Monday to Wednesday or before 12:00 on Thursday: ships the same day, Netherlands and Belgium next working day. Ordered after Thursday 12:00? It ships on Monday and arrives on Tuesday.": "Maandag t/m woensdag vóór 15:00 of donderdag vóór 12:00 besteld: dezelfde dag verzonden, in Nederland en België de volgende werkdag in huis. Na donderdag 12:00 besteld? Dan gaat het maandag de deur uit en heb je het dinsdag.",
+  "Orders placed before 15:00 CET Monday to Wednesday, or before 12:00 CET on Thursday, ship the same day from our warehouse in the Netherlands. Orders placed after Thursday 12:00 ship on Monday. Netherlands and Belgium: next working day after dispatch, so orders after Thursday 12:00 arrive on Tuesday. Germany, France, Austria, Denmark: 2 to 3 working days. Rest of EU: 3 to 5 working days. UK, Switzerland, Norway: 4 to 7 working days, duties may apply.": "Bestellingen van maandag t/m woensdag vóór 15:00 uur, of donderdag vóór 12:00 uur, gaan dezelfde dag weg uit ons magazijn in Nederland. Bestellingen na donderdag 12:00 uur gaan maandag weg. Nederland en België: de werkdag na verzending, dus na donderdag 12:00 besteld is dinsdag in huis. Duitsland, Frankrijk, Oostenrijk, Denemarken: 2 tot 3 werkdagen. Rest van de EU: 3 tot 5 werkdagen. VK, Zwitserland, Noorwegen: 4 tot 7 werkdagen, invoerrechten mogelijk.",
+  "Order before 15:00 Monday to Wednesday or before 12:00 on Thursday and it ships the same day (orders after Thursday 12:00 ship on Monday): Netherlands and Belgium next working day, Germany, France, Austria or Denmark in 2 to 3 working days, the rest of the EU in 3 to 5. Unused items can go back within 30 days.": "Bestel maandag t/m woensdag vóór 15:00 of donderdag vóór 12:00 en het gaat dezelfde dag de deur uit (na donderdag 12:00 besteld gaat maandag weg): Nederland en België de volgende werkdag, Duitsland, Frankrijk, Oostenrijk of Denemarken in 2 tot 3 werkdagen, de rest van de EU in 3 tot 5. Ongebruikte artikelen mogen binnen 30 dagen retour.",
+  "Orders placed before 15:00 CET Monday to Wednesday, or before 12:00 on Thursday, ship the same day from our warehouse in the Netherlands. Orders after Thursday 12:00 ship on Monday. Shipping starts at €{n} in the Netherlands (roof hatches add a flat €{m} oversize fee).": "Bestellingen van maandag t/m woensdag vóór 15:00 uur, of donderdag vóór 12:00 uur, worden dezelfde dag verzonden vanuit ons magazijn in Nederland. Na donderdag 12:00 besteld gaat maandag weg. Verzending kost in Nederland €9,50 (dakluiken krijgen een vaste toeslag van €{m} voor groot formaat)."
 }
