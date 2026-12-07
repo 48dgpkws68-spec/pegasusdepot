@@ -1120,6 +1120,29 @@ def write_catalog_js():
     }
     (ROOT / ('assets/js/catalog-nl.js' if LANG == 'nl' else 'assets/js/catalog.js')).write_text('window.CATALOG=' + json.dumps(slim, ensure_ascii=False) + ';')
 
+# Shopify-productcategorie (standaardtaxonomie) per catalogus-categorie, 7 dec 2026: nodig voor de Shopify Catalogus
+# waarmee Agentic Storefronts producten aan ChatGPT, Copilot en Meta AI geven. Per product te overschrijven in TAXONOMY_PRODUCT.
+TAXONOMY = {
+    'rooftop-ventilators': 'Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Climate Control',
+    'interior-valves': 'Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Climate Control',
+    'floor-ventilation': 'Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Climate Control',
+    'fans-blowers': 'Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Climate Control > Blower Motors',
+    'controls': 'Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Power & Electrical Systems',
+    'roof-hatches': 'Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Frame & Body Parts',
+    'lighting': 'Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Lighting',
+    'indoor-climate': 'Home & Garden > Household Appliances > Climate Control Appliances > Fans > Ceiling Fans',
+}
+TAXONOMY_PRODUCT = {
+    'speedcontrol': 'Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Climate Control > Climate Control Modules',
+    'seal-foam': 'Hardware > Building Materials > Weather Stripping & Weatherization Supplies > Weatherstrip Seal',
+    'ceilingflow-frame': 'Home & Garden > Household Appliance Accessories > Fan Accessories > Fan Mounting Kits & Brackets',
+    'air-purifier-small': 'Home & Garden > Household Appliances > Climate Control Appliances > Air Purifiers',
+    'air-purifier-large': 'Home & Garden > Household Appliances > Climate Control Appliances > Air Purifiers',
+}
+
+def taxonomy(p):
+    return TAXONOMY_PRODUCT.get(p['id']) or TAXONOMY.get(p['category'], '')
+
 def write_shopify_csv():
     cols = ['Handle', 'Title', 'Body (HTML)', 'Vendor', 'Product Category', 'Type', 'Tags', 'Published', 'Option1 Name', 'Option1 Value', 'Option2 Name', 'Option2 Value', 'Option3 Name', 'Option3 Value', 'Variant SKU', 'Variant Grams', 'Variant Inventory Tracker', 'Variant Inventory Qty', 'Variant Inventory Policy', 'Variant Fulfillment Service', 'Variant Price', 'Variant Compare At Price', 'Variant Requires Shipping', 'Variant Taxable', 'Variant Barcode', 'Image Src', 'Image Position', 'Image Alt Text', 'Gift Card', 'SEO Title', 'SEO Description', 'Variant Weight Unit', 'Status']
     rows = []
@@ -1133,7 +1156,7 @@ def write_shopify_csv():
         for i, v in enumerate(p['variants']):
             row = {c: '' for c in cols}
             if i == 0:
-                row.update({'Title': p['name'], 'Body (HTML)': body, 'Vendor': 'Pegasus Depot', 'Type': CAT[p['category']]['name'], 'Tags': tags, 'Published': 'TRUE', 'SEO Title': f'{p["name"]} · {p["tagline"]}', 'SEO Description': p['summary'][:320], 'Status': 'active'})
+                row.update({'Title': p['name'], 'Body (HTML)': body, 'Vendor': 'Pegasus Depot', 'Product Category': taxonomy(p), 'Type': CAT[p['category']]['name'], 'Tags': tags, 'Published': 'TRUE', 'SEO Title': f'{p["name"]} · {p["tagline"]}', 'SEO Description': p['summary'][:320], 'Status': 'active'})
             row['Handle'] = p['id']
             for n, on in enumerate(opt_names):
                 row[f'Option{n+1} Name'] = on if i == 0 else ''
