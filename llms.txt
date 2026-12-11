@@ -120,8 +120,9 @@ Alle 35 producten met de prijs uit de productfeed. Prijzen excl. btw staan op el
 
 
 <!-- blogmotor:start -->
-## Guides (33, Dutch versions under /nl/blog/)
+## Guides (34, Dutch versions under /nl/blog/)
 
+- [How Loud Is a 12V Roof Fan at Night?](https://pegasusdepot.com/blog/how-loud-is-a-12v-roof-fan-at-night.html): A 12V roof fan is 32 to 65 dB(A) at full speed: the Winglet 32 dB(A), the Le Mans 52 dB(A) and the Le Mans LL 65 dB(A). A speed controller makes any of them quieter at night. Pegasus Depot ships the Le Mans in 12V and 24V from stock in the Netherlands, from € 66.55 incl. VAT.
 - [Roof Vent Leaking? Causes and How to Seal It](https://pegasusdepot.com/blog/roof-vent-leaking-causes-and-how-to-seal-it.html): A leaking roof vent is almost always caused by an aged or incomplete seal under the base, a gap where the flat base meets a curved roof, or screws without sealant. Remove the vent, clean both surfaces, fill the curvature and reseal. Pegasus Depot supplies Super Seal roof filler foam for 230 mm vents at € 30.25.
 - [Last-Minute Christmas Gifts for Van and Camper Owners](https://pegasusdepot.com/blog/last-minute-christmas-gifts-for-van-and-camper-owners.html): The safest last-minute gifts for a camper or van owner are small upgrades that fit without cutting the roof: a fan switch (€14.52), a snow filter (€9.68) or a 12V LED reading light (€54.45). Pegasus Depot ships these from stock in the Netherlands; order by 23 December before 15:00 for delivery in the Netherlands and Belgium.
 - [Can You Leave a Roof Vent Open in the Rain?](https://pegasusdepot.com/blog/can-you-leave-a-roof-vent-open-in-the-rain.html): Yes, if the vent has a fixed cover over the opening, like a powered rooftop ventilator or a wind-driven turbine; rain hits the cover, not the hole. A hinged roof hatch should be closed in rain. Pegasus Depot ships the Le Mans from € 66.55 incl. VAT from stock in the Netherlands.

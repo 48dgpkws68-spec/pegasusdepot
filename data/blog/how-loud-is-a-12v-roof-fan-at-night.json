@@ -1,0 +1,67 @@
+{
+  "slug": "how-loud-is-a-12v-roof-fan-at-night",
+  "title": "How Loud Is a 12V Roof Fan at Night?",
+  "meta_title": "Quiet Roof Fan for a Van: Noise in dB(A)",
+  "meta": "How loud is a 12V roof fan while you sleep? Compare 32, 52 and 65 dB(A) fans, see how speed control lowers noise and pick the quietest setup for your van.",
+  "excerpt": "Roof fan noise ranges from a whisper to a hairdryer depending on the model and the speed. This guide compares real dB(A) figures and shows how to set up a van that stays quiet at night.",
+  "answer": "A 12V roof fan is 32 to 65 dB(A) at full speed: the Winglet 32 dB(A), the <a href=\"products/le-mans.html\">Le Mans</a> 52 dB(A) and the Le Mans LL 65 dB(A). A speed controller makes any of them quieter at night. Pegasus Depot ships the Le Mans in 12V and 24V from stock in the Netherlands, from € 66.55 incl. VAT.",
+  "date": "2026-12-11",
+  "keywords": [
+    "quiet roof fan for van",
+    "12v roof fan noise",
+    "roof fan db",
+    "silent camper roof vent",
+    "roof fan at night",
+    "speedcontrol roof fan"
+  ],
+  "vehicle": "campers",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "How loud is a typical 12V roof fan?",
+      "html": "<p>A typical 12V roof fan runs between 32 and 65 dB(A) at full speed, which is the range from a quiet bedroom to a normal conversation. The figure on the spec sheet is the noise at nominal speed, so the fan is quieter whenever you run it slower.</p><p>The three powered fans in our range show how wide that spread is. The <a href=\"products/winglet.html\">Winglet mini roof fan</a> is rated at 32 dB(A), the <a href=\"products/le-mans.html\">Le Mans</a> and the <a href=\"products/rooftop-round.html\">Round</a> at 52 dB(A) and the brushless <a href=\"products/le-mans-ll.html\">Le Mans LL</a> at 65 dB(A).</p>"
+    },
+    {
+      "h2": "Noise comparison table",
+      "html": "<p>The table below puts the noise rating next to the airflow, because a quiet fan that moves too little air will not keep a van dry overnight.</p><table><tr><th>Fan</th><th>Noise</th><th>Airflow</th><th>Power</th><th>Price incl. VAT</th></tr><tr><td>Winglet</td><td>32 dB(A)</td><td>65 m³/h</td><td>3 W</td><td>€ 89.00 to € 102.85</td></tr><tr><td>Le Mans</td><td>52 dB(A)</td><td>850 m³/h</td><td>80 W</td><td>€ 66.55 to € 127.05</td></tr><tr><td>Round</td><td>52 dB(A)</td><td>850 m³/h</td><td>80 W</td><td>€ 72.60 to € 127.05</td></tr><tr><td>Le Mans LL</td><td>65 dB(A)</td><td>515 m³/h (12V)</td><td>34 W</td><td>€ 187.55 to € 199.65</td></tr></table><p>The Le Mans LL trades noise for efficiency: it uses 34 W instead of 80 W, which matters on a small battery, but it is the loudest of the four at full speed.</p>"
+    },
+    {
+      "h2": "What do the dB(A) numbers mean in practice?",
+      "html": "<p>Every 10 dB(A) step sounds roughly twice as loud to the human ear, so 52 dB(A) is perceived as about four times louder than 32 dB(A). A difference of 3 dB(A) is just noticeable, which means small differences between fans matter less than the speed you choose.</p><ul><li><strong>Around 30 dB(A):</strong> a quiet bedroom or a whisper. Most people sleep through it.</li><li><strong>Around 50 dB(A):</strong> a quiet office or light rain on the roof. Fine during the day, noticeable when you try to sleep right under it.</li><li><strong>Around 65 dB(A):</strong> normal conversation. Good for fast airing out, too loud for a bed directly below.</li></ul><p>Rated figures are measured under fixed conditions. In a van, a thin metal roof and the distance to your pillow change what you actually hear.</p>"
+    },
+    {
+      "h2": "How does speed control make a roof fan quieter?",
+      "html": "<p>Running a fan slower is the most effective way to cut its noise, because both motor hum and air rush drop as the blades turn slower. The <a href=\"products/speedcontrol.html\">Speedcontrol 30-3004</a> (€ 90.75 incl. VAT) regulates a 12V or 24V fan from 0 to 100% with a 4k7 potentiometer and handles up to 25 A continuous.</p><p>A practical night setting is the lowest speed that still keeps the windows free of condensation. Start at full speed while cooking or after a shower, then turn the dial down before bed until you can no longer hear the fan from your pillow. The air still moves, just slower.</p><p>The Speedcontrol takes 11 to 30 VDC input, so the same unit works in a 12V camper and a 24V truck or bus. Its waterproof housing measures 80 x 60 x 20 mm and connects with 6.3 mm flat connectors, which makes it easy to mount next to the fan switch.</p><p>A plain 3-way switch such as the <a href=\"products/switch-fan.html\">Fan Switch 89-4008</a> (€ 14.52 incl. VAT) only gives you on, off and direction. It is cheaper but leaves the fan at its rated 52 dB(A) whenever it runs.</p>"
+    },
+    {
+      "h2": "Worked example: a quiet night setup for a two-person van",
+      "html": "<p>A two-person panel van with a bed under the rear roof needs steady extraction at night and strong airflow after cooking. One way to cover both:</p><ol><li>Fit a Le Mans 12V over the kitchen area, away from the bed, for 850 m³/h when you need it.</li><li>Wire it through the Speedcontrol so you can run it slowly overnight instead of switching it off.</li><li>Add a Winglet at 32 dB(A) above the bed if you want a near-silent extra outlet, drawing only 3 W.</li><li>Make sure fresh air can come in low down, otherwise the fan works harder and louder for the same result.</li></ol><p>Parts cost in this example: Le Mans from € 66.55, Speedcontrol € 90.75 and Winglet from € 89.00, so from € 246.30 incl. VAT before shipping (€ 9.50 per order within the Netherlands).</p>"
+    },
+    {
+      "h2": "Other ways to reduce roof fan noise",
+      "html": "<p>Besides speed, the way a fan is mounted decides how much sound reaches the bed. A few installation details help:</p><ul><li><strong>Place the fan away from the bed.</strong> Distance lowers the noise you hear, and the kitchen is where you need the airflow anyway.</li><li><strong>Give the fan an inlet.</strong> A fan pulling against a sealed van has to work harder. Our guide on <a href=\"blog/floor-ventilators-explained-why-your-roof-fan-needs-an-inlet.html\">floor ventilators and inlets</a> explains why.</li><li><strong>Seal the base properly.</strong> <a href=\"products/seal-foam.html\">Super Seal roof filler foam</a> (€ 30.25 incl. VAT) fills the gap under the Le Mans and Round base, which also stops rattles against the roof.</li><li><strong>Check the wiring.</strong> A cable that is too thin makes a fan run below its intended speed. See <a href=\"blog/how-to-wire-a-12v-roof-fan-fuse-cable-and-switch.html\">how to wire a 12V roof fan</a> for fuse and cable sizes.</li></ul>"
+    },
+    {
+      "h2": "Which roof fan is quietest for sleeping?",
+      "html": "<p>The Winglet is the quietest fan in our range at 32 dB(A), but at 65 m³/h it is a top-up for small spaces, not a main fan. For most vans the best balance is a Le Mans or Round with a Speedcontrol: strong airflow when you are awake and a low, steady hum at night.</p><p>Choose the Le Mans LL when battery use matters more than silence, for example on a small leisure battery without solar. Its 34 W draw is well under half of the 80 W Le Mans; our guide on <a href=\"blog/how-much-power-does-a-12v-roof-fan-use.html\">roof fan power use</a> works out the amp-hours. Pegasus Depot ships the Le Mans, Round, Le Mans LL, Winglet and Speedcontrol from stock in the Netherlands; see the <a href=\"vehicles/campers.html\">campers page</a> for the full range.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a 52 dB(A) roof fan too loud to sleep with?",
+      "a": "At full speed 52 dB(A) is comparable to a quiet office, which light sleepers notice. Run the fan at a lower speed with a speed controller and the noise drops clearly while air keeps moving."
+    },
+    {
+      "q": "What is the quietest 12V roof fan for a van?",
+      "a": "In the Pegasus Depot range the Winglet mini roof fan is the quietest at 32 dB(A). It moves 65 m³/h, so it works best as an extra outlet next to a larger fan."
+    },
+    {
+      "q": "Does a brushless roof fan run quieter?",
+      "a": "Not automatically. The brushless Le Mans LL is rated at 65 dB(A) at full speed, louder than the 52 dB(A) Le Mans. Its advantage is lower power use, 34 W instead of 80 W."
+    },
+    {
+      "q": "Can I make my existing roof fan quieter?",
+      "a": "Yes. Add a speed controller, mount the fan away from the bed, seal the base and give the van a fresh air inlet so the fan does not have to pull against a closed space."
+    }
+  ]
+}
