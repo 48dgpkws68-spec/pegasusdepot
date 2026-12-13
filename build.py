@@ -433,7 +433,16 @@ def header(depth=0):
     bundle_items = ''.join(f'<a class="m-item" href="{r}bundles/{b["id"]}.html"><img src="{r}{sq(b["images"][0],200)}" alt=""><div><b>{esc(b["name"])}</b><span>{esc(b["tagline"])}</span></div></a>' for b in hero_b)
     kit_items = ''.join(f'<a class="m-item" href="{r}bundles/{b["id"]}.html"><img src="{r}{sq(b["images"][0],200)}" alt=""><div><b>{esc(b["name"])}</b><span>Save {int(b["discount"]*100)}%</span></div></a>' for b in hero_b[:2])
     best_items = ''.join(f'<a class="m-item" href="{r}products/{p["id"]}.html"><img src="{r}{sq(p["images"][0],200)}" alt="{esc(p["name"])}"><div><b>{esc(p["short_name"])}</b><span>{money(ex_of(price_from(p)))}</span></div></a>' for p in best)
-    return f'''
+    xmas_bar = ''
+    if _dt.date.today() <= _dt.date(2026, 12, 23):
+        if LANG == 'nl':
+            xm_txt = '<b>Op tijd voor kerst:</b> bestel uiterlijk 23 dec (NL/BE) of 21 dec (DE/FR/AT/DK), voor 15:00.'
+            xm_link = f'<a href="{r}blog/last-minute-kerstcadeaus-voor-camper-en-busjesbezitters.html" data-umami-event="lastminute-balk" style="color:inherit;text-decoration:underline">Last-minute cadeaus</a>'
+        else:
+            xm_txt = '<b>In time for Christmas:</b> order by 23 Dec (NL/BE) or 21 Dec (DE/FR/AT/DK), before 15:00.'
+            xm_link = f'<a href="{r}blog/last-minute-christmas-gifts-for-van-and-camper-owners.html" data-umami-event="lastminute-balk" style="color:inherit;text-decoration:underline">Last-minute gifts</a>'
+        xmas_bar = f'<div class="xmas-bar" style="background:#C9A96A;color:#111;text-align:center;font-size:13px;line-height:1.5;padding:7px 14px">{xm_txt} {xm_link}</div><script>if(new Date()>new Date("2026-12-24T00:00:00+01:00")){{var x=document.currentScript.previousElementSibling;x&&x.remove()}}</script>'
+    return f'''{xmas_bar}
 <div class="announce"><a class="lang-hint" href="__ALT_URL__" hreflang="{'nl' if LANG == 'en' else 'en'}" lang="{'nl' if LANG == 'en' else 'en'}">{'Nederlands? Bekijk deze site in het Nederlands' if LANG == 'en' else 'English? View this site in English'}</a><span>EU shipping from €9.50, Netherlands next day</span><span>Ships within 24h from stock</span><span>Trade &amp; fleet accounts welcome</span><span>EMC approved · Dutch engineered</span></div>
 <header class="header"><div class="wrap header-in">
   <a class="logo" href="/{PREFIX}" aria-label="Pegasus Depot home">{LOGO_IMG}<span>PEGASUS<small>DEPOT</small></span></a>
