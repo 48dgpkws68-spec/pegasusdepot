@@ -1,0 +1,67 @@
+{
+  "slug": "how-to-stop-condensation-in-a-van-in-winter",
+  "title": "How to Stop Condensation in a Van in Winter",
+  "meta_title": "Stop Van Condensation in Winter: Fan, Inlet, Amps",
+  "meta": "How to stop condensation in a van in winter: low continuous extraction with a 12V roof fan, a low inlet, real amp draw overnight and what insulation adds.",
+  "excerpt": "Winter nights turn every cold panel in a van into a wet surface. This guide shows the airflow setup that keeps it dry, with real fan specs, overnight battery use and a step list.",
+  "answer": "You stop winter condensation in a van by extracting moist air continuously at low speed through a roof fan while dry air enters low down, and by keeping warm air away from cold metal. A <a href=\"products/le-mans.html\">Le Mans</a> on a speed control does this on 12V. Pegasus Depot ships the Le Mans in 12V and 24V from stock in the Netherlands, from € 66.55 incl. VAT.",
+  "date": "2026-12-14",
+  "keywords": [
+    "how to stop condensation in van winter",
+    "van condensation winter",
+    "campervan condensation at night",
+    "12v roof fan condensation",
+    "van ventilation winter",
+    "stop damp in campervan"
+  ],
+  "vehicle": "campers",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "Why does a van get so much condensation in winter?",
+      "html": "<p>A van gets condensation in winter because warm, moist air inside meets metal panels and glass that are close to the outside temperature. When that air cools below its dew point on the cold surface, the water it carries turns into droplets.</p><p>Three sources supply the moisture on a winter night:</p><ul><li><strong>Breathing and sweating:</strong> every person in a closed van adds water vapour all night long.</li><li><strong>Cooking and boiling water:</strong> a pan of pasta or a kettle releases a large amount of steam in a few minutes.</li><li><strong>Wet gear:</strong> coats, boots, towels and a wet dog dry out inside the van and the water goes into the air.</li></ul><p>In summer the panels are warm and the same moisture stays in the air. In winter the roof, the rear doors and the windscreen are the coldest surfaces, so that is where the water shows up first. The physics is covered in more depth in our general guide on <a href=\"blog/condensation-in-vans-and-campers-how-ventilation-solves-it.html\">condensation in vans and campers</a>.</p>"
+    },
+    {
+      "h2": "Is opening a window enough to stop condensation?",
+      "html": "<p>Opening a window helps a little, but it rarely stops condensation on a cold night. A cracked window exchanges air slowly and unevenly, it lets in rain and cold draughts across the bed, and moist air near the ceiling still finds the cold roof panel.</p><p>What works is a controlled route for the air: moist air leaves at the highest point, through the roof, and replacement air enters low down, away from where you sleep. That gives a steady flow through the whole living space instead of a cold spot by one window.</p>"
+    },
+    {
+      "h2": "Which roof fan setup keeps a van dry overnight?",
+      "html": "<p>The setup that keeps a van dry overnight is a reversible roof fan running in extraction mode at low speed for the whole night, paired with a low inlet. Low speed is the key: you want a constant small exchange of air, not a gale that chills the van and makes the heater work harder.</p><table><tr><th>Fan</th><th>Max airflow</th><th>Power</th><th>Noise</th><th>Price incl. VAT</th></tr><tr><td>Le Mans</td><td>850 m³/h</td><td>80 W (approx. 6 A at 12V)</td><td>52 dB(A)</td><td>€ 66.55 to € 127.05</td></tr><tr><td>Le Mans LL brushless</td><td>515 m³/h (12V)</td><td>34 W</td><td>65 dB(A)</td><td>€ 187.55 to € 199.65</td></tr><tr><td>Round</td><td>850 m³/h</td><td>80 W</td><td>52 dB(A)</td><td>€ 72.60 to € 127.05</td></tr><tr><td>Winglet mini fan</td><td>65 m³/h</td><td>3 W</td><td>32 dB(A)</td><td>€ 89.00 to € 102.85</td></tr></table><p>The <a href=\"products/le-mans.html\">Le Mans</a> and the <a href=\"products/rooftop-round.html\">Round</a> both suck and blow, so you set them to extract in winter. Add the <a href=\"products/speedcontrol.html\">Speedcontrol 30-3004</a> (€ 90.75 incl. VAT, 0 to 100% range, 11 to 30 VDC) to turn the fan down to a quiet trickle. The <a href=\"products/winglet.html\">Winglet</a> is the low-power choice for a small van or a sleeping area: 3 W and 32 dB(A) at full speed.</p>"
+    },
+    {
+      "h2": "How much battery does a roof fan use overnight in winter?",
+      "html": "<p>A roof fan uses between about 2.5 Ah and 60 Ah over a ten-hour winter night at 12V, depending on the model and the speed. The figures below are worked out from the rated power at full speed, so they are the upper limit.</p><table><tr><th>Fan at full speed, 12V</th><th>Current</th><th>10 hours</th></tr><tr><td>Winglet, 3 W</td><td>0.25 A</td><td>2.5 Ah</td></tr><tr><td>Le Mans LL, 34 W</td><td>approx. 2.8 A</td><td>approx. 28 Ah</td></tr><tr><td>Le Mans or Round, 80 W</td><td>approx. 6 A</td><td>approx. 60 Ah</td></tr></table><p><strong>Worked example:</strong> two people in a panel van with a 100 Ah leisure battery. Running a Le Mans flat out for ten hours would take most of the usable capacity, which nobody needs for condensation. Turned down on the Speedcontrol, the draw falls well below the full-speed figure; check the real current with a clamp meter at the speed you choose and multiply by your hours. If the battery is small, the Winglet over the bed uses 2.5 Ah a night even at full speed. Our guide on <a href=\"blog/how-much-power-does-a-12v-roof-fan-use.html\">how much power a 12V roof fan uses</a> has more examples.</p>"
+    },
+    {
+      "h2": "Where should the fresh air come in?",
+      "html": "<p>Fresh air should come in low down and on the opposite side of the van from the roof fan, so the flow sweeps across the whole space. Without an inlet the fan only pulls air through gaps, and its real airflow drops.</p><ul><li>A <a href=\"products/floor-ventilator-80.html\">floor ventilator Ø 80 mm</a> (€ 54.45 incl. VAT) or <a href=\"products/floor-ventilator-129.html\">Ø 129 mm</a> (€ 60.50 incl. VAT) gives a fixed low inlet.</li><li>The <a href=\"products/floor-ventilator-rvs.html\">stainless steel floor ventilator</a> (€ 90.75 to € 102.85 incl. VAT) suits floors that get wet and dirty.</li><li>Place the inlet away from the bed and from the heater outlet, so cold air does not hit you or fight the heater.</li></ul><p>For snowy conditions, the <a href=\"products/snowfilter.html\">Snow Filter 89-5011</a> (€ 9.68 incl. VAT) fits the Le Mans and Round, not the Le Mans LL. See <a href=\"blog/winter-ventilation-snow-filters-and-keeping-air-moving.html\">winter ventilation with snow filters</a> for fitting tips.</p>"
+    },
+    {
+      "h2": "Ventilation, insulation or a dehumidifier: what does each do?",
+      "html": "<p>Ventilation removes the moisture, insulation moves the cold surface away from the warm air, and a dehumidifier collects water without bringing in outside air. Each solves a different part of the problem.</p><table><tr><th>Measure</th><th>What it does</th><th>Limit</th></tr><tr><td>Roof fan + low inlet</td><td>Takes moist air out all night</td><td>Uses battery; needs a roof cut-out</td></tr><tr><td>Insulation</td><td>Keeps inner surfaces warmer, so less reaches the dew point</td><td>Bare metal ribs and windows stay cold; moisture still has to go somewhere</td></tr><tr><td>Dehumidifier</td><td>Collects water from the air</td><td>Mains models need hook-up; small units collect slowly</td></tr></table><p><strong>Decision rule:</strong> if you sleep in the van off-grid, start with a fan and inlet, then improve insulation where water still appears. A dehumidifier is a useful extra on a campsite with hook-up, not a replacement for air exchange.</p>"
+    },
+    {
+      "h2": "Step by step: a winter anti-condensation routine",
+      "html": "<ol><li>Set the roof fan to extraction and turn it down to a low, quiet speed before you go to bed.</li><li>Keep the low inlet open; close it only when wind drives snow or rain straight in.</li><li>Run the fan at a higher speed while cooking, and for ten to fifteen minutes after.</li><li>Dry wet coats and boots in a vented spot, not on the bed or against the rear doors.</li><li>Keep the heater on low rather than off and on; a steady temperature reduces cold spots.</li><li>In the morning, wipe any remaining water and run the fan at full speed for a short while to dry the van.</li></ol><p>Need a full kit for a conversion? See our <a href=\"vehicles/campers.html\">camper and motorhome ventilation</a> page, or <a href=\"contact.html\">contact us</a> for advice on your layout.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Should I leave my roof vent open in winter?",
+      "a": "Yes, a roof vent should stay open in winter if you sleep in the van, ideally with the fan extracting at low speed. Closing it traps the moisture from breathing and cooking inside. Fit a snow filter on a Le Mans or Round when snow is expected."
+    },
+    {
+      "q": "Why is my van wet inside every morning in winter?",
+      "a": "Moist air from breathing and cooking condenses on cold metal and glass overnight. The fix is a constant small flow of air out through the roof and in low down, plus insulation on the coldest panels."
+    },
+    {
+      "q": "Does a 12V roof fan drain the battery overnight?",
+      "a": "At full speed an 80 W fan draws about 6 A at 12V, which adds up over a night. At low speed on a speed control the draw is much lower, and a 3 W Winglet uses about 2.5 Ah over ten hours."
+    },
+    {
+      "q": "Is a dehumidifier better than a roof fan in a van?",
+      "a": "Not off-grid. A roof fan with a low inlet removes moisture continuously on 12V, while most dehumidifiers need mains power. On hook-up a dehumidifier can help as an extra."
+    }
+  ]
+}
