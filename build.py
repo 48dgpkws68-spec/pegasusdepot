@@ -359,12 +359,12 @@ PRIVATE = json.load(open(ROOT / 'data/private.json')) if (ROOT / 'data/private.j
 ANALYTICS_HTML = PRIVATE.get('analytics_html', '')
 # site verification tags (Search Console, Bing) live in data/private.json: {"gsc_meta": "...", "bing_meta": "..."}
 VERIFY_HTML = (f'<meta name="google-site-verification" content="{PRIVATE["gsc_meta"]}">' if PRIVATE.get('gsc_meta') else '') + (f'<meta name="msvalidate.01" content="{PRIVATE["bing_meta"]}">' if PRIVATE.get('bing_meta') else '')
-FORM_TARGET = PRIVATE.get('form_target') or BRAND['email']
-FORM_ENDPOINT_B64 = base64.b64encode(('https://formsubmit.co/' + FORM_TARGET).encode()).decode()
+# sinds 15 dec 2026 eigen ontvanger (opslag, push, mail); via FormSubmit kwam nooit iemand op thank-you.html
+FORM_ENDPOINT_B64 = base64.b64encode(b'https://formulier.1v1battles.com/sn/pegasus').decode()
 def form_open(subject, depth=0, cls='form', extra=''):
     r = rel(depth)
     return (f'<form class="{cls}" action="#" method="POST" data-fs="{FORM_ENDPOINT_B64}" {extra}>'
-            f'<input type="hidden" name="_subject" value="{esc(subject)}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">'
+            f'<input type="hidden" name="formulier" value="{esc(subject)}"><input type="hidden" name="_subject" value="{esc(subject)}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">'
             f'<input type="hidden" name="_next" value="{SITE_URL}/{PREFIX}thank-you.html?form=1"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">')
 
 def jsonld(obj):
@@ -992,7 +992,7 @@ def page_privacy():
 <p class="lead" style="margin-bottom:18px">We only collect the data needed to process your order, answer your questions and, if you opt in, send you occasional product updates. We never sell your data.</p>
 <h3 class="h3">What we store</h3><p class="lead" style="margin:8px 0 18px">Name, company, address, email, phone, order history and, for trade accounts, VAT number. Payment details are processed by our payment provider and never stored on our servers.</p>
 <h3 class="h3">Cookies</h3><p class="lead" style="margin:8px 0 18px">Your cart is stored in your browser's local storage. We use privacy-friendly analytics without cross-site tracking.</p>
-<h3 class="h3">Who processes your data</h3><p class="lead" style="margin:8px 0 18px">Orders and payments are handled by Shopify (Shopify International Ltd., Ireland) on our behalf; the contact and trade forms are delivered through FormSubmit. Both act as processors and only receive the data needed to complete your order or answer your message. Carriers receive your name, address and phone number for delivery.</p><h3 class="h3">Your rights</h3><p class="lead" style="margin:8px 0 18px">You can request, correct or delete your data at any time by emailing martin@pegasusdepot.com.</p></div></section>'''
+<h3 class="h3">Who processes your data</h3><p class="lead" style="margin:8px 0 18px">Orders and payments are handled by Shopify (Shopify International Ltd., Ireland) on our behalf; the contact and trade forms are received on our own server in Germany (hosted by Hetzner). Both act as processors and only receive the data needed to complete your order or answer your message. Carriers receive your name, address and phone number for delivery.</p><h3 class="h3">Your rights</h3><p class="lead" style="margin:8px 0 18px">You can request, correct or delete your data at any time by emailing martin@pegasusdepot.com.</p></div></section>'''
     return simple_page('privacy.html', 'Privacy Policy', 'How Pegasus Depot handles your personal data: what we store for orders and questions, who processes it on our behalf, cookies and your rights.', body)
 
 def page_checkout():
