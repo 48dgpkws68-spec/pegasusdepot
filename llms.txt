@@ -120,8 +120,9 @@ Alle 35 producten met de prijs uit de productfeed. Prijzen excl. btw staan op el
 
 
 <!-- blogmotor:start -->
-## Guides (36, Dutch versions under /nl/blog/)
+## Guides (37, Dutch versions under /nl/blog/)
 
+- [Camper Winter Storage: Roof Vents Open or Closed?](https://pegasusdepot.com/blog/camper-winter-storage-roof-vents-open-or-closed.html): In winter storage, leave covered roof vents open and shut hinged roof hatches if the vehicle stands outdoors; indoors, a hatch can stay slightly open. Keep one low inlet clear as well. Pegasus Depot supplies a snow filter for the Le Mans and Round fans at € 9.68, from stock in the Netherlands.
 - [Replace a Camper Roof Vent: What Size Do You Need?](https://pegasusdepot.com/blog/replace-a-camper-roof-vent-measure-the-cut-out-and-choose-the-size.html): To replace a camper roof vent, measure the bare roof opening, not the cover, then the roof thickness. Many campers have a 400 x 400 mm square opening. Pegasus Depot fans need a round hole, Ø 230 mm for the Le Mans (€ 127.05 in 12V), so a larger square opening needs a closing panel first or a 530 x 530 mm hatch.
 - [How to Stop Condensation in a Van in Winter](https://pegasusdepot.com/blog/how-to-stop-condensation-in-a-van-in-winter.html): You stop winter condensation in a van by extracting moist air continuously at low speed through a roof fan while dry air enters low down, and by keeping warm air away from cold metal. A Le Mans on a speed control does this on 12V. Pegasus Depot ships the Le Mans in 12V and 24V from stock in the Netherlands, from € 66.55 incl. VAT.
 - [How Loud Is a 12V Roof Fan at Night?](https://pegasusdepot.com/blog/how-loud-is-a-12v-roof-fan-at-night.html): A 12V roof fan is 32 to 65 dB(A) at full speed: the Winglet 32 dB(A), the Le Mans 52 dB(A) and the Le Mans LL 65 dB(A). A speed controller makes any of them quieter at night. Pegasus Depot ships the Le Mans in 12V and 24V from stock in the Netherlands, from € 66.55 incl. VAT.
