@@ -1,0 +1,71 @@
+{
+  "slug": "12v-roof-fan-not-working-repair-or-replace",
+  "title": "12V Roof Fan Not Working: Repair or Replace?",
+  "meta_title": "12V Roof Fan Not Working: Repair or Replace",
+  "meta": "12V roof fan not working? Test the fuse, switch, wiring, valve and motor in the right order, then compare part prices with the cost of a new fan.",
+  "excerpt": "A dead roof fan is often a fuse, a switch or a bad connection and not the motor. Here is the test order, what each separate part costs and the point where a new fan is the better buy.",
+  "answer": "Repair a 12V roof fan if the fault is the fuse, switch, wiring, valve or seal; replace it if the motor stays dead on a direct fused 12V supply or the housing is cracked. Pegasus Depot supplies switches from € 12.10, interior valves from € 42.35 and a complete <a href=\"products/le-mans.html\">Le Mans</a> 12V fan for € 127.05 incl. VAT.",
+  "date": "2026-12-17",
+  "keywords": [
+    "12v roof fan not working",
+    "roof fan replacement parts",
+    "camper roof fan repair",
+    "roof vent fan switch replacement",
+    "replace van roof fan",
+    "roof fan motor not turning"
+  ],
+  "vehicle": "general",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "Why has my 12V roof fan stopped working?",
+      "html": "<p>A 12V roof fan that stops usually has a fault in its supply, its switch or its motor, and the symptom tells you where to look first. Match what your fan does with the table before you take anything off the ceiling.</p><table><tr><th>What the fan does</th><th>Check first</th><th>Likely outcome</th></tr><tr><td>Nothing at all, no sound</td><td>Fuse, then voltage at the switch</td><td>Fuse, connection or switch</td></tr><tr><td>Runs in one direction only</td><td>3-way switch</td><td>New switch, because the motor has shown it can run</td></tr><tr><td>Runs slowly in both directions</td><td>Voltage at the fan, earth, dirt on the blades</td><td>Wiring repair or cleaning</td></tr><tr><td>Full speed works, low speed does not</td><td>Speed controller and its potentiometer</td><td>Controller</td></tr><tr><td>Hums but does not turn</td><td>Power off, then turn the blades by hand</td><td>Blockage or worn motor</td></tr><tr><td>Runs well, hardly any air</td><td>Interior valve, snow filter, air inlet</td><td>Open, clean or replace the valve</td></tr><tr><td>Runs well, water on the ceiling</td><td>Seal under the base</td><td>Reseal</td></tr></table><p>The second row only applies to reversible fans such as the <a href=\"products/le-mans.html\">Le Mans</a> and the <a href=\"products/rooftop-round.html\">Round</a>. The <a href=\"products/le-mans-ll.html\">Le Mans LL</a> and the <a href=\"products/winglet.html\">Winglet</a> are extraction fans and are meant to run one way.</p>"
+    },
+    {
+      "h2": "In which order do you test a dead roof fan?",
+      "html": "<p>Test from the battery towards the roof, because the cheap and easy parts come first. You need a multimeter, a screwdriver and about half an hour.</p><ol><li><strong>Fuse.</strong> Measure it, because a hairline break is hard to see. Replace it once with the same rating. If it blows again, stop and look for a short circuit or a seized motor. Never fit a heavier fuse.</li><li><strong>Battery voltage.</strong> Write down the reading with the fan switched on. Every later reading is compared with this one.</li><li><strong>Switch input.</strong> No voltage here means the fault is in the cable or a connector between the fuse and the switch.</li><li><strong>Switch output.</strong> Measure in both positions. On a 3-way switch the reading should change from plus to minus. Good input and no output means a failed switch.</li><li><strong>Valve contact.</strong> Some rotating valves have an optional micro-switch that cuts the fan when the valve is closed. Open the valve fully and test again.</li><li><strong>Fan connector.</strong> Measure with the fan switched on. A reading more than about 0.5 V below the battery points to thin cable, a corroded connector or a poor earth.</li><li><strong>Direct test.</strong> Disconnect the fan from the vehicle wiring and feed it briefly from the battery through a 10 A fuse. If it runs, the fan is fine. If it stays still with free blades, the motor is the problem.</li></ol><p>Keep fingers away from the blades and switch the circuit off before you touch them. The 10 A value is for an 80 W fan at 12V; fuses for other fans and cable sizes per length are in our <a href=\"blog/how-to-wire-a-12v-roof-fan-fuse-cable-and-switch.html\">roof fan wiring guide</a>.</p>"
+    },
+    {
+      "h2": "Which roof fan parts can you replace separately?",
+      "html": "<p>Switches, speed controllers, interior valves, grilles and the foam under the base can all be replaced without buying a new fan. The prices below are from our own catalogue.</p><table><tr><th>Part</th><th>Solves</th><th>Incl. VAT</th><th>Ex VAT</th></tr><tr><td><a href=\"products/switch-round.html\">3-way switch, round</a> or <a href=\"products/switch-square.html\">square</a></td><td>No output, or one direction only</td><td>€ 12.10</td><td>€ 10.00</td></tr><tr><td><a href=\"products/switch-fan.html\">Illuminated fan switch 89-4008</a></td><td>Same fault, with fan symbols</td><td>€ 14.52</td><td>€ 12.00</td></tr><tr><td><a href=\"products/speedcontrol.html\">Speedcontrol 30-3004</a></td><td>Faulty or missing speed control</td><td>€ 90.75</td><td>€ 75.00</td></tr><tr><td><a href=\"products/v12-valve.html\">V12 valve, manual</a></td><td>Broken louvres or a valve that will not close</td><td>€ 42.35</td><td>€ 35.00</td></tr><tr><td><a href=\"products/rotating-valve-300.html\">Rotating valve 300 mm</a></td><td>Broken twist valve</td><td>€ 42.35</td><td>€ 35.00</td></tr><tr><td><a href=\"products/grill-large.html\">Large grille 270 mm</a></td><td>Cracked or missing finger guard</td><td>€ 24.20</td><td>€ 20.00</td></tr><tr><td><a href=\"products/seal-foam.html\">Super Seal foam</a></td><td>Gap under the base on a curved roof</td><td>€ 30.25</td><td>€ 25.00</td></tr></table><p>The 3-way switches suit our DC roof fans. The valves and foam are made for fans with a 230 mm roof cut-out, so measure the hole before ordering for a fan from another maker.</p><p>Fan blades and motors for the Le Mans are not listed in the shop. You can ask about them through the <a href=\"contact.html\">contact page</a>: send the article number of your fan, the voltage and a photo of the damage.</p>"
+    },
+    {
+      "h2": "When is a new fan cheaper than a repair?",
+      "html": "<p>A new fan is the better buy as soon as the motor fails the direct test or the housing is cracked, because a complete 12V Le Mans costs € 127.05 incl. VAT. For every other fault, repair the part that failed.</p><ul><li><strong>Replace only the part</strong> if the fan runs in the direct test and the housing is sound.</li><li><strong>Replace the fan</strong> if the motor is dead, grinds, or gets very hot after a short run.</li><li><strong>Replace the fan</strong> if the roof ring or cover is brittle or cracked. Sealant will not hold on plastic that keeps moving.</li><li><strong>Do both jobs together</strong> if the seal leaks and the motor is noisy. The fan has to come off the roof to be resealed, so you only do that work once.</li></ul><p>Parts you bought for the old fan are not wasted. A 3-way switch, an interior valve and a Speedcontrol all carry over to a new Le Mans or Round. That makes it safe to start with the cheap part.</p>"
+    },
+    {
+      "h2": "Worked example: three faults and what they cost",
+      "html": "<p>The same complaint, a roof fan that does not work, can cost anything from € 12.10 to € 157.30 in parts. Here are three common cases for a 12V fan with a 230 mm cut-out, incl. VAT and before shipping.</p><table><tr><th>Case</th><th>Parts</th><th>Total</th></tr><tr><td>A: extracts but no longer blows</td><td>Round 3-way switch € 12.10</td><td>€ 12.10</td></tr><tr><td>B: runs well, but the valve is broken and the base leaks</td><td>V12 valve € 42.35 + Super Seal foam € 30.25</td><td>€ 72.60</td></tr><tr><td>C: motor dead on a direct supply, curved roof</td><td>Le Mans 12V € 127.05 + Super Seal foam € 30.25</td><td>€ 157.30</td></tr></table><p>Case B is where people hesitate. A new fan would not save the valve, because the interior valve is a separate part, and you would still have to seal the base. The repair at € 72.60 is the logical choice while the motor is healthy.</p><p>If the motor in case B is already grinding, add the fan now: € 72.60 plus € 127.05 makes € 199.65. Shipping is € 9.50 per order in the Netherlands and € 18.50 to Belgium, so one order for everything also saves a second delivery. You need flexible roof sealant as well, from your local supplier.</p>"
+    },
+    {
+      "h2": "Which new fan fits the old hole?",
+      "html": "<p>A round cut-out of 230 mm takes a Le Mans, a Round or a Le Mans LL without cutting the roof again. Measure the hole itself from the inside, not the cover on the roof.</p><table><tr><th>Fan</th><th>Airflow</th><th>Power</th><th>Direction</th><th>12V price incl. VAT</th></tr><tr><td><a href=\"products/le-mans.html\">Le Mans</a></td><td>850 m³/h</td><td>80 W</td><td>In and out</td><td>€ 127.05</td></tr><tr><td><a href=\"products/rooftop-round.html\">Round</a></td><td>850 m³/h</td><td>80 W</td><td>In and out</td><td>€ 127.05</td></tr><tr><td><a href=\"products/le-mans-ll.html\">Le Mans LL</a></td><td>515 m³/h</td><td>34 W</td><td>Out only</td><td>€ 187.55</td></tr></table><p>Choose the Le Mans or Round if you want to keep your 3-way switch and Speedcontrol. The brushless LL has no brushes to wear, but it only extracts. The separate Speedcontrol is not meant for it: for the LL you order the version with built-in speed control at € 199.65. For a hole of another size, see <a href=\"blog/roof-vent-sizes-explained-cut-outs-for-every-fan-and-hatch.html\">roof vent sizes explained</a>.</p><p>Check the voltage on the label of the old fan too. Trucks and coaches often run on 24V, and the 24V versions cost the same as the 12V ones.</p>"
+    },
+    {
+      "h2": "How do you stop it happening again?",
+      "html": "<p>Keep moisture out of the connections and dirt off the blades, and you remove two avoidable causes of a failing fan. Both jobs fit in the yearly check of the vehicle.</p><ul><li>Use crimped, sealed connectors above the ceiling and leave a small drip loop in the cable.</li><li>Wipe the blades clean on both sides. Uneven dirt causes vibration, and vibration wears the bearings.</li><li>Do not run the fan against a closed valve.</li><li>Run the fan for a few minutes every month during winter storage.</li><li>Look at the sealant around the base before each winter.</li></ul><p>The full routine is in our <a href=\"blog/maintenance-of-vehicle-ventilation-cleaning-and-troubleshooting.html\">ventilation maintenance guide</a>. If water is the main problem, start with <a href=\"blog/roof-vent-leaking-causes-and-how-to-seal-it.html\">why a roof vent leaks and how to seal it</a>. Workshops that repair several vehicles can order parts through a <a href=\"trade.html\">trade account</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why does my roof fan only work in one direction?",
+      "a": "On a reversible fan the 3-way switch is the first suspect. It swaps plus and minus to change direction, and if one set of contacts is worn the fan only runs one way. The motor itself has shown that it can run. A replacement switch costs € 12.10 incl. VAT."
+    },
+    {
+      "q": "How do I test a 12V roof fan motor?",
+      "a": "Disconnect the fan from the vehicle wiring and connect it briefly to the battery through a fuse, 10 A for an 80 W fan at 12V. If it runs, look for the fault in the wiring or switch. If it does not run and the blades turn freely by hand, the motor has most likely failed."
+    },
+    {
+      "q": "Can I replace just the motor of a roof fan?",
+      "a": "That depends on the fan and on whether the motor is available. Pegasus Depot does not list separate Le Mans motors or fan blades in the shop, but you can ask through the contact page with the article number of your fan. Compare any quote with the price of a complete 12V Le Mans, € 127.05 incl. VAT."
+    },
+    {
+      "q": "Can I fit a new roof fan in the old hole?",
+      "a": "Yes, if the cut-out matches. The Le Mans, Round and Le Mans LL all use a 230 mm round opening. Remove all the old sealant first and reseal the new base completely."
+    },
+    {
+      "q": "Why does my roof fan keep blowing its fuse?",
+      "a": "A fuse that blows again straight away points to a short circuit in the cable or a motor that is stuck. Disconnect the fan and fit a fuse of the same rating. If it now holds, the fan is the cause; if it still blows, the cable is damaged. Do not fit a heavier fuse."
+    }
+  ]
+}
