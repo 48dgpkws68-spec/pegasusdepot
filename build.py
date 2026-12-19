@@ -713,6 +713,7 @@ def page_shop():
   </aside>
   <div>
     <div class="shop-top"><div><span id="shop-count" style="font-weight:700"></span> <span class="muted">· prices ex VAT, incl. VAT alongside</span></div><div style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm mob-filter" id="mob-filter">Filters</button><select id="sort" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name A to Z</option></select></div></div>
+    <p class="light-line" style="font-size:14px;color:var(--text-2);margin:0 2px 16px;line-height:1.6"><b>Also lighting for your vehicle</b> <a href="?cat=lighting" data-umami-event="verlichting-klik" data-umami-event-plek="shop" style="color:var(--gold);text-decoration:underline">LED dome lights, reading lights and rock lights, 12V and 24V</a>.</p>
     <div class="grid grid-3" id="shop-grid">{''.join(card(p) for p in sorted(PRODUCTS, key=lambda p: {'turbo-iii': 0, 'le-mans': 1}.get(p['id'], 2)))}</div>
   </div>
 </div></section>
