@@ -120,8 +120,9 @@ Alle 35 producten met de prijs uit de productfeed. Prijzen excl. btw staan op el
 
 
 <!-- blogmotor:start -->
-## Guides (39, Dutch versions under /nl/blog/)
+## Guides (40, Dutch versions under /nl/blog/)
 
+- [12V LED Ceiling Light: Which One for a Camper, Bus or Ambulance?](https://pegasusdepot.com/blog/12v-24v-led-ceiling-light-for-campers-buses-and-ambulances.html): A 12V LED ceiling light of about 230 lumens suits each 2 to 2.5 m² of camper, bus or ambulance floor. Choose a round light for small ceilings and a rectangular 368 lumen light for wider ones. Pegasus Depot supplies the round Ø 150 mm light for 12V and 24V with blue night light at € 48.40 incl. VAT.
 - [Roof Fan Spare Parts: Which Switch, Valve, Seal and Controller Fit Which Fan](https://pegasusdepot.com/blog/roof-fan-spare-parts-which-switch-valve-seal-and-controller-fit.html): Most roof fan repairs need only a switch (from € 12.10), an interior valve (from € 42.35), filler foam (€ 30.25) or a Speedcontrol (€ 90.75); all switches fit every DC roof fan, valves fit the Le Mans, Le Mans LL and Round. Pegasus Depot ships these parts from stock in the Netherlands, see the V12 valve page for current prices.
 - [12V Roof Fan Not Working: Repair or Replace?](https://pegasusdepot.com/blog/12v-roof-fan-not-working-repair-or-replace.html): Repair a 12V roof fan if the fault is the fuse, switch, wiring, valve or seal; replace it if the motor stays dead on a direct fused 12V supply or the housing is cracked. Pegasus Depot supplies switches from € 12.10, interior valves from € 42.35 and a complete Le Mans 12V fan for € 127.05 incl. VAT.
 - [Camper Winter Storage: Roof Vents Open or Closed?](https://pegasusdepot.com/blog/camper-winter-storage-roof-vents-open-or-closed.html): In winter storage, leave covered roof vents open and shut hinged roof hatches if the vehicle stands outdoors; indoors, a hatch can stay slightly open. Keep one low inlet clear as well. Pegasus Depot supplies a snow filter for the Le Mans and Round fans at € 9.68, from stock in the Netherlands.

@@ -1,0 +1,67 @@
+{
+  "slug": "12v-24v-led-ceiling-light-for-campers-buses-and-ambulances",
+  "title": "12V LED Ceiling Light: Which One for a Camper, Bus or Ambulance?",
+  "meta_title": "12V LED Ceiling Light for Camper or Bus",
+  "meta": "Which 12V or 24V LED ceiling light fits your camper, bus or ambulance? Compare lumens, size, night light and wiring, and calculate how many lights you need.",
+  "excerpt": "A round 230 lumen light or a rectangular 368 lumen one, and how many of them? This guide gives a simple lumen rule, the wiring colours for full, half and night light, and the battery use per evening.",
+  "answer": "A 12V LED ceiling light of about 230 lumens suits each 2 to 2.5 m² of camper, bus or ambulance floor. Choose a round light for small ceilings and a rectangular 368 lumen light for wider ones. Pegasus Depot supplies the <a href=\"products/lighting-round.html\">round Ø 150 mm light</a> for 12V and 24V with blue night light at € 48.40 incl. VAT.",
+  "date": "2026-12-21",
+  "keywords": [
+    "12v led ceiling light camper",
+    "24v led interior light bus",
+    "led dome light 12v",
+    "blue night light camper",
+    "ambulance interior light led",
+    "replace halogen dome light with led"
+  ],
+  "vehicle": "campers",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "Which 12V LED ceiling light fits which vehicle?",
+      "html": "<p>A round Ø 150 mm light fits small or broken-up ceilings, while a 350 x 140 mm rectangular light suits long, clear ceilings in buses and ambulances. Both run on 12V and 24V DC, have a white working light and a blue night light, and are less than 14 mm thick.</p><table><tr><th>Light</th><th>Output</th><th>Power at 100%</th><th>Size</th><th>Protection</th><th>Price incl. VAT</th></tr><tr><td><a href=\"products/lighting-round.html\">Dome LED Light Round</a></td><td>approx. 230 lm</td><td>2.0 W</td><td>Ø 150 x 13.5 mm</td><td>IP67, IK10</td><td>€ 48.40</td></tr><tr><td><a href=\"products/lighting-rectangle.html\">Dome LED Light Rectangle</a></td><td>approx. 368 lm</td><td>approx. 3.2 W</td><td>350 x 140 x 13.6 mm</td><td>IP66 (IP67 optional), IK10</td><td>€ 78.65</td></tr><tr><td><a href=\"products/flower-power.html\">Flower Power valve with LED</a></td><td>not specified</td><td>not specified</td><td>Ø 280 mm</td><td>interior use</td><td>€ 84.70</td></tr><tr><td><a href=\"products/reading-light.html\">LED Reading Light</a></td><td>spot, not specified</td><td>a few watts</td><td>surface mount</td><td>interior use</td><td>€ 54.45</td></tr></table><p>Trade buyers pay € 40.00 ex VAT for the round light and € 65.00 ex VAT for the rectangular one. The price per lumen is almost identical, about € 0.21 incl. VAT, so let the shape of the ceiling decide.</p><ul><li><strong>Camper or motorhome:</strong> round lights between the roof vent, lockers and bed, plus a reading light at the bunk.</li><li><strong>Bus or coach:</strong> rectangular lights in a row above the aisle.</li><li><strong>Ambulance:</strong> rectangular lights over the patient area. This model is listed as EMC approved, which matters near radio and medical equipment.</li><li><strong>Horse truck:</strong> round lights, because they are sealed to IP67 and the blue mode does not disturb the animals.</li></ul>"
+    },
+    {
+      "h2": "How many lumens do you need in a camper or bus?",
+      "html": "<p>Plan about 100 lumens per square metre of floor for general interior light. Roughly half of the light reaches the floor in a typical vehicle interior, so 100 lumens per square metre gives around 50 lux, enough to cook, load and move around safely.</p><p>Measure the floor, multiply length by width, multiply by 100 and divide by the output of one light. Round the result up.</p><table><tr><th>Example interior</th><th>Floor</th><th>Lumens needed</th><th>Round lights (230 lm)</th><th>Rectangular lights (368 lm)</th></tr><tr><td>Camper living area, 3.0 x 1.8 m</td><td>5.4 m²</td><td>540 lm</td><td>3 (€ 145.20)</td><td>2 (€ 157.30)</td></tr><tr><td>Van load area, 3.4 x 1.7 m</td><td>5.8 m²</td><td>580 lm</td><td>3 (€ 145.20)</td><td>2 (€ 157.30)</td></tr><tr><td>Horse truck, 4.0 x 2.2 m</td><td>8.8 m²</td><td>880 lm</td><td>4 (€ 193.60)</td><td>3 (€ 235.95)</td></tr><tr><td>Minibus cabin, 6.0 x 2.0 m</td><td>12 m²</td><td>1,200 lm</td><td>6 (€ 290.40)</td><td>4 (€ 314.60)</td></tr></table><p>The 100 lumen rule is a planning figure, not a standard. Dark wall panels need more light, white panels slightly less. A workbench or patient treatment area needs far more light than an aisle, so add lights there and check the specification for your vehicle type.</p>"
+    },
+    {
+      "h2": "How do you wire the white, half-power and blue night light?",
+      "html": "<p>The round and rectangular dome lights have four wires: black is ground, red is 100% white, white is 50% white and blue is the night light. You choose the mode by putting plus on one of the three coloured wires, so no separate dimmer is needed.</p><table><tr><th>Wire</th><th>Function</th><th>Round light</th><th>Rectangular light</th></tr><tr><td>Black</td><td>Ground (minus)</td><td>always connected</td><td>always connected</td></tr><tr><td>Red</td><td>White light at 100%</td><td>230 lm, 2.0 W</td><td>368 lm, 3.2 W</td></tr><tr><td>White</td><td>White light at 50%</td><td>115 lm, 1.0 W</td><td>184 lm</td></tr><tr><td>Blue</td><td>Blue night light</td><td>0.5 W</td><td>1 W</td></tr></table><ol><li>Disconnect the battery and check that the old lighting cable is dead.</li><li>Fit a fuse at the supply, matched to the cable you use. The lights themselves draw so little that the fuse protects the cable.</li><li>Connect black to ground.</li><li>Take the fused plus to the centre contact of an on-off-on switch. Connect red to one side and white to the other. You now have full, off and half on one switch.</li><li>Put the blue wire on its own on/off switch, so the night light can be reached from the bed or the driver's seat.</li><li>Test all three modes before you fix the light to the ceiling.</li></ol><p>The <a href=\"products/switch-round.html\">round 3-way switch 89-4002</a> (€ 12.10 incl. VAT) is an on-off-on type for 12V and 24V. It is made to reverse fans, but one half of its contacts also works as a selector between the red and white wires. Leave the crossed fan wiring off in that case.</p>"
+    },
+    {
+      "h2": "Why do these lights have a blue night light?",
+      "html": "<p>A blue night light gives just enough light to find the door, the toilet or a patient without switching on the bright white LEDs. The round light uses 6 blue LEDs at 0.5 W and the rectangular light 12 blue LEDs at 1 W.</p><p>In a horse truck or ambulance the soft mode keeps animals and patients calm while you check on them. In a coach it marks the aisle on a night journey. In a camper, mount the night light near the step or toilet rather than above the pillow, because many people sleep best in full darkness.</p><p>The white light is approximately 5000 K, a neutral daylight tone. That is ideal for cooking, cleaning and working, but cooler than a living room lamp. For a warmer evening mood in a camper, use the 50% mode or keep a separate warm lamp for the seating area.</p>"
+    },
+    {
+      "h2": "Can you replace halogen dome lights with LED?",
+      "html": "<p>Yes, a complete LED light is a straightforward replacement for an old halogen dome, because it uses the same 12V or 24V supply and far less current. A 10 W halogen capsule typically gives about 120 to 140 lumens, so one 2 W round LED light at 230 lumens is clearly brighter. A 20 W capsule gives roughly 280 to 350 lumens, which is the class of the 368 lumen rectangular light.</p><p>Check four things before you order:</p><ul><li><strong>Footprint:</strong> measure the old housing. A new Ø 150 mm light only hides the old screw holes and cable opening if they fall inside that circle.</li><li><strong>Voltage:</strong> trucks, buses and coaches often have 24V, campers and vans 12V. Our guide <a href=\"blog/12v-or-24v-which-voltage-does-your-vehicle-use.html\">12V or 24V: which voltage does your vehicle use?</a> shows how to check. The dome lights accept both.</li><li><strong>Number of wires:</strong> an old dome usually has two wires. For the 50% and night modes you need one extra wire per mode, or you only connect red and use full light.</li><li><strong>Old dimmer:</strong> remove a dimmer made for halogen bulbs and use the 50% wire instead.</li></ul>"
+    },
+    {
+      "h2": "How much battery does LED lighting use per evening?",
+      "html": "<p>Three round LED lights at full power use 6 W, or 0.5 A at 12V. An evening of four hours costs 2 Ah. Three 10 W halogen lights would use 30 W, 2.5 A and 10 Ah for the same four hours.</p><table><tr><th>Camper with 12V battery</th><th>Power</th><th>Current</th><th>Use</th></tr><tr><td>3 round LED lights at 100%, 4 hours</td><td>6 W</td><td>0.5 A</td><td>2.0 Ah</td></tr><tr><td>3 round LED lights at 50%, 4 hours</td><td>3 W</td><td>0.25 A</td><td>1.0 Ah</td></tr><tr><td>1 round light on blue, 8 hours</td><td>0.5 W</td><td>0.04 A</td><td>0.33 Ah</td></tr><tr><td>3 halogen lights of 10 W, 4 hours</td><td>30 W</td><td>2.5 A</td><td>10 Ah</td></tr></table><p>At 24V the current halves for the same power. Lighting is therefore a small item on the energy budget, and a roof fan asks for much more. See <a href=\"blog/how-much-power-does-a-12v-roof-fan-use.html\">how much power a 12V roof fan uses</a> for that calculation.</p>"
+    },
+    {
+      "h2": "Do you need a waterproof interior light?",
+      "html": "<p>IP67 or IP66 is worth having wherever the interior is hosed down or gets damp, such as a horse truck, ambulance, animal transport vehicle or wet room. IP67 means dust-tight and protected against short immersion. IP66 means dust-tight and protected against strong water jets.</p><p>The rating covers the light, not your cable joint. Keep the connection above the ceiling panel dry and insulated, and seal the cable opening. IK10 is the impact rating, useful where luggage, hooves or stretchers can hit the ceiling. In a dry camper the sealing is a bonus, since condensation cannot reach the LEDs.</p><p>If the ceiling position is already taken by a roof fan, combine the two: the Flower Power valve closes off a Le Mans or Round fan and is available with 21 white and 9 blue LEDs. Order that one for 12V or 24V specifically, because it is not dual voltage. More options for your vehicle are on the <a href=\"vehicles/campers.html\">campers and motorhomes page</a> and the <a href=\"vehicles/buses-coaches.html\">buses and coaches page</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I use a 12V LED light on 24V?",
+      "a": "Only if the light is specified for both voltages. The round and rectangular Dome LED Lights accept 12V and 24V DC. The LED reading light and rock light are 12V only, and the Flower Power LED valve is sold in a separate 12V and 24V version."
+    },
+    {
+      "q": "How many LED lights do I need in a camper van?",
+      "a": "Count on about 100 lumens per square metre of floor. A living area of 3.0 x 1.8 m needs about 540 lumens, which means three round lights of 230 lumens or two rectangular lights of 368 lumens."
+    },
+    {
+      "q": "Can I dim a 12V LED ceiling light?",
+      "a": "The Dome LED Lights have a built-in 50% mode on the white wire. Connect red and white to an on-off-on switch and you can choose between full light, off and half light without a separate dimmer."
+    },
+    {
+      "q": "Will an LED light drain my leisure battery overnight?",
+      "a": "No, not in night mode. One round light on blue uses 0.5 W, which is about 0.33 Ah from a 12V battery over eight hours. Even at full power the same light uses only about 1.3 Ah in eight hours."
+    }
+  ]
+}
