@@ -434,14 +434,12 @@ def header(depth=0):
     kit_items = ''.join(f'<a class="m-item" href="{r}bundles/{b["id"]}.html"><img src="{r}{sq(b["images"][0],200)}" alt=""><div><b>{esc(b["name"])}</b><span>Save {int(b["discount"]*100)}%</span></div></a>' for b in hero_b[:2])
     best_items = ''.join(f'<a class="m-item" href="{r}products/{p["id"]}.html"><img src="{r}{sq(p["images"][0],200)}" alt="{esc(p["name"])}"><div><b>{esc(p["short_name"])}</b><span>{money(ex_of(price_from(p)))}</span></div></a>' for p in best)
     xmas_bar = ''
-    if _dt.date.today() <= _dt.date(2026, 12, 23):
+    if _dt.date.today() <= _dt.date(2027, 1, 5):
         if LANG == 'nl':
-            xm_txt = '<b>Op tijd voor kerst:</b> bestel uiterlijk 23 dec (NL/BE) of 21 dec (DE/FR/AT/DK), voor 15:00.'
-            xm_link = f'<a href="{r}blog/last-minute-kerstcadeaus-voor-camper-en-busjesbezitters.html" data-umami-event="lastminute-balk" style="color:inherit;text-decoration:underline">Last-minute cadeaus</a>'
+            xm_txt = '<b>Feestdagen:</b> je kunt gewoon bestellen. Bestellingen vanaf nu worden op 5 januari geleverd.'
         else:
-            xm_txt = '<b>In time for Christmas:</b> order by 23 Dec (NL/BE) or 21 Dec (DE/FR/AT/DK), before 15:00.'
-            xm_link = f'<a href="{r}blog/last-minute-christmas-gifts-for-van-and-camper-owners.html" data-umami-event="lastminute-balk" style="color:inherit;text-decoration:underline">Last-minute gifts</a>'
-        xmas_bar = f'<div class="xmas-bar" style="background:#C9A96A;color:#111;text-align:center;font-size:13px;line-height:1.5;padding:7px 14px">{xm_txt} {xm_link}</div><script>if(new Date()>new Date("2026-12-24T00:00:00+01:00")){{var x=document.currentScript.previousElementSibling;x&&x.remove()}}</script>'
+            xm_txt = '<b>Holiday break:</b> you can still order. Orders placed now will be delivered on 5 January.'
+        xmas_bar = f'<div class="xmas-bar" style="background:#C9A96A;color:#111;text-align:center;font-size:13px;line-height:1.5;padding:7px 14px">{xm_txt}</div><script>if(new Date()>new Date("2027-01-05T00:00:00+01:00")){{var x=document.currentScript.previousElementSibling;x&&x.remove()}}</script>'
     return f'''{xmas_bar}
 <div class="announce"><a class="lang-hint" href="__ALT_URL__" hreflang="{'nl' if LANG == 'en' else 'en'}" lang="{'nl' if LANG == 'en' else 'en'}">{'Nederlands? Bekijk deze site in het Nederlands' if LANG == 'en' else 'English? View this site in English'}</a><span>EU shipping from €9.50, Netherlands next day</span><span>Ships within 24h from stock</span><span>Trade &amp; fleet accounts welcome</span><span>EMC approved · Dutch engineered</span></div>
 <header class="header"><div class="wrap header-in">
@@ -559,6 +557,8 @@ def newsletter(depth=0):
 
 def holiday_line():
     """Feestdagen-regel op home (directeur 19 nov 2026): alleen levertijden die al op shipping-returns.html staan, geen korting, geen deadline of timer."""
+    if _dt.date.today() <= _dt.date(2027, 1, 5):
+        return ''  # feestdagenstop: balk bovenaan meldt levering 5 januari
     return '<div class="wrap" style="padding-top:18px;padding-bottom:4px"><p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--text-2)"><b>In time for the holidays.</b> Order before 15:00 Monday to Wednesday or before 12:00 on Thursday and it ships the same day (orders after Thursday 12:00 ship on Monday): Netherlands and Belgium next working day, Germany, France, Austria or Denmark in 2 to 3 working days, the rest of the EU in 3 to 5. Unused items can go back within 30 days. <a class="link" href="shipping-returns.html" data-umami-event="feestdagen-verzending">Shipping &amp; returns</a></p></div>'
 
 def trust_strip():
