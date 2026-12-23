@@ -1,0 +1,66 @@
+{
+  "slug": "winter-restoration-checklist-parts-to-order-for-a-classic-bus-or-horsebox",
+  "title": "Winter Restoration Checklist: Parts to Order Before Spring for a Classic Bus or Horsebox",
+  "meta_title": "Winter Restoration Parts Checklist: Bus & Horsebox",
+  "meta": "Restoring a classic bus or horsebox this winter? Measure roof cut-outs, roof thickness and voltage first, then order vents and hatches in the right size.",
+  "excerpt": "Winter is the best time to strip a classic bus or horsebox, but the parts you order must match holes and wiring that are already there. This checklist tells you what to measure, which parts fit and what a typical order costs.",
+  "answer": "Order the parts that are tied to an existing hole or voltage first: roof vents, roof hatches and switches. Measure each roof cut-out, the roof thickness and the system voltage before you order. Pegasus Depot ships vents, hatches, valves and lights from stock in the Netherlands, from €9.68 for a <a href=\"products/snowfilter.html\">snow filter</a>.",
+  "date": "2026-12-23",
+  "keywords": [
+    "camper restoration parts checklist winter",
+    "classic bus restoration parts",
+    "horsebox restoration roof vent",
+    "winter restoration project vehicle",
+    "replacement roof vent classic bus"
+  ],
+  "vehicle": "buses-coaches",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "Which parts should you order first for a winter restoration?",
+      "html": "<p>Order the parts that have to match something already on the vehicle: roof vents, roof hatches and the switches that drive them. Seats, flooring and paint can wait, but a vent that does not fit the existing roof hole means new cutting, new sealing and often a new patch panel.</p><p>A simple rule works for most projects. If a part sits in a hole, on a roof panel or on an existing circuit, measure it and order it before the strip-down is finished. If a part only screws onto a finished surface, such as a reading light or a grille, it can be ordered later.</p><p>Winter also shows you where the old ventilation failed. Look for rust rings around vent holes, water stains on the headlining and black mould in corners, because these mark the spots where a vent leaked or where air never moved. A horsebox that dripped with condensation in the morning usually needs more extraction, not just a new cover on the same hole. Write each problem next to the hole it belongs to on your roof sketch, so the order list follows the real faults of the vehicle rather than a guess. Take the sketch to the workshop or keep it with the photos: it saves a second trip up the ladder in February.</p>"
+    },
+    {
+      "h2": "What should you measure on the old roof vents?",
+      "html": "<p>Measure the diameter of the roof cut-out, not the outside of the old vent cover. The old cover is usually bigger than the hole and tells you little about what will fit.</p><table><tr><th>Measured cut-out</th><th>Fits</th><th>Power</th><th>Price incl. VAT</th></tr><tr><td>Ø 230 mm</td><td><a href=\"products/le-mans.html\">Le Mans</a> or <a href=\"products/rooftop-round.html\">Round</a> rooftop ventilator</td><td>80 W, 850 m³/h</td><td>from €66.55 / €72.60</td></tr><tr><td>Ø 230 mm, quiet low draw</td><td><a href=\"products/le-mans-ll.html\">Le Mans LL</a> brushless</td><td>34 W, 515 to 565 m³/h</td><td>from €187.55</td></tr><tr><td>Ø 128 mm</td><td><a href=\"products/turbo-ii.html\">Turbo II</a> wind-driven</td><td>none, approx. 245 m³/h at 100 km/h</td><td>€108.90</td></tr><tr><td>Ø 80 mm</td><td><a href=\"products/turbo-iii.html\">Turbo III</a> wind-driven</td><td>none, approx. 120 m³/h at 100 km/h</td><td>€96.80</td></tr><tr><td>up to Ø 140 mm</td><td><a href=\"products/exhaust-ventilator.html\">Exhaust ventilator</a> (venturi)</td><td>none</td><td>€66.55</td></tr></table><p>Also note the roof thickness at each hole. The Turbo II takes a roof of 1 to 21 mm and the Turbo III 1 to 17 mm. A smaller old hole can be opened up to a bigger size, but a hole that is already too big needs a patch first.</p>"
+    },
+    {
+      "h2": "How do you check a roof hatch opening on a classic bus?",
+      "html": "<p>Measure the inside aperture, the outside space around it and the total roof thickness including the inner lining. The roof hatches on Pegasus Depot come in two apertures, 530 x 530 mm and 970 x 530 mm, and all of them fit a roof of 30 to 70 mm thick.</p><ul><li><a href=\"products/roof-hatch-manual-small.html\">Manual 530 x 530</a>: outer frame 640 x 640 mm, approx. 8.5 kg, €320.65.</li><li><a href=\"products/roof-hatch-manual-large.html\">Manual 970 x 530</a>: outer frame 1080 x 640 mm, approx. 14 kg, break-glass hammer included, €356.95.</li><li>Electric versions run on 24V and need the <a href=\"products/control-unit.html\">control unit 30-6000</a> (€211.75), which drives one or two hatches.</li></ul><p>If the old roof is thinner than 30 mm, plan a frame or extra lining before the hatch goes in. Roof hatches ship with an oversize surcharge of €29 on top of the zone price, so combine them with the rest of the order.</p>"
+    },
+    {
+      "h2": "Is your classic vehicle 12V or 24V?",
+      "html": "<p>Check the voltage before you order any powered vent or light, because most powered vents come in a 12V and a 24V version. Most older coaches and horsebox lorries run on 24V, while trailers and smaller vans usually run on 12V, but the battery label or a multimeter is the only real answer.</p><p>The guide <a href=\"blog/12v-or-24v-which-voltage-does-your-vehicle-use.html\">12V or 24V: which voltage does your vehicle use</a> explains how to check. The switches suit both: the <a href=\"products/switch-fan.html\">fan switch 89-4008</a> (€14.52) is rated 25 A at 12V and 15 A at 24V. For variable speed the <a href=\"products/speedcontrol.html\">Speedcontrol 30-3004</a> (€90.75) accepts 11 to 30 VDC.</p>"
+    },
+    {
+      "h2": "What does a typical restoration order cost?",
+      "html": "<p>A realistic worked example: a classic 24V coach with one large roof hatch, two wind-driven vents and new interior lighting.</p><table><tr><th>Part</th><th>Qty</th><th>Total incl. VAT</th></tr><tr><td>Roof hatch manual 970 x 530</td><td>1</td><td>€356.95</td></tr><tr><td>Turbo II wind-driven ventilator</td><td>2</td><td>€217.80</td></tr><tr><td>Dome LED light 350 x 140 mm</td><td>2</td><td>€157.30</td></tr><tr><td>Shipping Netherlands</td><td>1</td><td>€9.50</td></tr><tr><td>Oversize surcharge roof hatch</td><td>1</td><td>€29.00</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>€770.55</strong></td></tr></table><p>The Turbo II needs no wiring and comes with an interior grille and shutter, which keeps the electrical work to the lights. The <a href=\"products/lighting-rectangle.html\">Dome LED light</a> runs on 12V or 24V, gives approx. 368 lm at 3.2 W and is IP66. Business buyers pay €636.82 ex VAT for the same order including shipping.</p>"
+    },
+    {
+      "h2": "Which finishing parts can wait until spring?",
+      "html": "<p>Interior valves, grilles and loose lights can wait until the lining is back in, as long as the vent they belong to is already chosen. The <a href=\"products/v12-valve.html\">V12 valve</a> (from €42.35), <a href=\"products/flower-power.html\">Flower Power valve</a> and <a href=\"products/grill-large.html\">large grille Ø 270 mm</a> (€24.20) all fit the Le Mans and Round vents.</p><p>Small parts are cheap but add shipping when ordered on their own, so add them to the main order where possible: the <a href=\"products/seal-foam.html\">Super Seal roof foam</a> (€30.25), a <a href=\"products/snowfilter.html\">snow filter</a> (€9.68) or a <a href=\"products/reading-light.html\">reading light</a> (€54.45).</p>"
+    },
+    {
+      "h2": "Step by step: the winter restoration checklist",
+      "html": "<ol><li>Photograph every vent, hatch and switch before you strip it out.</li><li>Measure each roof cut-out diameter and the roof thickness at that point.</li><li>Measure each roof hatch aperture and the full roof build-up.</li><li>Check the system voltage at the battery.</li><li>Choose powered or wind-driven vents per hole, using the table above.</li><li>Order hatches, vents and switches together in one order.</li><li>Order valves, grilles and lights once the lining is planned.</li></ol><p>Horsebox owners can also read <a href=\"blog/horsebox-roof-vents-lorry-vs-trailer.html\">horsebox roof vents: lorry vs trailer</a>, and camper builders the <a href=\"vehicles/campers.html\">camper ventilation range</a>. Bus parts are grouped on <a href=\"vehicles/buses-coaches.html\">buses and coaches</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What parts should I order first when restoring a classic bus?",
+      "a": "Order the roof vents, roof hatches and switches first, because they must match holes and wiring already on the vehicle. Measure each cut-out, the roof thickness and the voltage before you order. Finishing parts such as grilles and lights can follow later."
+    },
+    {
+      "q": "How do I measure a roof vent for replacement?",
+      "a": "Remove the old cover and measure the diameter of the hole in the roof itself. Common sizes are Ø 230 mm for powered vents, Ø 128 mm and Ø 80 mm for wind-driven vents. Write down the roof thickness at the same spot."
+    },
+    {
+      "q": "Which roof hatch fits a classic coach?",
+      "a": "Roof hatches come in 530 x 530 mm and 970 x 530 mm apertures and fit a roof of 30 to 70 mm thick. Electric versions run on 24V with a separate control unit. Check the rules for your vehicle type if the hatch also serves as an emergency exit."
+    },
+    {
+      "q": "Can I fit a roof vent without wiring on an old horsebox?",
+      "a": "Yes, wind-driven vents such as the Turbo II and Turbo III need no power and extract air while driving. The exhaust ventilator also works without power. They suit vehicles where new wiring through the roof is impractical."
+    }
+  ]
+}

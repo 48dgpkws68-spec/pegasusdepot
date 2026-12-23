@@ -120,8 +120,9 @@ Alle 35 producten met de prijs uit de productfeed. Prijzen excl. btw staan op el
 
 
 <!-- blogmotor:start -->
-## Guides (41, Dutch versions under /nl/blog/)
+## Guides (42, Dutch versions under /nl/blog/)
 
+- [Winter Restoration Checklist: Parts to Order Before Spring for a Classic Bus or Horsebox](https://pegasusdepot.com/blog/winter-restoration-checklist-parts-to-order-for-a-classic-bus-or-horsebox.html): Order the parts that are tied to an existing hole or voltage first: roof vents, roof hatches and switches. Measure each roof cut-out, the roof thickness and the system voltage before you order. Pegasus Depot ships vents, hatches, valves and lights from stock in the Netherlands, from €9.68 for a snow filter.
 - [Horsebox Roof Vents: Lorry vs Trailer](https://pegasusdepot.com/blog/horsebox-roof-vents-lorry-vs-trailer.html): A horsebox lorry usually takes a 24V powered fan such as the Le Mans (850 m³/h) plus a roof hatch, while a horse trailer suits a 12V Le Mans or a wind-driven Turbo II on its thinner roof. Pegasus Depot ships the Le Mans in 12V and 24V from stock in the Netherlands, from € 66.55 incl. VAT.
 - [12V LED Ceiling Light: Which One for a Camper, Bus or Ambulance?](https://pegasusdepot.com/blog/12v-24v-led-ceiling-light-for-campers-buses-and-ambulances.html): A 12V LED ceiling light of about 230 lumens suits each 2 to 2.5 m² of camper, bus or ambulance floor. Choose a round light for small ceilings and a rectangular 368 lumen light for wider ones. Pegasus Depot supplies the round Ø 150 mm light for 12V and 24V with blue night light at € 48.40 incl. VAT.
 - [Roof Fan Spare Parts: Which Switch, Valve, Seal and Controller Fit Which Fan](https://pegasusdepot.com/blog/roof-fan-spare-parts-which-switch-valve-seal-and-controller-fit.html): Most roof fan repairs need only a switch (from € 12.10), an interior valve (from € 42.35), filler foam (€ 30.25) or a Speedcontrol (€ 90.75); all switches fit every DC roof fan, valves fit the Le Mans, Le Mans LL and Round. Pegasus Depot ships these parts from stock in the Netherlands, see the V12 valve page for current prices.
