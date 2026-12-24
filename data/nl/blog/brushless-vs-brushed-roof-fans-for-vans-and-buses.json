@@ -1,0 +1,71 @@
+{
+ "slug": "borstelloze-vs-geborstelde-dakventilator-bus-en-bestelbus",
+ "title": "Borstelloze vs geborstelde dakventilator voor bus en bestelbus",
+ "meta_title": "Borstelloze of geborstelde dakventilator kiezen",
+ "meta": "Borstelloze of geborstelde dakventilator voor je bus of bestelbus? Le Mans en Le Mans LL vergeleken op watt, ampère, luchtdebiet, geluid en levensduur.",
+ "excerpt": "Een borstelloze dakventilator verbruikt minder dan de helft van een geborstelde, maar verplaatst minder lucht en werkt maar in één richting. Zo verhouden de Le Mans en de Le Mans LL zich in een echte bus of camper.",
+ "answer": "Kies een borstelloze dakventilator als accuduur het belangrijkst is: de <a href=\"products/le-mans-ll.html\">Le Mans LL</a> gebruikt 34 W tegenover 80 W voor de geborstelde Le Mans. Kies geborsteld als je maximaal luchtdebiet (850 m³/h) wilt of ook lucht wilt inblazen. Pegasus Depot levert beide in 12V en 24V uit voorraad in Nederland.",
+ "date": "2026-12-24",
+ "keywords": [
+  "borstelloze dakventilator",
+  "dakventilator borstelloos",
+  "le mans ll",
+  "12v dakventilator zuinig",
+  "ventilatie bestelbus",
+  "24v dakventilator bus"
+ ],
+ "vehicle": "general",
+ "read_min": 7,
+ "sections": [
+  {
+   "h2": "Wat is het verschil tussen een borstelloze en een geborstelde dakventilator?",
+   "html": "<p>Een geborstelde ventilatormotor stuurt de stroom via koolborstels die over een collector schuren, terwijl een borstelloze motor de stroom elektronisch schakelt zonder schurend contact. Die ene ontwerpkeuze bepaalt het stroomverbruik, de slijtage en de manier waarop je de ventilator kunt regelen.</p><p>In een geborstelde motor slijten de borstels langzaam en ontstaan kleine vonkjes bij de collector. Een borstelloze motor heeft geen borstels die slijten, dus blijven vooral de lagers over als slijtdeel. De elektronica die de borstels vervangt zit in het motorhuis en is afgestemd op de voedingsspanning.</p><p>Bij Pegasus Depot passen beide motortypen in dezelfde dakopening: de geborstelde <a href=\"products/le-mans.html\">Le Mans</a> en de borstelloze <a href=\"products/le-mans-ll.html\">Le Mans LL</a> gebruiken allebei een uitsparing van Ø 230 mm.</p>"
+  },
+  {
+   "h2": "Le Mans vs Le Mans LL: de specificaties naast elkaar",
+   "html": "<p>De geborstelde Le Mans verplaatst meer lucht en is op papier stiller, terwijl de borstelloze Le Mans LL minder dan de helft van de stroom gebruikt. Alle cijfers hieronder komen van de productpagina's.</p><table><tr><th>Specificatie</th><th>Le Mans (geborsteld)</th><th>Le Mans LL (borstelloos)</th></tr><tr><td>Luchtdebiet</td><td>850 m³/h</td><td>515 m³/h (12V) · 565 m³/h (24V)</td></tr><tr><td>Vermogen</td><td>80 W (ca. 6 A op 12V)</td><td>34 W</td></tr><tr><td>Nominaal toerental</td><td>2600 tpm</td><td>3100 tpm</td></tr><tr><td>Geluidsniveau</td><td>52 dB(A)</td><td>65 dB(A)</td></tr><tr><td>Functie</td><td>Afzuigen en inblazen (omkeerbaar)</td><td>Afzuigen</td></tr><tr><td>Dakopening</td><td>Ø 230 mm</td><td>Ø 230 mm</td></tr><tr><td>Hoogte</td><td>64 mm</td><td>ca. 100 mm</td></tr><tr><td>EMC</td><td>EMC-goedgekeurd</td><td>EMC-goedgekeurd</td></tr><tr><td>Prijs incl. btw</td><td>€ 66,55 tot € 127,05</td><td>€ 187,55 tot € 199,65</td></tr></table><p>Zakelijke kopers betalen € 55,00 tot € 105,00 excl. btw voor de Le Mans en € 155,00 tot € 165,00 excl. btw voor de Le Mans LL.</p>"
+  },
+  {
+   "h2": "Hoeveel accu gebruikt elke ventilator? Een rekenvoorbeeld",
+   "html": "<p>De Le Mans LL gebruikt 34 W, ongeveer 2,8 A op 12V, tegenover ca. 6 A voor de Le Mans. Over een warme nacht loopt dat verschil snel op.</p><p>Rekenvoorbeeld voor één ventilator die 8 uur draait op een 12V-accu:</p><ul><li><strong>Le Mans:</strong> 6 A x 8 uur = 48 Ah</li><li><strong>Le Mans LL:</strong> 2,8 A x 8 uur = ca. 23 Ah</li></ul><p>Op een lithiumaccu van 100 Ah is dat ongeveer de helft van de bruikbare capaciteit voor de geborstelde ventilator tegenover minder dan een kwart voor de borstelloze. Per watt verplaatst de borstelloze ventilator ook meer lucht: zo'n 15 m³/h per watt op 12V (515 / 34) tegenover zo'n 11 m³/h per watt voor de Le Mans (850 / 80). Meer over ampères en kabeldikte lees je in <a href=\"blog/hoeveel-stroom-verbruikt-een-12v-dakventilator.html\">hoeveel stroom een 12V-dakventilator verbruikt</a>.</p>"
+  },
+  {
+   "h2": "Welk motortype gaat langer mee?",
+   "html": "<p>Een borstelloze motor heeft minder onderdelen die slijten, omdat er geen koolborstels zijn die afslijten. Bij een geborstelde ventilator zijn de borstels naast de lagers meestal het onderdeel dat als eerste op is.</p><p>Daarom is borstelloos aantrekkelijk voor voertuigen waarin de ventilator elke dag veel uren draait, zoals bussen, servicebussen met een kachel aan of hondenvervoer. Voor een camper die een paar avonden per week ventileert, gaat een geborstelde Le Mans normaal jaren mee en is hij goedkoop als complete unit te vervangen. Doet je huidige ventilator het niet meer, dan helpt <a href=\"blog/12v-dakventilator-werkt-niet-repareren-of-vervangen.html\">12V-dakventilator werkt niet: repareren of vervangen</a> je kiezen.</p>"
+  },
+  {
+   "h2": "Is een borstelloze ventilator stiller?",
+   "html": "<p>Bij deze twee modellen niet: de Le Mans LL staat op 65 dB(A) en de geborstelde Le Mans op 52 dB(A). Een borstelloze motor mist het borstelgeluid, maar de LL draait zijn kleinere rotor sneller (3100 tegen 2600 tpm) en het geluid van de schoepen overheerst.</p><p>Wil je vooral rustig slapen, dan is de Le Mans op een <a href=\"products/speedcontrol.html\">Speedcontrol</a> op lager toerental de sterkere keuze. De Speedcontrol werkt op 11 tot 30 VDC en regelt van 0 tot 100%, dus geschikt voor 12V en 24V. Zie ook <a href=\"blog/hoe-luid-is-een-12v-dakventilator-s-nachts.html\">hoe luid een 12V-dakventilator 's nachts is</a>.</p>"
+  },
+  {
+   "h2": "Hoe zit het met EMC en elektronica aan boord?",
+   "html": "<p>De Le Mans en de Le Mans LL staan allebei als EMC-goedgekeurd vermeld, dus geen van beide motortypen is een stap terug in voertuigen met gevoelige elektronica. Dat telt in ambulances, bussen met kaartsystemen en servicebussen met radioapparatuur.</p><p>Een geborstelde motor geeft van nature wat elektrische storing door borstelvonken; een borstelloze motor vervangt dat door schakelende elektronica. In beide gevallen controleer je de goedkeuring in de specificaties, niet alleen het motortype. Voor hulpverleningsvoertuigen zie <a href=\"vehicles/ambulance-emergency.html\">ventilatie voor ambulances en hulpdiensten</a>.</p>"
+  },
+  {
+   "h2": "Verandert de bedrading tussen geborsteld en borstelloos?",
+   "html": "<p>De bedrading werkt voor beide volgens hetzelfde principe: een gezekerde plus, een schakelaar en een min, gedimensioneerd op de stroom die de ventilator trekt. Het verschil is dat de borstelloze Le Mans LL minder stroom vraagt, zodat een kabeltraject dat krap was voor de Le Mans met de LL meer marge heeft.</p><p>Elke driestandenschakelaar werkt met alle DC-dakventilatoren van Pegasus Depot: de <a href=\"products/switch-round.html\">ronde schakelaar 89-4002</a> of <a href=\"products/switch-square.html\">vierkante schakelaar 89-4005</a> voor € 12,10, of de verlichte <a href=\"products/switch-fan.html\">ventilatorschakelaar 89-4008</a> voor € 14,52, geschikt voor 25 A op 12V DC. Bestel de ventilator in de spanning van je voertuig: de meeste campers en bestelbussen werken op 12V, de meeste bussen en vrachtwagens op 24V. Zekering en kabeldikte stap voor stap lees je in <a href=\"blog/12v-dakventilator-aansluiten-zekering-kabel-schakelaar.html\">zo sluit je een 12V-dakventilator aan</a>.</p>"
+  },
+  {
+   "h2": "Beslisregel: welke monteer je?",
+   "html": "<p>Monteer de borstelloze Le Mans LL als je stroombudget de grens is, de geborstelde Le Mans als luchtdebiet, omkeerbaarheid of prijs voorgaan.</p><ol><li><strong>Lang op de accu</strong> (camper zonder walstroom, hondenbus, geparkeerde bus): Le Mans LL.</li><li><strong>Ook verse lucht inblazen</strong>: Le Mans, de LL zuigt alleen af.</li><li><strong>Maximale luchtverversing in een grote opbouw</strong> (paardentrailer, touringcar): Le Mans met 850 m³/h, of twee stuks. Zie <a href=\"vehicles/buses-coaches.html\">ventilatie voor bussen en touringcars</a>.</li><li><strong>Laag dakprofiel nodig</strong>: Le Mans met 64 mm hoogte tegenover ca. 100 mm.</li><li><strong>Sneeuwfilter gewenst</strong>: het <a href=\"products/snowfilter.html\">Sneeuwfilter 89-5011</a> past op de Le Mans en Round, niet op de Le Mans LL.</li></ol><p>Beide ventilatoren delen dezelfde binnenafwerking: de <a href=\"products/v12-valve.html\">V12-rozet</a>, <a href=\"products/flower-power.html\">Flower Power</a> en <a href=\"products/rotating-valve-300.html\">draairozet Ø 300 mm</a> passen op allebei. Verzending binnen Nederland kost € 9,50 per bestelling.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is een borstelloze dakventilator de meerprijs waard?",
+   "a": "Dat is hij als je de ventilator veel uren op de accu laat draaien. De Le Mans LL gebruikt 34 W tegenover 80 W voor de geborstelde Le Mans, wat het accuverbruik ruwweg halveert. Voor af en toe gebruik is de geborstelde ventilator goedkoper en verplaatst hij meer lucht."
+  },
+  {
+   "q": "Kan ik een Le Mans vervangen door een Le Mans LL in hetzelfde gat?",
+   "a": "Ja, beide gebruiken een dakopening van Ø 230 mm. Let op dat de Le Mans LL hoger is met ca. 100 mm en alleen afzuigt. Het sneeuwfilter van de Le Mans past niet op de LL."
+  },
+  {
+   "q": "Werkt een borstelloze dakventilator op 24V?",
+   "a": "Ja, de Le Mans LL is er in 12V en 24V. Op 24V verplaatst hij 565 m³/h, op 12V 515 m³/h, allebei bij 34 W."
+  },
+  {
+   "q": "Kan ik het toerental van een geborstelde dakventilator regelen?",
+   "a": "Ja, de Speedcontrol 30-3004 regelt DC-ventilatoren van 0 tot 100% op 11 tot 30 VDC. Laat je de Le Mans langzamer draaien, dan dalen geluid en stroomverbruik allebei."
+  }
+ ]
+}

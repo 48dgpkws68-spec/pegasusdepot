@@ -1,0 +1,71 @@
+{
+ "slug": "brushless-vs-brushed-roof-fans-for-vans-and-buses",
+ "title": "Brushless vs Brushed Roof Fans for Vans and Buses",
+ "meta_title": "Brushless vs Brushed Roof Fan: Which to Choose",
+ "meta": "Brushless or brushed roof fan for your van or bus? Le Mans and Le Mans LL compared on watts, amps, airflow, noise and lifespan, with a battery worked example.",
+ "excerpt": "A brushless roof fan uses less than half the power of a brushed one, but it moves less air and works in one direction only. Here is how the Le Mans and Le Mans LL compare in a real van or bus.",
+ "answer": "Choose a brushless roof fan when battery runtime matters most: the <a href=\"products/le-mans-ll.html\">Le Mans LL</a> draws 34 W against 80 W for the brushed Le Mans. Choose brushed when you need maximum airflow (850 m³/h) or blowing in as well as extracting. Pegasus Depot ships both in 12V and 24V from stock in the Netherlands.",
+ "date": "2026-12-24",
+ "keywords": [
+  "brushless roof fan",
+  "brushless vs brushed roof fan",
+  "le mans ll",
+  "12v brushless roof vent",
+  "low power roof fan van",
+  "24v roof fan bus"
+ ],
+ "vehicle": "general",
+ "read_min": 7,
+ "sections": [
+  {
+   "h2": "What is the difference between a brushless and a brushed roof fan?",
+   "html": "<p>A brushed fan motor switches current through carbon brushes that rub on a commutator, while a brushless motor switches the current electronically with no rubbing contacts. That single design choice changes power draw, wear and how the fan can be controlled.</p><p>In a brushed motor the brushes slowly wear down and create small sparks at the commutator. A brushless motor has no brushes to wear, so the main wearing parts left are the bearings. The electronics that replace the brushes sit inside the motor housing and are matched to the supply voltage.</p><p>At Pegasus Depot the two motor types share the same roof opening: the brushed <a href=\"products/le-mans.html\">Le Mans</a> and the brushless <a href=\"products/le-mans-ll.html\">Le Mans LL</a> both fit a Ø 230 mm cut-out.</p>"
+  },
+  {
+   "h2": "Le Mans vs Le Mans LL: the specs side by side",
+   "html": "<p>The brushed Le Mans moves more air and runs quieter on paper, while the brushless Le Mans LL uses less than half the power. Every figure below comes from the product pages.</p><table><tr><th>Spec</th><th>Le Mans (brushed)</th><th>Le Mans LL (brushless)</th></tr><tr><td>Airflow</td><td>850 m³/h</td><td>515 m³/h (12V) · 565 m³/h (24V)</td></tr><tr><td>Power</td><td>80 W (approx. 6 A at 12V)</td><td>34 W</td></tr><tr><td>Nominal speed</td><td>2600 rpm</td><td>3100 rpm</td></tr><tr><td>Noise level</td><td>52 dB(A)</td><td>65 dB(A)</td></tr><tr><td>Function</td><td>Suction and blowing (reversible)</td><td>Suction (extraction)</td></tr><tr><td>Roof opening</td><td>Ø 230 mm</td><td>Ø 230 mm</td></tr><tr><td>Height</td><td>64 mm</td><td>approx. 100 mm</td></tr><tr><td>EMC</td><td>EMC approved</td><td>EMC approved</td></tr><tr><td>Price incl. VAT</td><td>€ 66.55 to € 127.05</td><td>€ 187.55 to € 199.65</td></tr></table><p>Trade buyers pay € 55.00 to € 105.00 ex VAT for the Le Mans and € 155.00 to € 165.00 ex VAT for the Le Mans LL.</p>"
+  },
+  {
+   "h2": "How much battery does each fan use? A worked example",
+   "html": "<p>The Le Mans LL uses 34 W, which is about 2.8 A at 12V, against approx. 6 A for the Le Mans. Over a warm night that difference adds up quickly.</p><p>Worked example for one fan running 8 hours on a 12V leisure battery:</p><ul><li><strong>Le Mans:</strong> 6 A x 8 h = 48 Ah</li><li><strong>Le Mans LL:</strong> 2.8 A x 8 h = approx. 23 Ah</li></ul><p>On a 100 Ah lithium battery that is roughly half the usable capacity for the brushed fan and under a quarter for the brushless one. Per watt the brushless fan also moves more air: about 15 m³/h per watt at 12V (515 / 34) against about 11 m³/h per watt for the Le Mans (850 / 80). For more on amps and cable sizing see <a href=\"blog/how-much-power-does-a-12v-roof-fan-use.html\">how much power a 12V roof fan uses</a>.</p>"
+  },
+  {
+   "h2": "Which motor type lasts longer?",
+   "html": "<p>A brushless motor has fewer parts that wear, because there are no carbon brushes to grind down. In a brushed fan the brushes are the usual end-of-life part, alongside the bearings.</p><p>That makes brushless attractive for vehicles where the fan runs for many hours every day, such as buses, service vans with a running heater or dog transport. For a camper that ventilates a few evenings a week, a brushed Le Mans will normally give years of use and is cheap to replace as a complete unit. If an existing fan has stopped, our guide <a href=\"blog/12v-roof-fan-not-working-repair-or-replace.html\">12V roof fan not working: repair or replace</a> helps you decide.</p>"
+  },
+  {
+   "h2": "Is a brushless fan quieter?",
+   "html": "<p>Not on these two models: the Le Mans LL is listed at 65 dB(A) and the brushed Le Mans at 52 dB(A). Brushless motors avoid the brush noise, but the LL turns its smaller rotor faster (3100 rpm against 2600 rpm), and fan blade noise dominates.</p><p>If quiet sleep is the priority, the Le Mans on a <a href=\"products/speedcontrol.html\">Speedcontrol</a> at reduced speed is the stronger choice. The Speedcontrol takes 11 to 30 VDC input and regulates 0 to 100%, so it suits 12V and 24V systems. See also <a href=\"blog/how-loud-is-a-12v-roof-fan-at-night.html\">how loud a 12V roof fan is at night</a>.</p>"
+  },
+  {
+   "h2": "What about EMC and electronics on board?",
+   "html": "<p>Both the Le Mans and the Le Mans LL are listed as EMC approved, so neither motor type is a step down for vehicles with sensitive electronics. That matters in ambulances, buses with ticketing systems and service vans carrying radio equipment.</p><p>A brushed motor naturally creates some electrical noise from brush sparking; a brushless motor replaces this with switching electronics. In both cases the approval on the spec is what you check, not the motor type alone. For emergency vehicles see <a href=\"vehicles/ambulance-emergency.html\">ambulance and emergency ventilation</a>.</p>"
+  },
+  {
+   "h2": "Does wiring change between brushed and brushless fans?",
+   "html": "<p>The wiring is the same principle for both: a fused positive feed, a switch and a negative return, sized for the current the fan draws. The difference is that the brushless Le Mans LL needs a smaller current budget, so a cable run that was marginal for the Le Mans has more margin with the LL.</p><p>Any of the 3-way rocker switches works with all Pegasus Depot DC roof fans: the <a href=\"products/switch-round.html\">round switch 89-4002</a> or <a href=\"products/switch-square.html\">square switch 89-4005</a> at € 12.10, or the illuminated <a href=\"products/switch-fan.html\">fan switch 89-4008</a> at € 14.52, rated 25 A at 12V DC. Order the fan in the voltage of your vehicle: most campers and vans run 12V, most buses and trucks 24V. For fuse and cable sizes step by step, read <a href=\"blog/how-to-wire-a-12v-roof-fan-fuse-cable-and-switch.html\">how to wire a 12V roof fan</a>.</p>"
+  },
+  {
+   "h2": "Decision rule: which one should you fit?",
+   "html": "<p>Fit the brushless Le Mans LL when power budget is the limit, and the brushed Le Mans when airflow, reversibility or price come first.</p><ol><li><strong>Running off a battery for long hours</strong> (off-grid camper, dog van, parked bus): Le Mans LL.</li><li><strong>Need to blow fresh air in as well as extract</strong>: Le Mans, the LL is suction only.</li><li><strong>Maximum air change in a large body</strong> (horsebox, coach): Le Mans at 850 m³/h, or two units. See <a href=\"vehicles/buses-coaches.html\">bus and coach ventilation</a>.</li><li><strong>Low roof profile needed</strong>: Le Mans at 64 mm high against approx. 100 mm.</li><li><strong>Snow filter wanted</strong>: the <a href=\"products/snowfilter.html\">Snow Filter 89-5011</a> fits the Le Mans and Round, not the Le Mans LL.</li></ol><p>Both fans share the same interior finish options: the <a href=\"products/v12-valve.html\">V12 valve</a>, <a href=\"products/flower-power.html\">Flower Power</a> and <a href=\"products/rotating-valve-300.html\">rotating valve Ø 300 mm</a> fit both. Shipping within the Netherlands is € 9.50 per order.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is a brushless roof fan worth the extra cost?",
+   "a": "It is worth it when you run the fan for many hours on a battery. The Le Mans LL draws 34 W against 80 W for the brushed Le Mans, which roughly halves battery use. For occasional use the brushed fan is cheaper and moves more air."
+  },
+  {
+   "q": "Can I swap a Le Mans for a Le Mans LL in the same hole?",
+   "a": "Yes, both use a Ø 230 mm roof opening. Note that the Le Mans LL is taller at approx. 100 mm and only extracts air. The snow filter of the Le Mans does not fit the LL."
+  },
+  {
+   "q": "Does a brushless roof fan run on 24V?",
+   "a": "Yes, the Le Mans LL comes in 12V and 24V versions. At 24V it moves 565 m³/h, at 12V 515 m³/h, both at 34 W."
+  },
+  {
+   "q": "Can I control the speed of a brushed roof fan?",
+   "a": "Yes, the Speedcontrol 30-3004 regulates DC fans from 0 to 100% on 11 to 30 VDC. Running the Le Mans slower lowers both noise and power draw."
+  }
+ ]
+}
