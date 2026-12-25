@@ -664,3 +664,5 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 .out-note{border:1px solid var(--line);border-left:3px solid var(--gold-deep);border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}.out-note p{margin:0 0 12px;font-size:14.5px;line-height:1.6}
 .model-form p{margin:0 0 14px;line-height:1.6}.model-form p:last-child{margin:0}
 @media(max-width:360px){.ship-table th,.ship-table td{padding:8px 5px;font-size:12px}.ship-table th{width:auto}}
+.card-foot .add{flex:none}.card-foot>div:first-child{min-width:0}
+@media(max-width:600px){.card-title{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}.card-foot{flex-wrap:wrap}.card-foot .add{margin-left:auto}}
