@@ -86,7 +86,7 @@
     'Not available with the current selection; selecting it switches the other option': 'Niet beschikbaar bij de huidige keuze; als je dit kiest wisselt de andere optie mee',
     'product': 'product', 'products': 'producten', 'Show': 'Toon', 'No products match these filters': 'Geen producten voldoen aan deze filters', 'Try fewer filters or search by article number.': 'Probeer minder filters of zoek op artikelnummer.',
     'Message received': 'Bericht ontvangen', 'Sending…': 'Versturen…',
-    'Please send me the technical datasheet and drawing for article': 'Stuur mij de technische datasheet en tekening van artikel', 'Please send me a quote for:': 'Stuur mij een offerte voor:', 'Vehicle / application:': 'Voertuig / toepassing:',
+    'Please send me the technical datasheet and drawing for article': 'Stuur mij de technische datasheet en tekening van artikel', 'Please send me a quote for:': 'Stuur mij een offerte voor:', 'Please send me the price and delivery time of this part:': 'Stuur mij de prijs en levertijd van dit onderdeel:', 'My fan, hatch or vehicle:': 'Mijn ventilator, luik of voertuig:', 'Flat area on my roof (length x width x roof thickness, mm):': 'Vlak stuk op mijn dak (lengte x breedte x dakdikte, mm):', 'Hole in my roof (length x width x roof thickness, mm):': 'Gat in mijn dak (lengte x breedte x dakdikte, mm):', 'Vehicle:': 'Voertuig:', 'Vehicle / application:': 'Voertuig / toepassing:',
     'my country': 'mijn land', 'Please quote shipping to': 'Graag een verzendofferte naar', 'for this order:': 'voor deze bestelling:', 'Order value:': 'Orderwaarde:', 'incl. VAT.': 'incl. btw.', 'Delivery address:': 'Bezorgadres:',
     'Thank you, we will be in touch within 24 hours.': 'Bedankt, we nemen binnen 24 uur contact op.',
     'Netherlands': 'Nederland', 'Belgium': 'België', 'Germany': 'Duitsland', 'France': 'Frankrijk', 'Austria': 'Oostenrijk', 'Denmark': 'Denemarken', 'Luxembourg': 'Luxemburg', 'Italy': 'Italië', 'Spain': 'Spanje', 'Sweden': 'Zweden', 'Ireland': 'Ierland', 'Poland': 'Polen', 'Czechia': 'Tsjechië', 'Hungary': 'Hongarije', 'Romania': 'Roemenië', 'Greece': 'Griekenland', 'Other EU': 'Ander EU-land', 'United Kingdom': 'Verenigd Koninkrijk', 'Switzerland': 'Zwitserland', 'Norway': 'Noorwegen', 'Finland': 'Finland', 'Portugal': 'Portugal', 'Slovakia': 'Slowakije', 'Slovenia': 'Slovenië', 'Croatia': 'Kroatië', 'Bulgaria': 'Bulgarije', 'Estonia': 'Estland', 'Latvia': 'Letland', 'Lithuania': 'Litouwen', 'Malta': 'Malta', 'Cyprus': 'Cyprus', 'Iceland': 'IJsland', 'United States': 'Verenigde Staten', 'Canada': 'Canada', 'Australia': 'Australië', 'New Zealand': 'Nieuw-Zeeland', 'Another country': 'Ander land'
@@ -509,12 +509,62 @@
     const q = new URLSearchParams(location.search);
     if (q.get('datasheet')) ta.value = t('Please send me the technical datasheet and drawing for article') + ' ' + q.get('datasheet') + '.';
     if (bySku[q.get('levertijd')]) { const { p, v } = bySku[q.get('levertijd')]; ta.value = t('Please tell me when this product is available again:') + ' ' + p.name + (v.label !== p.short_name ? ' (' + v.label + ')' : '') + ', ' + v.sku + '.'; }
+    if (q.get('onderdeel')) ta.value = t('Please send me the price and delivery time of this part:') + ' ' + q.get('onderdeel').slice(0, 60) + '.\n' + t('My fan, hatch or vehicle:') + ' ';
+    if (q.get('maten')) ta.value = (q.get('soort') === 'roof' ? t('Flat area on my roof (length x width x roof thickness, mm):') : t('Hole in my roof (length x width x roof thickness, mm):')) + ' ' + q.get('maten').replace(/[^\d.,x? ]/g, '').slice(0, 40) + '.\n' + t('Vehicle:') + ' ';
     if (q.get('product') && byId[q.get('product')]) ta.value = t('Please send me a quote for:') + ' ' + byId[q.get('product')].name + '. ' + t('Vehicle / application:') + ' ';
     if (q.get('quote') && cart.length) {
       const country = getCountry();
       if (q.get('kit')) { ta.value = t('Please send me a proforma for this order:') + '\n' + cart.map(l => l.qty + ' x ' + l.title + (l.sub ? ' (' + l.sub + ')' : '')).join('\n') + '\n' + t('Order value:') + ' ' + money(subtotal()) + ' ' + t('incl. VAT.') + '\n' + t('Delivery country:') + ' ' + t(country) + '\n' + t('Delivery address:') + ' '; return; }
       ta.value = t('Please quote shipping to') + ' ' + t(country) + ' ' + t('for this order:') + '\n' + cart.map(l => l.qty + ' x ' + l.title + (l.sub ? ' (' + l.sub + ')' : '')).join('\n') + '\n' + t('Order value:') + ' ' + money(subtotal()) + ' ' + t('incl. VAT.') + '\n' + t('Delivery address:') + ' ';
     }
+  })();
+
+  /* ---------- roof hatch size check (hub.py) ---------- */
+  (function () {
+    const f = $('#fit'); if (!f) return; const res = $('#fit-res');
+    // opening: 970 (+10) x 530 (+5) and 530 (+5) x 530 (+5) mm; outer frames 1080 x 640 and 640 x 640 mm; roof 30 to 70 mm (data sheets)
+    const num = (n) => { const v = parseFloat(f.elements[n].value.replace(',', '.').replace(/[^\d.]/g, '')); return v > 0 ? v : null; };
+    const mode = () => f.elements.mode.value;
+    const sync = () => { $$('[data-m]', f).forEach(e => { e.hidden = e.dataset.m !== mode(); }); f.elements.l.placeholder = mode() === 'roof' ? '1100' : '970'; f.elements.b.placeholder = mode() === 'roof' ? '700' : '530'; $$('.fit-out', res).forEach(e => { e.hidden = true; }); };
+    $$('input[name=mode]', f).forEach(r => r.addEventListener('change', sync));
+    const fmt = (n) => String(Math.round(n * 10) / 10).replace('.', document.documentElement.lang === 'nl' ? ',' : '.');
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let a = num('l'), c = num('b'); const th = num('t'); const show = [];
+      if (!a || !c) show.push('empty');
+      else {
+        const cm = a <= 200 && c <= 200; if (cm) { a *= 10; c *= 10; show.push('cm'); }
+        const L = Math.max(a, c), B = Math.min(a, c); let out;
+        if (mode() === 'roof') out = L >= 1080 && B >= 640 ? 'roof-large' : B >= 640 ? 'roof-small' : 'roof-none';
+        else if (L >= 970 && L <= 980 && B >= 530 && B <= 535) out = 'hole-large';
+        else if (L >= 530 && L <= 535 && B >= 530) out = 'hole-small';
+        else out = L <= 980 && B <= 535 ? 'enlarge' : 'hole-big';
+        const n = { L, B, sl: 530 - L, sb: 530 - B, ll: 970 - L, lb: 530 - B };
+        Object.keys(n).forEach(k => $$('[data-n=' + k + ']', res).forEach(s => { s.textContent = fmt(Math.max(0, n[k])); }));
+        $$('[data-fit-small]', res).forEach(s => { s.hidden = L > 535; });
+        show.push(out); if (out !== 'roof-none' && out !== 'hole-big') show.push(!th ? 't-none' : th < 30 ? 't-thin' : th > 70 ? 't-thick' : 't-ok');
+        const q = '?soort=' + mode() + '&maten=' + encodeURIComponent(fmt(L) + ' x ' + fmt(B) + ' x ' + (th ? fmt(th) : '?'));
+        $$('[data-fit-link]', res).forEach(x => { x.href = PAGES + 'contact.html' + q; });
+        try { window.umami && umami.track('meethulp', { uitkomst: out, dikte: show[show.length - 1], plek: f.dataset.place }); } catch (x) {}
+      }
+      $$('.fit-out', res).forEach(o => { o.hidden = !show.includes(o.dataset.fit); });
+    });
+    sync();
+  })();
+
+  /* ---------- spare parts: search by number or name ---------- */
+  (function () {
+    const q = $('#part-q'); if (!q) return; const norm = (s) => s.toLowerCase().replace(/[\s\-·]+/g, '');
+    const rows = $$('.prow').map(e => [e, norm(e.dataset.part)]);
+    const run = () => {
+      const words = q.value.toLowerCase().trim().split(/\s+/).map(norm).filter(Boolean); let n = 0;
+      rows.forEach(([e, s]) => { const hit = words.every(w => s.includes(w)); e.hidden = !hit; n += hit; });
+      $$('.plist').forEach(l => { const any = $$('.prow', l).some(e => !e.hidden); l.hidden = !any; if (l.previousElementSibling) l.previousElementSibling.hidden = !any; });
+      $$('.pgroup').forEach(g => { g.hidden = !$$('.prow', g).some(e => !e.hidden); });
+      $('#part-none').hidden = n > 0; $('#part-none-link').href = PAGES + 'contact.html?onderdeel=' + encodeURIComponent(q.value.trim());
+    };
+    q.addEventListener('input', run);
+    const want = new URLSearchParams(location.search).get('q'); if (want) { q.value = want; run(); }
   })();
 
   /* ---------- newsletter / contact (demo) ---------- */

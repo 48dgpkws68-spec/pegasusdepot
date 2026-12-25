@@ -24,164 +24,272 @@
    "badges": [
     "Voor Le Mans & Ronde"
    ],
-   "faq": [],
-   "feed_title": "Sneeuwfilter 89-5011 voor Le Mans en ronde dakventilator, 860 x 40 x 10 mm"
+   "faq": [
+    {
+     "q": "Op welke dakventilatoren past het?",
+     "a": "Op de Le Mans 02-2200 en 02-2300 en de ronde 02-0200 en 02-0300. Het past niet op de Le Mans LL."
+    },
+    {
+     "q": "Heb ik het nodig tegen regen?",
+     "a": "Nee. De ventilatoren zijn zo gebouwd dat er vrijwel geen regen binnenkomt. Het filter is voor sneeuw, zwaar weer en insecten."
+    },
+    {
+     "q": "Hoeveel lucht verlies ik?",
+     "a": "Het filter is een grof gaas, dus de luchtstroom blijft bijna gelijk. We hebben daar geen gemeten getal van."
+    }
+   ],
+   "feed_title": "Sneeuwfilter 89-5011 voor Le Mans en ronde dakventilator, 860 x 40 x 10 mm",
+   "meta_title": "Sneeuwfilter 89-5011 voor dakventilator",
+   "meta": "Sneeuwfilter 89-5011 voor de Le Mans en ronde dakventilator. Filterstrook van 860 x 40 x 10 mm die stuifsneeuw en insecten buiten houdt en lucht doorlaat."
   },
   {
    "id": "roof-hatch-manual-small",
-   "name": "Dakluik handbediend 530 x 530",
-   "short_name": "Dakluik handbediend 530",
-   "tagline": "ECE 43R glazen koepel, handbediend",
-   "summary": "Compact handbediend dakluik van 530 x 530 mm met donker getinte, ECE 43R gehomologeerde glazen koepel. Geschikt voor dakdiktes van 30 tot 70 mm, met hoogwaardige afdichtingen en voorgeboord buitenframe (640 x 640 mm). Grijze uitvoering, 8,5 kg.",
+   "name": "Glazen dakluik 530 x 530, handbediend",
+   "short_name": "Glazen dakluik 530",
+   "tagline": "Daglicht en frisse lucht door een compacte opening",
+   "summary": "Glazen dakluik voor een opening van 530 x 530 mm in daken van 30 tot 70 mm dik. Met de hand te openen van binnenuit, zonder bedrading.",
    "description": [
-    "Ons kleine dakluik brengt daglicht, ventilatie en privacy in minibussen, paardenvrachtwagens, ambulances en campers. De donker getinte glazen koepel is gehomologeerd volgens ECE 43R (UV-doorlating 6%, warmte 16%, licht 17%) en het luik is gehomologeerd volgens EG 2004/104.",
-    "Het binnenframe monteer je eenvoudig in het buitenframe, dat voorgeboord geleverd wordt met montagegaten (buitenframe 640 x 640 mm, 40 mm hoog; schroeven of lijmen). Hoogwaardige afdichtingen houden wind en water buiten. Geschikt voor dakdiktes van 30 tot 70 mm.",
-    "Liever automatisch? Hetzelfde luik is er ook als elektrische versie (90-5000-E)."
+    "Een compact glazen luik voor campers, bestelbussen, minibussen, paardenwagens en ambulances. Het geeft daglicht en frisse lucht waar een groot luik niet past. Je opent het van binnenuit met de handgrepen.",
+    "Je zaagt een opening van 530 x 530 mm met hoeken van 80 mm straal. Het voorgeboorde buitenframe van 640 x 640 mm ligt op het dak, het binnenframe dekt de rand van onderaf af. Het dak moet onder het frame vlak zijn en 30 tot 70 mm dik. Het donkere veiligheidsglas is goedgekeurd volgens ECE 43R en laat 17% van het licht, 16% van de warmte en 6% van de uv door.",
+    "Verduistering, hor en kit zitten er niet bij."
    ],
    "features": [
-    "Dagmaat 530 x 530 mm, hoeken R80",
-    "Donker getinte glazen koepel, gehomologeerd ECE 43R",
-    "Gehomologeerd EG 2004/104",
-    "Geschikt voor dakdikte 30 tot 70 mm",
-    "Hoogwaardige afdichtingen",
-    "Voorgeboord buitenframe 640 x 640 mm, eenvoudige montage van het binnenframe",
-    "Grijze uitvoering, handbediend, 8,5 kg"
+    "Opening in het dak 530 x 530 mm, hoeken R80",
+    "Voorgeboord buitenframe 640 x 640 mm",
+    "Voor daken van 30 tot 70 mm dik",
+    "Donker veiligheidsglas, goedgekeurd volgens ECE 43R",
+    "Voor licht en lucht, geen nooduitgang",
+    "Met de hand te openen van binnenuit, ongeveer 8,5 kg"
    ],
    "specs": {
-    "Dagmaat": "530 x 530 mm",
+    "Opening in het dak": "530 x 530 mm, R80",
+    "Speling": "530 tot 535 x 530 tot 535 mm",
     "Buitenframe": "640 x 640 mm, 40 mm hoog",
-    "Radius": "R80",
-    "Glas": "Donker, UV 6% / warmte 16% / licht 17%, ECE 43R",
     "Dakdikte": "30 tot 70 mm",
+    "Glas": "Donker, uv 6% / warmte 16% / licht 17%, ECE 43R",
     "Bediening": "Handbediend",
-    "Gewicht": "ca. 8,5 kg",
-    "Keuringen": "ECE 43R, EG 2004/104",
+    "Gewicht": "ongeveer 8,5 kg",
+    "Keuringen": "Glas ECE 43R",
+    "Inbegrepen": "Glas, buitenframe, binnenframe, afdichtingen",
     "Kleur": "Grijs"
    },
    "badges": [
-    "ECE 43R",
-    "EG 2004/104"
+    "Glas ECE 43R"
    ],
-   "faq": [],
-   "feed_title": "Glazen dakluik 530 x 530 mm handbediend, voor camper, bestelbus en bus"
+   "faq": [
+    {
+     "q": "Is 530 x 530 mm het gat of het luik?",
+     "a": "Het gat. De opening in het dak mag in beide richtingen 530 tot 535 mm zijn, met hoeken van 80 mm straal. Het buitenframe is 640 x 640 mm."
+    },
+    {
+     "q": "Hoe dik moet mijn dak zijn?",
+     "a": "30 tot 70 mm, inclusief plafondplaat. Bij een dunner dak maak je eerst een rand van hout of aluminium rond de opening."
+    },
+    {
+     "q": "Is dit luik een nooduitgang?",
+     "a": "Nee. Het is voor licht en lucht. Het luik van 970 x 530 mm staat wel als nooduitgang te boek."
+    },
+    {
+     "q": "Zitten er een verduistering en hor bij?",
+     "a": "Nee en die zijn er voor dit luik ook niet. Het glas is wel donker: het laat 17% van het licht en 16% van de warmte door."
+    },
+    {
+     "q": "Wat zit erbij?",
+     "a": "De glasplaat met handgrepen, het voorgeboorde buitenframe, het binnenframe en de afdichtingen. Kit moet je zelf hebben. Samen weegt het ongeveer 8,5 kg."
+    }
+   ],
+   "feed_title": "Glazen dakluik 530 x 530 mm handbediend, voor camper, bestelbus en bus",
+   "meta_title": "Glazen dakluik 530x530 mm, camper en bus",
+   "meta": "Glazen dakluik voor een gat van 530 x 530 mm in camper, bestelbus of minibus. Met de hand te openen, donker veiligheidsglas (ECE 43R), dak 30 tot 70 mm."
   },
   {
    "id": "roof-hatch-manual-large",
-   "name": "Dakluik handbediend 970 x 530 nooduitgang",
-   "short_name": "Dakluik handbediend 970",
-   "tagline": "Nooduitgangluik, conform EG 2001/85",
-   "summary": "Groot handbediend dakluik van 970 x 530 mm, ontworpen als nooduitgang volgens EG 2001/85. Donkere ECE 43R glazen koepel, dakdikte 30 tot 70 mm, voorgeboord frame (1080 x 640 mm), noodhamer inbegrepen. 14 kg.",
+   "name": "Glazen dakluik 970 x 530, handbediend, nooduitgang",
+   "short_name": "Glazen dakluik 970",
+   "tagline": "Licht, lucht en een nooduitgang in één opening",
+   "summary": "Glazen dakluik voor een opening van 970 x 530 mm in daken van 30 tot 70 mm dik. Met de hand te openen van binnenuit, zonder bedrading. Staat te boek als nooduitgang, noodhamer inbegrepen.",
    "description": [
-    "Het grote nooduitgangluik voor bussen, touringcars en speciale voertuigen. Met 970 x 530 mm voldoet het aan de nooduitgangnorm EG 2001/85 en doet het tegelijk dienst als royale ventilatie- en daglichtopening.",
-    "De donker getinte glazen koepel is gehomologeerd volgens ECE 43R en het luik volgens EG 2004/104. Hoogwaardige afdichtingen, een binnenframe dat eenvoudig in het voorgeboorde buitenframe (1080 x 640 mm) monteert, een afwerkframe voor de binnenzijde en een noodhamer maken het pakket compleet. Geschikt voor dakdiktes van 30 tot 70 mm.",
-    "Ook leverbaar als elektrische versie (90-6000-E) met onze 30-6000 bedieningsunit."
+    "Een groot glazen luik voor bussen, touringcars, bestelbussen, campers en paardenwagens. Het geeft daglicht en frisse lucht en het productblad noemt het een nooduitgang volgens richtlijn 2001/85/EG. Je opent het van binnenuit met de handgrepen aan de twee korte kanten.",
+    "Je zaagt een opening van 970 x 530 mm met hoeken van 80 mm straal. Het voorgeboorde buitenframe van 1080 x 640 mm ligt op het dak, het binnenframe dekt de rand van onderaf af. Het dak moet onder het frame vlak zijn en 30 tot 70 mm dik. Het donkere veiligheidsglas is goedgekeurd volgens ECE 43R en laat 17% van het licht, 16% van de warmte en 6% van de uv door.",
+    "Verduistering, hor en kit zitten er niet bij. Richtlijn 2001/85/EG is een oudere richtlijn: controleer voor je bestelt welke regels voor jouw voertuigtype gelden."
    ],
    "features": [
-    "Dagmaat 970 x 530 mm, hoeken R80",
-    "Nooduitgang volgens EG 2001/85",
-    "Donkere glazen koepel gehomologeerd ECE 43R",
-    "Gehomologeerd EG 2004/104",
-    "Geschikt voor dakdikte 30 tot 70 mm",
-    "Hoogwaardige afdichtingen, voorgeboord buitenframe 1080 x 640 mm",
+    "Opening in het dak 970 x 530 mm, hoeken R80",
+    "Voorgeboord buitenframe 1080 x 640 mm",
+    "Voor daken van 30 tot 70 mm dik",
+    "Donker veiligheidsglas, goedgekeurd volgens ECE 43R",
+    "Te boek als nooduitgang (richtlijn 2001/85/EG)",
     "Noodhamer inbegrepen",
-    "Grijze uitvoering, ca. 14 kg"
+    "Met de hand te openen van binnenuit, ongeveer 14 kg"
    ],
    "specs": {
-    "Dagmaat": "970 x 530 mm",
+    "Opening in het dak": "970 x 530 mm, R80",
+    "Speling": "970 tot 980 x 530 tot 535 mm",
     "Buitenframe": "1080 x 640 mm, 40 mm hoog",
-    "Radius": "R80",
-    "Glas": "Donker, UV 6% / warmte 16% / licht 17%, ECE 43R",
     "Dakdikte": "30 tot 70 mm",
+    "Glas": "Donker, uv 6% / warmte 16% / licht 17%, ECE 43R",
     "Bediening": "Handbediend",
-    "Gewicht": "ca. 14 kg",
-    "Keuringen": "ECE 43R, EG 2004/104, EG 2001/85 nooduitgang",
-    "Inbegrepen": "Noodhamer"
+    "Gewicht": "ongeveer 14 kg",
+    "Keuringen": "Glas ECE 43R, nooduitgang volgens richtlijn 2001/85/EG",
+    "Inbegrepen": "Glas, buitenframe, binnenframe, afdichtingen, noodhamer",
+    "Kleur": "Grijs"
    },
    "badges": [
     "Nooduitgang",
-    "ECE 43R",
-    "Noodhamer"
+    "Glas ECE 43R"
    ],
-   "faq": [],
-   "feed_title": "Glazen dakluik 970 x 530 mm handbediend, nooduitgang voor bus, touringcar en camper"
+   "faq": [
+    {
+     "q": "Is 970 x 530 mm het gat of het luik?",
+     "a": "Het gat. De opening in het dak mag 970 tot 980 mm lang en 530 tot 535 mm breed zijn, met hoeken van 80 mm straal. Het buitenframe is 1080 x 640 mm."
+    },
+    {
+     "q": "Hoe dik moet mijn dak zijn?",
+     "a": "30 tot 70 mm, inclusief plafondplaat. Bij een dunner dak, zoals dat van een bestelbus, maak je eerst een rand rond de opening. Bij ribbels is een vlakke ondergrond nodig."
+    },
+    {
+     "q": "Is het een nooduitgang?",
+     "a": "Het productblad noemt het een nooduitgang volgens richtlijn 2001/85/EG, een oudere richtlijn. Er zit een noodhamer bij. Controleer voor je bestelt welke regels voor jouw voertuigtype gelden."
+    },
+    {
+     "q": "Zitten er een verduistering en hor bij?",
+     "a": "Nee en die zijn er voor dit luik ook niet. Het glas is wel donker: het laat 17% van het licht en 16% van de warmte door."
+    },
+    {
+     "q": "Wat zit erbij?",
+     "a": "De glasplaat met handgrepen, het voorgeboorde buitenframe, het binnenframe, de afdichtingen en de noodhamer. Kit moet je zelf hebben. Samen weegt het ongeveer 14 kg."
+    }
+   ],
+   "feed_title": "Glazen dakluik 970 x 530 mm handbediend, nooduitgang voor bus, touringcar en camper",
+   "meta_title": "Glazen dakluik 970x530 mm, bus en camper",
+   "meta": "Glazen dakluik voor een gat van 970 x 530 mm in bus, bestelbus of camper. Handbediend, donker veiligheidsglas (ECE 43R), nooduitgang met noodhamer."
   },
   {
    "id": "roof-hatch-electric-small",
-   "name": "Dakluik elektrisch 530 x 530",
-   "short_name": "Dakluik elektrisch 530",
-   "tagline": "Comfort met één druk op de knop, ECE 43R koepel",
-   "summary": "Elektrische 24V-versie van het luik van 530 x 530 mm. Donker getinte ECE 43R glazen koepel, EMC-gekeurd, gehomologeerd EG 2004/104, dakdikte 30 tot 70 mm. Te bedienen met de 30-6000 bedieningsunit (los verkrijgbaar).",
+   "name": "Elektrisch glazen dakluik 530 x 530, 24V",
+   "short_name": "Elektrisch dakluik 530",
+   "tagline": "Open en dicht met één druk op de knop",
+   "summary": "Glazen dakluik voor een opening van 530 x 530 mm in daken van 30 tot 70 mm dik. Elektrisch, 24V, voor- en achterkant openen apart. Werkt met bedieningsunit 30-6000, los verkrijgbaar.",
    "description": [
-    "Til het comfort naar een hoger niveau met bediening per drukknop. Het elektrische kleine dakluik opent aan de voor- of achterzijde met één druk op de 30-6000 bedieningsunit, toont de stand op het display en sluit automatisch zodra je het contact uitzet.",
-    "Donker getinte ECE 43R glazen koepel, EMC-gekeurd, gehomologeerd EG 2004/104, hoogwaardige afdichtingen en een voorgeboord buitenframe (640 x 640 mm). Geschikt voor dakdiktes van 30 tot 70 mm.",
-    "Standaard 24V. Voor 12V-voertuigen is op aanvraag een 12V naar 24V omvormer leverbaar. Altijd combineren met de 30-6000 bedieningsunit."
+    "Het compacte luik voor bussen, ambulances en paardenwagens, te openen met een knop. Met bedieningsunit 30-6000 open je de voor- of achterkant, zie je de stand op de leds en sluit het luik als het contact uitgaat.",
+    "Je zaagt een opening van 530 x 530 mm met hoeken van 80 mm straal. Het voorgeboorde buitenframe van 640 x 640 mm ligt op het dak, het binnenframe dekt de rand van onderaf af. Het dak moet onder het frame vlak zijn en 30 tot 70 mm dik. Het donkere veiligheidsglas is goedgekeurd volgens ECE 43R en laat 17% van het licht, 16% van de warmte en 6% van de uv door.",
+    "Het luik werkt op 24V. Voor een voertuig op 12V leveren we op aanvraag een omvormer."
    ],
    "features": [
-    "Dagmaat 530 x 530 mm, elektrisch 24V",
-    "Donker getinte glazen koepel gehomologeerd ECE 43R",
-    "EMC-gekeurd, gehomologeerd EG 2004/104",
-    "Geschikt voor dakdikte 30 tot 70 mm",
-    "Hoogwaardige afdichtingen, voorgeboord buitenframe 640 x 640 mm",
-    "Te gebruiken met bedieningsunit 30-6000",
-    "12V mogelijk via omvormer (op aanvraag)"
+    "Opening in het dak 530 x 530 mm, hoeken R80",
+    "Voorgeboord buitenframe 640 x 640 mm",
+    "Voor daken van 30 tot 70 mm dik",
+    "Donker veiligheidsglas, goedgekeurd volgens ECE 43R",
+    "Voor licht en lucht, geen nooduitgang",
+    "Elektrisch 24V, bedieningsunit 30-6000 nodig",
+    "EMC-gekeurd, EG 2004/104"
    ],
    "specs": {
-    "Dagmaat": "530 x 530 mm",
-    "Buitenframe": "640 x 640 mm",
-    "Radius": "R80",
-    "Glas": "Donker, UV 6% / warmte 16% / licht 17%, ECE 43R",
+    "Opening in het dak": "530 x 530 mm, R80",
+    "Speling": "530 tot 535 x 530 tot 535 mm",
+    "Buitenframe": "640 x 640 mm, 40 mm hoog",
     "Dakdikte": "30 tot 70 mm",
+    "Glas": "Donker, uv 6% / warmte 16% / licht 17%, ECE 43R",
     "Bediening": "Elektrisch 24V",
-    "Keuringen": "EMC, ECE 43R, EG 2004/104",
-    "Benodigd": "Bedieningsunit 30-6000"
+    "Keuringen": "Glas ECE 43R, EMC, EG 2004/104",
+    "Inbegrepen": "Glas, buitenframe, binnenframe, afdichtingen",
+    "Benodigd": "Bedieningsunit 30-6000",
+    "Kleur": "Grijs"
    },
    "badges": [
     "Elektrisch 24V",
-    "EMC-gekeurd",
-    "ECE 43R"
+    "Glas ECE 43R",
+    "EMC-gekeurd"
    ],
-   "faq": [],
-   "feed_title": "Glazen dakluik 530 x 530 mm elektrisch 24V voor bus, touringcar en paardenvrachtwagen"
+   "faq": [
+    {
+     "q": "Is 530 x 530 mm het gat of het luik?",
+     "a": "Het gat. De opening mag in beide richtingen 530 tot 535 mm zijn, met hoeken van 80 mm straal. Het buitenframe is 640 x 640 mm."
+    },
+    {
+     "q": "Wat heb ik nodig naast het luik?",
+     "a": "Bedieningsunit 30-6000. Eén unit werkt voor één of twee elektrische luiken."
+    },
+    {
+     "q": "Werkt het op 12V?",
+     "a": "Niet direct, het luik is 24V. Voor een voertuig op 12V leveren we op aanvraag een omvormer."
+    },
+    {
+     "q": "Hoe dik moet het dak zijn?",
+     "a": "30 tot 70 mm, inclusief plafondplaat."
+    },
+    {
+     "q": "Is dit luik een nooduitgang?",
+     "a": "Nee. Heb je een nooduitgang nodig, bekijk dan het luik van 970 x 530 mm."
+    }
+   ],
+   "feed_title": "Glazen dakluik 530 x 530 mm elektrisch 24V voor bus, touringcar en paardenvrachtwagen",
+   "meta_title": "Elektrisch dakluik 530x530 mm, 24V, glas",
+   "meta": "Elektrisch glazen dakluik voor een gat van 530 x 530 mm in bus of ambulance, 24V. Opent voor of achter met één druk op de knop. Bedieningsunit nodig."
   },
   {
    "id": "roof-hatch-electric-large",
-   "name": "Dakluik elektrisch 970 x 530 nooduitgang",
-   "short_name": "Dakluik elektrisch 970",
-   "tagline": "Het topmodel dakluik voor bussen en touringcars",
-   "summary": "Groot elektrisch dakluik van 970 x 530 mm: nooduitgang volgens EG 2001/85, donkere ECE 43R glazen koepel, EMC-gekeurd, EG 2004/104, dakdikte 30 tot 70 mm, noodhamer inbegrepen. Bediening via de 30-6000 unit (los verkrijgbaar).",
+   "name": "Elektrisch glazen dakluik 970 x 530, 24V, nooduitgang",
+   "short_name": "Elektrisch dakluik 970",
+   "tagline": "Open vanaf de bestuurdersstoel, met nooduitgang",
+   "summary": "Glazen dakluik voor een opening van 970 x 530 mm in daken van 30 tot 70 mm dik. Elektrisch, 24V, voor- en achterkant openen apart. Werkt met bedieningsunit 30-6000, los verkrijgbaar. Staat te boek als nooduitgang, noodhamer inbegrepen.",
    "description": [
-    "Ons topmodel dakluik zet een nieuwe standaard in veiligheid en comfort voor bussen, touringcars en hulpdienstvoertuigen. Het combineert een nooduitgang conform EG 2001/85 met elektrische bediening: open aan de voor- of achterzijde vanaf de 30-6000 bedieningsunit, lees de stand af op het display en laat het luik automatisch sluiten zodra het contact uitgaat.",
-    "De standaard donker getinte glazen koepel is gehomologeerd volgens ECE 43R en vermindert verblinding en warmte. Het luik is EMC-gekeurd en gehomologeerd volgens EG 2004/104, past op dakdiktes van 30 tot 70 mm en wordt geleverd met hoogwaardige afdichtingen, een voorgeboord buitenframe (1080 x 640 mm) en een noodhamer.",
-    "Standaard 24V; voor 12V-voertuigen is op aanvraag een omvormer leverbaar. Altijd combineren met de 30-6000 bedieningsunit."
+    "Het grote luik voor bussen en touringcars, te openen vanaf de bestuurdersstoel. Met bedieningsunit 30-6000 open je de voor- of achterkant, zie je de stand op de leds en sluit het luik als het contact uitgaat. Het productblad noemt het een nooduitgang volgens richtlijn 2001/85/EG.",
+    "Je zaagt een opening van 970 x 530 mm met hoeken van 80 mm straal. Het voorgeboorde buitenframe van 1080 x 640 mm ligt op het dak, het binnenframe dekt de rand van onderaf af. Het dak moet onder het frame vlak zijn en 30 tot 70 mm dik. Het donkere veiligheidsglas is goedgekeurd volgens ECE 43R en laat 17% van het licht, 16% van de warmte en 6% van de uv door.",
+    "Het luik werkt op 24V. Voor een voertuig op 12V leveren we op aanvraag een omvormer. Richtlijn 2001/85/EG is een oudere richtlijn: controleer voor je bestelt welke regels voor jouw voertuigtype gelden."
    ],
    "features": [
-    "Dagmaat 970 x 530 mm, elektrisch 24V",
-    "Nooduitgang volgens EG 2001/85",
-    "Donker getinte glazen koepel gehomologeerd ECE 43R",
-    "EMC-gekeurd, gehomologeerd EG 2004/104",
-    "Geschikt voor dakdikte 30 tot 70 mm",
-    "Hoogwaardige afdichtingen, voorgeboord buitenframe 1080 x 640 mm",
+    "Opening in het dak 970 x 530 mm, hoeken R80",
+    "Voorgeboord buitenframe 1080 x 640 mm",
+    "Voor daken van 30 tot 70 mm dik",
+    "Donker veiligheidsglas, goedgekeurd volgens ECE 43R",
+    "Te boek als nooduitgang (richtlijn 2001/85/EG)",
     "Noodhamer inbegrepen",
-    "Te gebruiken met bedieningsunit 30-6000"
+    "Elektrisch 24V, bedieningsunit 30-6000 nodig",
+    "EMC-gekeurd, EG 2004/104"
    ],
    "specs": {
-    "Dagmaat": "970 x 530 mm",
-    "Buitenframe": "1080 x 640 mm",
-    "Radius": "R80",
-    "Glas": "Donker, UV 6% / warmte 16% / licht 17%, ECE 43R",
+    "Opening in het dak": "970 x 530 mm, R80",
+    "Speling": "970 tot 980 x 530 tot 535 mm",
+    "Buitenframe": "1080 x 640 mm, 40 mm hoog",
     "Dakdikte": "30 tot 70 mm",
+    "Glas": "Donker, uv 6% / warmte 16% / licht 17%, ECE 43R",
     "Bediening": "Elektrisch 24V",
-    "Keuringen": "EMC, ECE 43R, EG 2004/104, EG 2001/85",
-    "Inbegrepen": "Noodhamer",
-    "Benodigd": "Bedieningsunit 30-6000"
+    "Keuringen": "Glas ECE 43R, EMC, EG 2004/104, nooduitgang volgens richtlijn 2001/85/EG",
+    "Inbegrepen": "Glas, buitenframe, binnenframe, afdichtingen, noodhamer",
+    "Benodigd": "Bedieningsunit 30-6000",
+    "Kleur": "Grijs"
    },
    "badges": [
     "Elektrisch 24V",
     "Nooduitgang",
-    "ECE 43R"
+    "Glas ECE 43R"
    ],
-   "faq": [],
-   "feed_title": "Glazen dakluik 970 x 530 mm elektrisch 24V, nooduitgang voor bus en touringcar"
+   "faq": [
+    {
+     "q": "Is 970 x 530 mm het gat of het luik?",
+     "a": "Het gat. De opening mag 970 tot 980 mm lang en 530 tot 535 mm breed zijn, met hoeken van 80 mm straal. Het buitenframe is 1080 x 640 mm."
+    },
+    {
+     "q": "Wat heb ik nodig naast het luik?",
+     "a": "Bedieningsunit 30-6000. Eén unit werkt voor één of twee elektrische luiken, dus bij twee luiken bestel je één unit."
+    },
+    {
+     "q": "Is het een nooduitgang?",
+     "a": "Het productblad noemt het een nooduitgang volgens richtlijn 2001/85/EG, een oudere richtlijn. Er zit een noodhamer bij. Controleer voor je bestelt welke regels voor jouw voertuigtype gelden."
+    },
+    {
+     "q": "Werkt het op 12V?",
+     "a": "Niet direct, het luik is 24V. Voor een voertuig op 12V leveren we op aanvraag een omvormer."
+    },
+    {
+     "q": "Hoe dik moet het dak zijn?",
+     "a": "30 tot 70 mm, inclusief plafondplaat."
+    }
+   ],
+   "feed_title": "Glazen dakluik 970 x 530 mm elektrisch 24V, nooduitgang voor bus en touringcar",
+   "meta_title": "Elektrisch dakluik bus 970x530 mm, 24V",
+   "meta": "Elektrisch glazen dakluik voor een gat van 970 x 530 mm in bus of touringcar, 24V, met nooduitgang en noodhamer. Bedieningsunit 30-6000 is nodig."
   },
   {
    "id": "lighting-round",
@@ -220,8 +328,27 @@
     "IP67",
     "12/24V"
    ],
-   "faq": [],
-   "feed_title": "LED-plafondlamp rond 150 mm, 12V en 24V, IP67, voor bestelbus, camper en trailer"
+   "faq": [
+    {
+     "q": "Werkt de lamp op 12V en 24V?",
+     "a": "Ja, één lamp werkt op beide spanningen."
+    },
+    {
+     "q": "Hoe sluit ik het witte en blauwe licht aan?",
+     "a": "Zwart is massa. Spanning op rood geeft vol wit licht, op wit de helft en op blauw het nachtlicht."
+    },
+    {
+     "q": "Mag de lamp nat worden?",
+     "a": "Ja. IP67 betekent stofdicht en beschermd tegen korte onderdompeling in water. De lamp is ook slagvast volgens IK10."
+    },
+    {
+     "q": "Hoe dik is de lamp op het plafond?",
+     "a": "13,5 mm, met een diameter van 150 mm en een gewicht van 150 gram."
+    }
+   ],
+   "feed_title": "LED-plafondlamp rond 150 mm, 12V en 24V, IP67, voor bestelbus, camper en trailer",
+   "meta_title": "Ronde ledlamp Ø 150 mm, 12/24V, IP67",
+   "meta": "Ronde ledplafondlamp voor paardenwagen, ambulance en bestelbus: 230 lumen bij 2 W, blauw nachtlicht, 12V en 24V, IP67. Ø 150 mm en maar 13,5 mm dik."
   },
   {
    "id": "lighting-rectangle",
@@ -261,8 +388,27 @@
     "IP66 / IP67",
     "12/24V"
    ],
-   "faq": [],
-   "feed_title": "LED-plafondlamp rechthoekig 350 x 140 mm, 12V en 24V, voor bestelbus, bus en ambulance"
+   "faq": [
+    {
+     "q": "Werkt de lamp op 12V en 24V?",
+     "a": "Ja, één lamp werkt op beide spanningen. Een versie voor 230V is er op aanvraag."
+    },
+    {
+     "q": "Hoe sluit ik het witte en blauwe licht aan?",
+     "a": "Zwart is massa. Spanning op rood geeft vol wit licht, op wit de helft en op blauw het nachtlicht."
+    },
+    {
+     "q": "Mag de lamp worden schoongespoten?",
+     "a": "De lamp is IP66: stofdicht en beschermd tegen krachtige waterstralen. Hij is ook slagvast volgens IK10."
+    },
+    {
+     "q": "Rond of rechthoekig?",
+     "a": "De rechthoekige geeft meer licht: ongeveer 368 lumen tegen 230. De ronde is kleiner en past tussen balken."
+    }
+   ],
+   "feed_title": "LED-plafondlamp rechthoekig 350 x 140 mm, 12V en 24V, voor bestelbus, bus en ambulance",
+   "meta_title": "Ledlamp rechthoekig 350x140 mm, 12/24V",
+   "meta": "Rechthoekige ledplafondlamp voor bus, ambulance en paardenwagen: ongeveer 368 lumen bij 3,2 W, blauw nachtlicht, 12V en 24V, IP66. 350 x 140 x 13,6 mm."
   },
   {
    "id": "axial-ventilator",
@@ -290,7 +436,26 @@
     "Op aanvraag",
     "EMC-gekeurd"
    ],
-   "faq": []
+   "faq": [
+    {
+     "q": "Wat moeten jullie weten voor een offerte?",
+     "a": "De buitendiameter, de spanning, of de ventilator moet blazen of zuigen en waar hij voor is. Een foto van de oude ventilator met het typeplaatje helpt het meest."
+    },
+    {
+     "q": "Waarom staat hier geen prijs?",
+     "a": "Er zijn veel modellen en maten. We geven pas een prijs als we weten welke ventilator bij je voertuig past."
+    },
+    {
+     "q": "Axiaal of radiaal: welke heb ik nodig?",
+     "a": "Een axiaalventilator verplaatst veel lucht rechtdoor, bijvoorbeeld langs een radiateur. Moet de lucht door een kanaal of slang, dan is een radiaalventilator beter."
+    },
+    {
+     "q": "Is dit een ventilator voor in het dak?",
+     "a": "Nee. Voor het dak van een bestelbus, camper of bus kijk je naar de Le Mans of de ronde dakventilator."
+    }
+   ],
+   "meta_title": "Axiaalventilator 12V of 24V voor voertuigen",
+   "meta": "Axiaalventilatoren, aanjagermotoren en koelventilatoren voor bus, vrachtwagen en machine. Stuur maat, spanning en toepassing, dan zoeken wij de juiste."
   },
   {
    "id": "radial-ventilator",
@@ -318,7 +483,26 @@
     "Op aanvraag",
     "EMC-gekeurd"
    ],
-   "faq": []
+   "faq": [
+    {
+     "q": "Wat moeten jullie weten voor een offerte?",
+     "a": "De spanning, de ruimte die je hebt, de maat van de uitblaasopening en hoeveel lucht je nodig hebt. Een foto van de oude ventilator met het typeplaatje helpt het meest."
+    },
+    {
+     "q": "Wanneer heb ik een radiaalventilator nodig?",
+     "a": "Als de lucht door een kanaal, slang of nauwe opening moet. Voor veel lucht rechtdoor is een axiaalventilator beter."
+    },
+    {
+     "q": "Wat is het verschil tussen enkel en dubbel?",
+     "a": "Een enkele ventilator heeft één schoepenwiel, een dubbele heeft er aan elke kant van de motor een en verplaatst meer lucht."
+    },
+    {
+     "q": "Waarom staat hier geen prijs?",
+     "a": "Er zijn veel modellen. We geven pas een prijs als we weten welke ventilator bij je voertuig past."
+    }
+   ],
+   "meta_title": "Radiaalventilator 12/24V, enkel of dubbel",
+   "meta": "Radiaalventilatoren voor lucht door kanalen en slangen in bus, ambulance en ander voertuig. Enkel of dubbel, EMC-gekeurd. Stuur je maten voor een offerte."
   },
   {
    "id": "auto-ventilator",
@@ -347,7 +531,26 @@
     "Op aanvraag",
     "12V / 24V"
    ],
-   "faq": []
+   "faq": [
+    {
+     "q": "Welke versies zijn er?",
+     "a": "12V of 24V, één of twee snelheden, met of zonder ingebouwde schakelaar en met of zonder beschermrooster."
+    },
+    {
+     "q": "Hoe bestel ik er een?",
+     "a": "Stuur ons de versie die je wilt en het aantal. Je krijgt een prijs en levertijd per mail."
+    },
+    {
+     "q": "Ververst hij de lucht?",
+     "a": "Nee, hij brengt de lucht in de cabine in beweging. Om muffe of vochtige lucht af te voeren heb je een dakventilator nodig."
+    },
+    {
+     "q": "12V of 24V: welke heb ik nodig?",
+     "a": "Auto's en campers hebben meestal 12V, vrachtwagens meestal 24V. De spanning staat op de accu of in het boekje van je voertuig."
+    }
+   ],
+   "meta_title": "Auto ventilator 12V of 24V voor de cabine",
+   "meta": "Draaibare cabineventilator voor auto, camper, vrachtwagen of boot, in 12V of 24V. Eén of twee snelheden, met of zonder schakelaar en rooster. Op aanvraag."
   },
   {
    "id": "ceilingflow",
@@ -515,7 +718,23 @@
    "badges": [
     "Voor Winglet"
    ],
-   "feed_title": "Aan/uit-wipschakelaar voor Winglet dakventilator, inklikbaar, zwart"
+   "feed_title": "Aan/uit-wipschakelaar voor Winglet dakventilator, inklikbaar, zwart",
+   "meta_title": "Aan/uit-schakelaar voor de Winglet",
+   "meta": "Zwarte aan/uit-wipschakelaar voor de Winglet mini-dakventilator. Klikt zonder schroeven in het paneel, twee vlakstekkers, met 0 en I. 6 A bij 250 V AC.",
+   "faq": [
+    {
+     "q": "Voor welke ventilator is hij?",
+     "a": "Voor de Winglet mini-dakventilator. De Winglet zuigt alleen af, dus aan en uit is genoeg."
+    },
+    {
+     "q": "Kan ik hem voor de Le Mans gebruiken?",
+     "a": "Niet als je wilt blazen en zuigen. Daarvoor heb je een 3-standenschakelaar nodig die de motor omdraait, zoals de 89-4002."
+    },
+    {
+     "q": "Hoe monteer en sluit ik hem aan?",
+     "a": "Je klikt hem in een gat in het paneel en schuift de twee draden op de vlakstekkers. Zet een zekering in de plusdraad."
+    }
+   ]
   },
   {
    "id": "seal-foam",
@@ -544,7 +763,23 @@
     "Montage-accessoire",
     "Voor oneffen daken"
    ],
-   "feed_title": "Super Seal schuimstrip voor dakventilator op geribbeld of ongelijk busdak"
+   "feed_title": "Super Seal schuimstrip voor dakventilator op geribbeld of ongelijk busdak",
+   "meta_title": "Schuimstrip dakventilator voor ribbeldak",
+   "meta": "Schuimstrip die de kier tussen een Le Mans of ronde dakventilator en een geribbeld of ongelijk dak dichtmaakt. Op maat te knippen, eenvoudig te leggen.",
+   "faq": [
+    {
+     "q": "Wanneer heb ik dit schuim nodig?",
+     "a": "Als het dak onder de ventilator niet vlak is, bijvoorbeeld door ribbels of een naad. Op een vlak dak is het niet nodig."
+    },
+    {
+     "q": "Voor welke ventilatoren is het?",
+     "a": "Voor de Le Mans en de ronde dakventilator, allebei met een gat van 230 mm."
+    },
+    {
+     "q": "Vervangt het de kit?",
+     "a": "Nee. Het schuim vult de ruimte op, de kit houdt het water buiten. Gebruik op een geribbeld dak allebei."
+    }
+   ]
   },
   {
    "id": "rock-light",
@@ -575,7 +810,26 @@
     "Laag profiel"
    ],
    "meta": "LED rock light met negen heldere SMD-leds in een afgedichte zwarte behuizing met twee montageogen en vaste kabel, voor laadruimtes, opstapjes en wielkasten.",
-   "feed_title": "LED rock light met 9 leds voor laadruimte, opstap en onderkant, per stuk"
+   "feed_title": "LED rock light met 9 leds voor laadruimte, opstap en onderkant, per stuk",
+   "meta_title": "LED rock light 12V voor bus en trailer",
+   "faq": [
+    {
+     "q": "Welke spanning heeft de lamp nodig?",
+     "a": "12V gelijkspanning. Je kunt hem niet direct op 24V aansluiten."
+    },
+    {
+     "q": "Kan ik hem buiten gebruiken?",
+     "a": "Ja, bijvoorbeeld onder het voertuig, bij een opstap of in een wielkast. De behuizing is afgedicht."
+    },
+    {
+     "q": "Hoe maak ik hem vast?",
+     "a": "Met twee schroeven of bouten door de montageogen. De kabel zit vast aan de lamp."
+    },
+    {
+     "q": "Zit er een schakelaar op?",
+     "a": "Nee. Sluit hem aan op een schakelaar of op de instapverlichting. Wil je een lamp met eigen schakelaar, bekijk dan de leeslamp 92-4500."
+    }
+   ]
   },
   {
    "id": "floor-ventilator-rvs",
@@ -604,7 +858,27 @@
     "RVS",
     "Afspuitbaar"
    ],
-   "feed_title": "RVS-vloerventilator voor paardenvrachtwagen en veetrailer"
+   "feed_title": "RVS-vloerventilator voor paardenvrachtwagen en veetrailer",
+   "meta_title": "Vloerventilator rvs Ø 83 of 129 mm",
+   "meta": "Rvs-vloerventilator voor een gat van 83 of 129 mm in paardenwagen, veewagen of bestelbus. Voor vloeren die je schoonspuit. Vast met drie schroeven.",
+   "faq": [
+    {
+     "q": "Welke maat kies ik?",
+     "a": "Ø 129 mm bij een Le Mans of ronde dakventilator, Ø 83 mm in een kleinere opbouw of bij een kleine dakventilator."
+    },
+    {
+     "q": "Hoe maak ik hem vast?",
+     "a": "Boor een rond gat van 83 of 129 mm en zet de bovenplaat vast met drie schroeven."
+    },
+    {
+     "q": "Wat is het verschil met de zwarte vloerventilator?",
+     "a": "Het materiaal. De zwarte is van PC/ABS en kost minder. De rvs-versie is gemaakt voor hoeven, zware lading en een hogedrukreiniger."
+    },
+    {
+     "q": "Zit er een motor in?",
+     "a": "Nee. Het is een luchtinlaat zonder stroom. De dakventilator trekt de lucht erdoor naar binnen."
+    }
+   ]
   },
   {
    "id": "reading-light",
@@ -634,7 +908,27 @@
     "Schakelaar op de lamp",
     "Opbouwmontage"
    ],
-   "feed_title": "LED-leeslamp met schakelaar voor camper en bestelbus, opbouw, wit"
+   "feed_title": "LED-leeslamp met schakelaar voor camper en bestelbus, opbouw, wit",
+   "meta_title": "Ledleeslamp 12V met schakelaar voor camper",
+   "meta": "Ledleeslamp voor 12V met eigen aan/uit-schakelaar en draaibare kop. Schroef je op elk vlak oppervlak bij het bed in camper, paardenwagen of cabine.",
+   "faq": [
+    {
+     "q": "Welke spanning heeft de lamp nodig?",
+     "a": "12V gelijkspanning. Je kunt hem niet direct op 24V aansluiten."
+    },
+    {
+     "q": "Heb ik een losse schakelaar nodig?",
+     "a": "Nee, de schakelaar zit op de lamp."
+    },
+    {
+     "q": "Hoe monteer ik hem?",
+     "a": "Met twee schroeven op een vlak oppervlak. Daarna sluit je de twee draden aan."
+    },
+    {
+     "q": "Kan ik het licht richten?",
+     "a": "Ja, de kop draait. Zo richt je de straal op je boek of werkbank."
+    }
+   ]
   }
  ]
 }

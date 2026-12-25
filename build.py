@@ -84,6 +84,8 @@ _ATTRS = ('alt', 'aria-label', 'placeholder', 'title', 'content')
 def translate_html(html):
     """Dutch build: translate every text node and the human-readable attributes; scripts and styles are left alone."""
     if LANG != 'nl': return html
+    if '<!--raw-->' in html:  # hub.py: text already written per language
+        return ''.join(x if i % 2 else translate_html(x) for i, x in enumerate(re.split(r'<!--/?raw-->', html)))
     out = []
     for part in re.split(r'(<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>|<[^>]+>)', html):
         if not part: continue
@@ -133,7 +135,9 @@ def apply_nl():
     BLOG.sort(key=lambda a: a['date'], reverse=True)
 
 # pages whose file name differs per language
-PAGE_NL = {'withdraw.html': 'herroepen.html'}
+import hub
+hub.setup(globals())
+PAGE_NL = {'withdraw.html': 'herroepen.html', **hub.PAGES_NL}
 PAGE_EN = {v: k for k, v in PAGE_NL.items()}
 def withdraw_page(): return 'herroepen.html' if LANG == 'nl' else 'withdraw.html'
 
@@ -156,7 +160,7 @@ IMG_OUT.mkdir(parents=True, exist_ok=True)
 (ROOT / 'assets/js').mkdir(parents=True, exist_ok=True)
 for d in ['products', 'bundles', 'vehicles']:
     (ROOT / d).mkdir(exist_ok=True)
-VERSION = '18'
+VERSION = '19'
 import datetime as _dt
 BUILD_DATE = _dt.date.today().isoformat()
 PAYMENT_METHODS = 'Visa · Mastercard · American Express · Bancontact · Klarna · PayPal · Apple Pay · Google Pay'
@@ -505,6 +509,7 @@ def header(depth=0):
   <a class="row lang-row" href="__ALT_URL__" hreflang="{'nl' if LANG == 'en' else 'en'}" lang="{'nl' if LANG == 'en' else 'en'}">{'Nederlands: bekijk de site in het Nederlands' if LANG == 'en' else 'English: view the site in English'}</a>
   <a class="row" href="{r}shop.html">Shop all products</a>
   <h5>Categories</h5>{''.join(f'<a class="row" href="{r}shop.html?cat={c["id"]}">{esc(c["name"])}</a>' for c in CATS)}
+  <a class="row" href="{r}{hub.url(hub.PARTS)}">Spare parts by article number</a>
   <h5>By vehicle</h5>{''.join(f'<a class="row" href="{r}vehicles/{v["id"]}.html">{esc(v["name"])}</a>' for v in VEHICLES)}
   <h5>Company</h5><a class="row" href="{r}trade.html">Trade &amp; fleet accounts</a><a class="row" href="{r}blog.html">Guides &amp; advice</a><a class="row" href="{r}about.html">About Pegasus Depot</a><a class="row" href="{r}contact.html">Contact</a><a class="row" href="{r}shipping-returns.html">Shipping &amp; returns</a>
 </nav>
@@ -529,7 +534,7 @@ def footer(depth=0):
     <div><a class="logo" href="/{PREFIX}">{LOGO_IMG}<span>PEGASUS<small>DEPOT</small></span></a>
       <p style="margin-top:16px;max-width:34ch">Dutch online store for premium ventilation, roof hatches and interior lighting for vehicles that work harder. Shipped across Europe from our stock in the Netherlands.</p>
       <p style="margin-top:14px;color:var(--text-inv)">{esc(BRAND['email'])}<br>{(esc(BRAND['phone']) + '<br>') if BRAND.get('phone') else ''}{esc(BRAND['address'])}</p><p style="margin-top:10px;font-size:12px;color:var(--text-inv)">{esc(BRAND['legal']['name'])} · {esc(BRAND['legal']['address'])}<br>KvK {BRAND['legal']['kvk']} · VAT {BRAND['legal']['vat']}</p><p style="margin-top:16px"><a class="undo-link" href="{r}{withdraw_page()}">Undo my purchase</a></p></div>
-    <div><h5>Shop</h5>{''.join(f'<a href="{r}shop.html?cat={c["id"]}">{esc(c["name"])}</a>' for c in CATS)}</div>
+    <div><h5>Shop</h5>{''.join(f'<a href="{r}shop.html?cat={c["id"]}">{esc(c["name"])}</a>' for c in CATS)}<a href="{r}{hub.url(hub.VAN)}">Roof hatch for van and camper</a><a href="{r}{hub.url(hub.BUS)}">Roof hatch for bus and coach</a><a href="{r}{hub.url(hub.PARTS)}">Spare parts by article number</a></div>
     <div><h5>By vehicle</h5>{''.join(f'<a href="{r}vehicles/{v["id"]}.html">{esc(v["nav"])}</a>' for v in VEHICLES)}</div>
     <div><h5>Company</h5><a href="{r}about.html">About us</a><a href="{r}blog.html">Guides &amp; advice</a><a href="{r}trade.html">Trade &amp; fleet accounts</a><a href="{r}contact.html">Contact</a><a href="{r}shipping-returns.html">Shipping &amp; returns</a><a href="{r}terms.html">Terms &amp; warranty</a><a href="{r}privacy.html">Privacy</a></div>
     <div><h5>Why Pegasus Depot</h5><p>✓ OEM-grade products<br>✓ EMC tested motors<br>{hol('✓ Ships within 24h from NL', '✓ From stock in NL')}<br>✓ 2-year warranty<br>✓ Trade pricing for fleets and bodybuilders</p>
@@ -673,6 +678,7 @@ def page_index():
   <div class="grid reveal">{''.join(card(P[i]) for i in best_ids)}</div>
 </div></section>
 
+<section class="section--tight ivory" style="padding-top:0"><div class="wrap">{hub.hatch_band('home')}</div></section>
 <section class="section dark-2" id="configure"><div class="wrap">
   <div class="sec-head reveal"><div><div class="eyebrow">How it works</div><h2 class="h2">One product page. Everything that goes with it.</h2><p class="lead" style="margin-top:12px">No bundles to compare: pick your ventilator, then add the switch, the interior valve and the floor inlet right under the Add to cart button, each with a photo and its price.</p></div><a class="link" href="products/le-mans.html">Try it on the Le Mans {ICON['arrow']}</a></div>
   <div class="pain-grid reveal"><div class="pain"><div class="num">01</div><b>Choose the fan</b><p>Voltage and colour on the product page; the price updates as you go.</p></div><div class="pain"><div class="num">02</div><b>Add what goes with it</b><p>Frequently added shows only parts that fit: switch, interior valve or grille, floor inlet, each with a picture.</p></div><div class="pain"><div class="num">03</div><b>Pick colour or version</b><p>Tap a tile, choose the colour or version, done. Everything lands in one order and ships from stock in the Netherlands.</p></div></div>
@@ -747,6 +753,7 @@ def page_shop():
   <div>
     <div class="shop-top"><div><span id="shop-count" style="font-weight:700"></span> <span class="muted">· prices incl. 21% VAT, ex VAT shown underneath</span></div><div style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm mob-filter" id="mob-filter">Filters</button><select id="sort" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name A to Z</option></select></div></div>
     <p class="light-line" style="font-size:14px;color:var(--text-2);margin:0 2px 16px;line-height:1.6"><b>Also lighting for your vehicle</b> <a href="?cat=lighting" data-umami-event="verlichting-klik" data-umami-event-plek="shop" style="color:var(--gold);text-decoration:underline">LED dome lights, reading lights and rock lights, 12V and 24V</a>. <a href="blog/{'12v-24v-led-plafondlamp-voor-camper-bus-en-ambulance' if PREFIX else '12v-24v-led-ceiling-light-for-campers-buses-and-ambulances'}.html" data-umami-event="verlichting-klik" data-umami-event-plek="gids" style="color:var(--gold);text-decoration:underline">Which ceiling light fits?</a></p>
+    {hub.shop_line()}
     <div class="grid grid-3" id="shop-grid">{''.join(card(p) for p in sorted(PRODUCTS, key=lambda p: {'turbo-iii': 0, 'le-mans': 1}.get(p['id'], 2)))}</div>
   </div>
 </div></section>
@@ -768,6 +775,8 @@ def page_bundles():
 
 def page_product(p):
     depth = 1; r = rel(depth)
+    _sq = hub.ship_faq(p)
+    if _sq: p = {**p, 'faq': (p.get('faq') or []) + [_sq]}
     c = CAT[p['category']]
     pf = price_from(p)
     first = next((v for v in p['variants'] if v.get('price') is not None), p['variants'][0])
@@ -863,7 +872,7 @@ def page_product(p):
     parts_line = (f'<p class="parts-line" style="font-size:13px;color:var(--text-2);margin:8px 2px 0;line-height:1.6"><b>Need a part for your Le Mans?</b> '
                   + ' · '.join(f'<a href="{r}{href}" data-umami-event="onderdeel-klik" data-umami-event-onderdeel="{oid}" style="color:var(--gold);text-decoration:underline">{lbl}</a>' for oid, href, lbl in (
                       ('v12-valve', 'products/v12-valve.html', 'Interior valve V12'), ('switch-fan', 'products/switch-fan.html', 'Fan switch'), ('speedcontrol', 'products/speedcontrol.html', 'Speed controller'), ('seal-foam', 'products/seal-foam.html', 'Seal foam strip'),
-                      ('reparatiegids', 'blog/' + ('12v-dakventilator-werkt-niet-repareren-of-vervangen' if LANG == 'nl' else '12v-roof-fan-not-working-repair-or-replace') + '.html', 'Fan not working? Read the guide'), ('contact', 'contact.html', 'Ask about another part')))
+                      ('reparatiegids', 'blog/' + ('12v-dakventilator-werkt-niet-repareren-of-vervangen' if LANG == 'nl' else '12v-roof-fan-not-working-repair-or-replace') + '.html', 'Fan not working? Read the guide'), ('onderdelenpagina', hub.url(hub.PARTS), 'All parts by article number')))
                   + '</p>') if p['id'] == 'le-mans' else ''
     _pf0 = price_from(p)
     vat_txt = ('<b id="pdp-ex">' + money(ex_from(p)) + '</b> ex VAT · ' if _pf0 is not None else '') + ('shipping ' + money(BRAND['shipping']['oversize_price']) + ' for one hatch, to every EU country' if oversize else 'shipping from €9.50 · ex-VAT invoicing for trade accounts')
@@ -891,7 +900,7 @@ def page_product(p):
     {'<p class="motorless-note" id="motorless-note" hidden><b>This version has no motor.</b> It is a passive vent opening without powered airflow. Choose ' + ('12V' if p['id'] == 'winglet' else '12V or 24V') + ' if you want the fan to extract air.</p>' if any(v.get('motorless') for v in p['variants']) else ''}
     <div class="buy-row">{qty_html}{buy_btn}</div>
     {'' if quote else out_html}
-    {'' if quote else ship_line}
+    {'' if quote else ship_line + hub.product_line(p, r)}
     {'' if quote else biz_line + bol_line + parts_line}
     {upsell}
     {addons_html}
@@ -908,7 +917,7 @@ def page_product(p):
   <div class="tab-panel" id="t-dl"><div class="dl">{dls}</div>{drawing_html}</div>
   {faq_tab}
 </div></div>
-<section class="section ivory"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Complete the system</div><h2 class="h2">Goes well with the <span style="white-space:nowrap">{esc(p['short_name'])}.</span></h2></div><a class="link" href="{r}shop.html">Shop all {ICON['arrow']}</a></div><div class="grid">{''.join(card(x, depth) for x in related)}</div></div></section>
+<section class="section ivory"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Complete the system</div><h2 class="h2">Goes well with the <span class="nw">{esc(p['short_name'])}.</span></h2></div><a class="link" href="{r}shop.html">Shop all {ICON['arrow']}</a></div><div class="grid">{''.join(card(x, depth) for x in related)}</div></div></section>
 {kits_html}
 {newsletter(depth)}
 <div class="sticky-buy"><div class="price" id="sticky-price">{money(pf) if pf is not None else 'Quote'}{'<small> incl. VAT</small>' if pf is not None else ''}</div>{sticky_btn}</div>
@@ -975,7 +984,7 @@ def page_vehicle(v):
 <section class="page-hero"><img class="bg" src="{r}{scene(v['hero'],1800)}" alt="{esc(v['name'])}"><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <span>Shop by vehicle</span> / <span>{esc(v['name'])}</span></div><div class="eyebrow">{esc(v['eyebrow'])}</div><h1 class="h1">{nb(esc(v['headline']))}</h1><p class="lead">{esc(v['intro'])}</p><div class="hero-cta"><a class="btn btn-gold" href="#products">Recommended products {ICON['arrow']}</a><a class="btn btn-ghost" href="#products">All products for {esc(v['nav'].lower())}</a></div></div></section>
 <section class="section ivory"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">The challenge</div><h2 class="h2">What goes wrong without proper airflow.</h2></div></div>
 <div class="pain-grid">{''.join(f'<div class="pain"><div class="num">0{i+1}</div><b>{esc(x["title"])}</b><p>{esc(x["text"])}</p></div>' for i,x in enumerate(v['pains']))}</div></div></section>
-<section class="section ivory" id="products"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Products</div><h2 class="h2">Everything we recommend for {esc(v['nav'].lower())}.</h2></div><a class="link" href="{r}shop.html?veh={v['id']}">Filter the shop {ICON['arrow']}</a></div><div class="grid">{''.join(card(p, depth) for p in prods)}</div></div></section>
+<section class="section ivory" id="products"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Products</div><h2 class="h2">Everything we recommend for {esc(v['nav'].lower())}.</h2></div><a class="link" href="{r}shop.html?veh={v['id']}">Filter the shop {ICON['arrow']}</a></div><div class="grid">{''.join(card(p, depth) for p in prods)}</div>{('<div style="margin-top:34px">' + hub.hatch_band('voertuig-' + v['id'], r) + '</div>') if 'roof-hatch-manual-large' in v['products'] or v['id'] == 'ambulance-emergency' else ''}</div></section>
 {faq_html}
 <section class="section ivory-2"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Other vehicles</div><h2 class="h2">Also built for.</h2></div></div><div class="veh-grid">{''.join(vehicle_tile(x, depth) for x in VEHICLES if x['id']!=v['id'])}</div></div></section>
 {newsletter(depth)}'''
@@ -1132,6 +1141,7 @@ def page_post(a):
     vid = a.get('vehicle') if a.get('vehicle') in VEH else None
     cta = f'<div class="upsell" style="margin-top:40px"><h6>Ready to specify?</h6><div class="up-row"><div><b>{esc(VEH[vid]["name"]) if vid else "Complete ventilation systems"}</b><span>Products, kits and advice for your vehicle, shipped from stock in the Netherlands.</span></div><a class="btn btn-dark btn-sm" href="{r}{"vehicles/" + vid + ".html" if vid else "shop.html"}">Shop now</a></div></div>'
     date_txt = fmt_date(a['date'])
+    hatch = ('<div style="margin:34px 0 6px">' + hub.hatch_band('gids', r) + '</div>') if re.search(r'products/roof-hatch|roof-hatch|roof-vent-leaking|before-you-cut-the-roof', json.dumps(a['sections']) + Path(a['_file']).name) else ''
     # 2 dec 2026 blogmotor: kort antwoord bovenaan (AI-zoekmachines en featured snippets citeren dit blok)
     short = f'<div class="short-answer"><b>Short answer</b><p>{fix_rel(a["answer"])}</p></div>' if a.get('answer') else ''
     for _x in a.get('sections', []):
@@ -1142,7 +1152,7 @@ def page_post(a):
     if a.get('faq'):
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q['q'], "acceptedAnswer": {"@type": "Answer", "text": q['a']}} for q in a['faq']]})
     body = f'''<section class="page-hero" style="min-height:380px"><img class="bg" src="{r}{scene(blog_image(a),1800)}" alt=""><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <a href="{r}blog.html">Guides</a> / <span>{esc(a["title"][:40])}</span></div><div class="eyebrow">{esc(VEH[vid]["name"]) if vid else "Guide"} · {date_txt} · {a.get("read_min", 5)} min read</div><h1 class="h1" style="max-width:22ch">{esc(a["title"])}</h1><p class="lead">{esc(a["excerpt"])}</p><p class="byline" style="margin-top:14px;font-size:14px;opacity:.85">{f"By {AUTHOR} · Updated {fmt_date(a['modified'])}" if a.get('modified') and a['modified'] != a['date'] else f"By {AUTHOR}"}</p></div></section>
-<section class="section ivory"><div class="wrap"><div class="post-grid"><article class="post">{short}{secs}{faq_html}{cta}</article><aside class="post-aside"><div class="info-card"><h6 class="eyebrow" style="margin-bottom:10px">Talk to a specialist</h6><p class="muted" style="font-size:14px">Cut-out sizes, voltages, how many fans for your body length: ask us before you drill.</p><a class="btn btn-gold btn-sm btn-block" style="margin-top:12px" href="{r}contact.html">Ask a question</a></div><div class="info-card" style="margin-top:14px"><h6 class="eyebrow" style="margin-bottom:10px">Popular</h6><a class="row" href="{r}products/le-mans.html">Le Mans Rooftop Ventilator</a><a class="row" href="{r}products/le-mans-ll.html">Le Mans LL Brushless</a><a class="row" href="{r}products/roof-hatch-electric-large.html">Roof Hatch Electric 970 x 530</a><a class="row" href="{r}products/floor-ventilator-129.html">Floor Ventilator Ø 129 mm</a></div></aside></div></div></section>
+<section class="section ivory"><div class="wrap"><div class="post-grid"><article class="post">{short}{secs}{hatch}{faq_html}{cta}</article><aside class="post-aside"><div class="info-card"><h6 class="eyebrow" style="margin-bottom:10px">Talk to a specialist</h6><p class="muted" style="font-size:14px">Cut-out sizes, voltages, how many fans for your body length: ask us before you drill.</p><a class="btn btn-gold btn-sm btn-block" style="margin-top:12px" href="{r}contact.html">Ask a question</a></div><div class="info-card" style="margin-top:14px"><h6 class="eyebrow" style="margin-bottom:10px">Popular</h6><a class="row" href="{r}products/le-mans.html">{esc(P['le-mans']['name'])}</a><a class="row" href="{r}products/le-mans-ll.html">{esc(P['le-mans-ll']['name'])}</a><a class="row" href="{r}products/roof-hatch-electric-large.html">{esc(P['roof-hatch-electric-large']['name'])}</a><a class="row" href="{r}products/floor-ventilator-129.html">{esc(P['floor-ventilator-129']['name'])}</a></div></aside></div></div></section>
 <section class="section ivory-2"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Keep reading</div><h2 class="h2">More guides.</h2></div><a class="link" href="{r}blog.html">All guides {ICON['arrow']}</a></div><div class="grid grid-3">{more}</div></div></section>'''
     h = head(f'{a.get("meta_title") or a["title"]} · Pegasus Depot', a.get('meta') or a['excerpt'], depth, blog_image(a), f'blog/{a["slug"]}.html', og_type='article', extra_meta=f'<meta property="article:published_time" content="{a["date"]}"><meta property="article:modified_time" content="{a.get("modified") or a["date"]}"><meta name="author" content="{AUTHOR}">')
     return h + header(depth) + ''.join(jsonld(x) for x in ld) + body + footer(depth)
@@ -1401,6 +1411,7 @@ def main():
             html = re.sub(r"(url\(')(?:\.\./)*assets/", r"\1/assets/", html)
             html = html.replace('/assets/js/catalog.js?', '/assets/js/catalog-nl.js?')
             html = re.sub(re.escape(SITE_URL) + r'/(?!nl/|assets/|icon-|favicon|apple-touch|site\.webmanifest|sitemap)', SITE_URL + '/nl/', html)
+        html = re.sub(r'<!--/?raw-->', '', html)
         alt = alt_url(path[len(PREFIX):] if path.startswith(PREFIX) else path)
         here = f'{SITE_URL}/{PREFIX}{"" if path.endswith("index.html") else path[len(PREFIX):]}'
         en, nl = (here, alt) if LANG == 'en' else (alt, here)
@@ -1446,6 +1457,7 @@ def build_pages(w):
     w(PREFIX + 'shop.html', page_shop())
     for p in PRODUCTS: w(f'{PREFIX}products/{p["id"]}.html', page_product(p))
     for v in VEHICLES: w(f'{PREFIX}vehicles/{v["id"]}.html', page_vehicle(v))
+    w(PREFIX + hub.url(hub.VAN), hub.page_van()); w(PREFIX + hub.url(hub.BUS), hub.page_bus()); w(PREFIX + hub.url(hub.PARTS), hub.page_parts())
     w(PREFIX + 'about.html', page_about()); w(PREFIX + 'trade.html', page_trade()); w(PREFIX + 'contact.html', page_contact())
     if BLOG:
         w(PREFIX + 'blog.html', page_blog())

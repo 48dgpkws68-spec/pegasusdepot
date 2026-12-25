@@ -322,7 +322,9 @@
       },
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-le-mans-dakventilator-850-m-h-zuigen-en-blazen-laag-profiel-emc-gekeurd-12v-wit/9300000401948662/",
       "feed_title": "Le Mans Roof Fan for Van, Camper and Horsebox, 850 m³/h, 230 mm Cut-Out",
-      "weight_kg": 1.3
+      "weight_kg": 1.3,
+      "meta_title": "Le Mans Roof Fan 850 m³/h, 12V or 24V",
+      "meta": "Electric roof fan for van, camper, horsebox and bus: 850 m³/h in and out through a 230 mm hole, only 64 mm high. 12V or 24V, white or black, EMC approved."
     },
     {
       "id": "le-mans-ll",
@@ -432,6 +434,18 @@
         {
           "q": "Can I control the speed?",
           "a": "Yes: order the 02-4250 (12V) or 02-4350 (24V) version with the integrated speed control unit. The separate Speedcontrol 30-3004 is designed for the brushed Le Mans and Round ventilators."
+        },
+        {
+          "q": "What size is the hole in the roof?",
+          "a": "A round hole of 230 mm, the same as for the standard Le Mans. A saw template is included. The cover stands about 100 mm above the roof."
+        },
+        {
+          "q": "Can the LL also blow air in?",
+          "a": "No. The Le Mans LL only extracts. If you want to blow fresh air in as well, choose the standard Le Mans, which runs in both directions."
+        },
+        {
+          "q": "Is an interior valve included?",
+          "a": "No, you order it separately. The V12 (Ø 290 mm) and the Flower Power (Ø 280 mm) both fit the Le Mans LL and can be closed."
         }
       ],
       "addons": [
@@ -439,7 +453,9 @@
         "floor-ventilator-129"
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-le-mans-ll-borstelloze-dakventilator-zuinig-34-w-lange-levensduur-emc-gekeurd-12v/9300000401948656/",
-      "feed_title": "Le Mans LL Brushless Roof Fan for Van, Bus and Ambulance, 230 mm Cut-Out"
+      "feed_title": "Le Mans LL Brushless Roof Fan for Van, Bus and Ambulance, 230 mm Cut-Out",
+      "meta_title": "Brushless Roof Fan Le Mans LL, 12V or 24V",
+      "meta": "Brushless roof fan that extracts 515 m³/h (12V) or 565 m³/h (24V) at only 34 W. For a 230 mm roof hole in vans, coaches and animal transport. EMC approved."
     },
     {
       "id": "rooftop-round",
@@ -565,6 +581,22 @@
         {
           "q": "Le Mans or Round: which should I pick?",
           "a": "Technically identical (850 m³/h, 80 W). The Le Mans has a lower, more aerodynamic cover; the Round suits classic roofs and tight spaces. Both use a 230 mm opening."
+        },
+        {
+          "q": "How big is the hole in the roof?",
+          "a": "230 mm. The ring under the cover has an outer diameter of 245 mm. The cover itself is Ø 320 mm and 62 mm high."
+        },
+        {
+          "q": "12V or 24V: which one do I need?",
+          "a": "Look at the voltage of your vehicle. Vans, campers and cars are usually 12V, trucks and coaches usually 24V. The fan uses 80 W."
+        },
+        {
+          "q": "What do I need besides the fan?",
+          "a": "A 3-way switch for in, off and out and an interior valve or grille of 270 to 300 mm. A speed controller is optional and makes the fan quieter."
+        },
+        {
+          "q": "Can I paint the cover?",
+          "a": "Yes, the cover can be painted in the colour of your vehicle. It comes in white (RAL 9010) or black (RAL 9005)."
         }
       ],
       "addons": [
@@ -581,7 +613,9 @@
         "Black": 1
       },
       "feed_title": "Round Roof Fan for Van, Camper and Trailer, 850 m³/h, 230 mm Cut-Out",
-      "weight_kg": 1.5
+      "weight_kg": 1.5,
+      "meta_title": "Round Roof Fan 850 m³/h, 12V or 24V",
+      "meta": "Round electric roof fan, Ø 320 mm and 62 mm high, for a 230 mm hole. Moves 850 m³/h in or out of camper, van or horsebox. 12V or 24V, white or black."
     },
     {
       "id": "winglet",
@@ -697,6 +731,22 @@
         {
           "q": "Does it need a switch?",
           "a": "Yes, a simple on/off or one of our 3-way switches. The Winglet extracts only, so you will use just one position."
+        },
+        {
+          "q": "What size is the hole?",
+          "a": "A round hole of 80 mm. The cover on the roof is 230 x 196 mm and 52 mm high."
+        },
+        {
+          "q": "How thick can my roof be?",
+          "a": "The standard mounting set is made for roofs of 1 to 17 mm thick."
+        },
+        {
+          "q": "What is in the box?",
+          "a": "The fan with cover, an interior grille, an open/close valve and a saw template. You order the switch separately."
+        },
+        {
+          "q": "Is there a 24V version?",
+          "a": "No, the electric Winglet is 12V. There is also a version without a motor, which works in any vehicle."
         }
       ],
       "addons": [
@@ -709,7 +759,9 @@
         "Black": 4
       },
       "feed_title": "Winglet Mini Roof Fan for Small Van, Camper and Caravan, 80 mm Cut-Out",
-      "weight_kg": 0.5
+      "weight_kg": 0.5,
+      "meta_title": "Winglet Mini Roof Fan, 80 mm Hole, 12V",
+      "meta": "Small 12V roof fan for vans, camper kitchens, caravans and dog boxes: 65 m³/h through an 80 mm hole at only 3 W. Interior grille and saw template included."
     },
     {
       "id": "turbo-ii",
@@ -792,6 +844,18 @@
         {
           "q": "Does it ventilate when parked?",
           "a": "Only when there is wind. For guaranteed airflow when stationary, choose an electric model such as the Le Mans or Winglet, or combine the Turbo II with a floor ventilator for natural convection."
+        },
+        {
+          "q": "What size is the hole in the roof?",
+          "a": "A round hole of 128 mm. The vent is Ø 319 mm, 68 mm high and goes 26 mm into the roof."
+        },
+        {
+          "q": "How thick can the roof be?",
+          "a": "The supplied set fits roofs of 1 to 21 mm. Sets for thicker roofs are available on request."
+        },
+        {
+          "q": "Can I close it?",
+          "a": "Yes. An interior grille with a shutter is included, so you can close it in winter."
         }
       ],
       "addons": [
@@ -803,7 +867,9 @@
       },
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-turbo-ii-windgedreven-dakventilator-245-m-h-zonder-stroom-incl-binnenrooster-en-schuif-wit/9300000401948659/",
       "feed_title": "Turbo II Wind-Driven Roof Vent for Van and Trailer, No Power Needed, 128 mm Cut-Out",
-      "weight_kg": 1.2
+      "weight_kg": 1.2,
+      "meta_title": "Turbo II Roof Vent, Wind-Driven, Ø 319 mm",
+      "meta": "Wind-driven roof vent without wiring: about 245 m³/h at 100 km/h through a 128 mm hole. With grille and shutter, for dog, horse and cargo vehicles."
     },
     {
       "id": "turbo-iii",
@@ -911,7 +977,9 @@
         "Black": 0
       },
       "feed_title": "Turbo III Compact Wind-Driven Roof Vent for Van and Camper, No Power Needed, 80 mm Cut-Out",
-      "weight_kg": 0.55
+      "weight_kg": 0.55,
+      "meta_title": "Turbo III Wind-Driven Roof Vent, 80 mm Hole",
+      "meta": "Compact wind-driven roof vent for an 80 mm hole: Ø 210 mm, 59.5 mm high, about 120 m³/h at 100 km/h. No wiring and no glue. For boat, van and dog box."
     },
     {
       "id": "exhaust-ventilator",
@@ -982,7 +1050,24 @@
         "grill-small",
         "floor-ventilator-129"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "What size is the hole in the roof?",
+          "a": "At most 140 mm round. The cover is 285 x 185 mm and 50 mm high."
+        },
+        {
+          "q": "How do I fix it to the roof?",
+          "a": "You bond it with a body sealant that suits your roof. Do not use silicone. No wiring is needed."
+        },
+        {
+          "q": "Is the interior grille included?",
+          "a": "No. The matching ABS grille of Ø 140 mm (35-2600 white, 35-2610 light grey, 35-2620 black) is a separate item."
+        },
+        {
+          "q": "Does it work when parked?",
+          "a": "Only when there is some wind. Do you need air when standing still without wind, then choose an electric roof fan."
+        }
+      ],
       "addons": [
         "grill-small",
         "floor-ventilator-129"
@@ -993,7 +1078,9 @@
         "Black": 1
       },
       "feed_title": "Venturi Roof Exhaust Vent for Van and Trailer, No Power Needed, 285 x 185 mm",
-      "weight_kg": 0.5
+      "weight_kg": 0.5,
+      "meta_title": "Venturi Roof Vent for Vans, 50 mm High",
+      "meta": "Roof vent without motor or moving parts: the wind draws stale air out of your van through a hole of up to 140 mm. Only 50 mm high, white or black ABS."
     },
     {
       "id": "v12-valve",
@@ -1124,6 +1211,18 @@
         {
           "q": "Does it fit the Le Mans?",
           "a": "Yes. The V12 is designed for the 230 mm opening of the Le Mans, Le Mans LL and Round rooftop ventilators."
+        },
+        {
+          "q": "How big is it on the ceiling?",
+          "a": "The valve is Ø 290 mm and 20 mm high. It covers the round hole of 230 mm."
+        },
+        {
+          "q": "Manual or electric?",
+          "a": "The manual version you open by hand. The electric version works on 12V and 24V and is operated from the dashboard with its own switch, which you order separately."
+        },
+        {
+          "q": "Can it go straight onto a bare steel roof?",
+          "a": "It is made for vehicles with a headliner or ceiling. Without a ceiling, take the fixed ABS grille of Ø 270 mm."
         }
       ],
       "addons": [
@@ -1141,7 +1240,9 @@
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-v12-binnenrozet-o-290-mm-afsluitbaar-plafondventiel-voor-le-mans-en-ronde-dakventilator-handbediend-wit/9300000401948664/",
       "feed_title": "V12 Closable Interior Ceiling Vent 290 mm for 230 mm Roof Fan Opening",
-      "weight_kg": 0.5
+      "weight_kg": 0.5,
+      "meta_title": "V12 Interior Valve Ø 290 mm for Roof Fan",
+      "meta": "Closable interior valve Ø 290 mm for the 230 mm hole of a Le Mans or Round roof fan. By hand or electric 12/24V, in white, grey or dark grey ABS."
     },
     {
       "id": "flower-power",
@@ -1260,7 +1361,24 @@
         "rooftop-round",
         "le-mans-ll"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "Which roof fans does it fit?",
+          "a": "The Le Mans, the Le Mans LL and the Round roof fan, all with a hole of 230 mm."
+        },
+        {
+          "q": "Does the LED version work on 12V and 24V?",
+          "a": "Each LED version has one voltage. Choose 35-2900 (white) or 35-2910 (light grey) for 12V and 35-2905 (white) or 35-2915 (light grey) for 24V."
+        },
+        {
+          "q": "Can I close it?",
+          "a": "Yes, you open and close it by hand. That way you stop the draught when the fan is off."
+        },
+        {
+          "q": "I have no ceiling. Does it still fit?",
+          "a": "It is designed for vehicles with a canopy or ceiling. On a bare roof the fixed ABS grille of Ø 270 mm is the better choice."
+        }
+      ],
       "image_by_option": {
         "No LED|White": 0,
         "No LED|Light grey": 1,
@@ -1275,7 +1393,9 @@
         "rooftop-round"
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-flower-power-binnenrozet-o-280-mm-afsluitbaar-plafondventiel-voor-le-mans-en-ronde-dakventilator-wit/9300000401948642/",
-      "feed_title": "Flower Power Closable Interior Ceiling Vent 280 mm for Roof Fan"
+      "feed_title": "Flower Power Closable Interior Ceiling Vent 280 mm for Roof Fan",
+      "meta_title": "Flower Power Interior Valve Ø 280 mm, LED",
+      "meta": "Closable interior valve Ø 280 mm for Le Mans and Round roof fans, white or light grey. Also with 21 white and 9 blue LEDs for 12V or 24V."
     },
     {
       "id": "rotating-valve-300",
@@ -1369,7 +1489,20 @@
         "le-mans",
         "rooftop-round"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "Which hole does it cover?",
+          "a": "The round hole of 230 mm of the Le Mans and the Round roof fan. The valve itself is Ø 300 mm."
+        },
+        {
+          "q": "How do I open it?",
+          "a": "Turn it by hand: one way opens, the other way closes."
+        },
+        {
+          "q": "Which version has a light?",
+          "a": "Article number 35-2200, in white, for 12V and 24V. The black, grey and white versions 35-2120, 35-2100 and 35-2110 have no light."
+        }
+      ],
       "image_by_option": {
         "Black|No": 0,
         "White|12/24V light": 1
@@ -1381,7 +1514,9 @@
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-draaiventiel-o-300-mm-afsluitbaar-plafondventiel-voor-dakventilator-optioneel-met-verlichting-wit/9300000401948665/",
       "feed_title": "Rotating Closable Interior Ceiling Vent 300 mm for Roof Fan",
-      "weight_kg": 0.4
+      "weight_kg": 0.4,
+      "meta_title": "Rotating Interior Valve Ø 300 mm, ABS",
+      "meta": "Rotating interior valve Ø 300 mm that covers the 230 mm hole of a Le Mans or Round roof fan. Black, white or grey, or white with built-in 12/24V light."
     },
     {
       "id": "grill-small",
@@ -1452,7 +1587,24 @@
       "accessories": [
         "exhaust-ventilator"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "What does this grille fit?",
+          "a": "The inside of our venturi roof vents 02-1026, 02-1027 and 02-1030."
+        },
+        {
+          "q": "Is Ø 140 mm the size of the hole?",
+          "a": "No, it is the outer size of the grille. It is 4 mm thick. Measure your hole first, the grille must cover the edge."
+        },
+        {
+          "q": "Can I close it?",
+          "a": "No, this grille is always open."
+        },
+        {
+          "q": "Do you have other colours?",
+          "a": "White, light grey and black are standard. Other colours are available on request."
+        }
+      ],
       "fits": [
         "exhaust-ventilator"
       ],
@@ -1461,7 +1613,9 @@
         "Light grey": 0,
         "White": 1
       },
-      "feed_title": "ABS Honeycomb Vent Grille 140 mm for Van and Trailer Interior"
+      "feed_title": "ABS Honeycomb Vent Grille 140 mm for Van and Trailer Interior",
+      "meta_title": "ABS Grille Ø 140 mm, White, Grey or Black",
+      "meta": "Round ABS interior grille Ø 140 mm, 4 mm thick, for the inside of our venturi roof vent 02-1030. Honeycomb pattern in white, light grey or black."
     },
     {
       "id": "grill-large",
@@ -1537,7 +1691,24 @@
         "le-mans",
         "rooftop-round"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "Which roof fans does it fit?",
+          "a": "The Le Mans 02-2200 and 02-2300 and the Round 02-0200 and 02-0300, all with a hole of 230 mm."
+        },
+        {
+          "q": "What size is it?",
+          "a": "Ø 270 mm and 4 mm thick."
+        },
+        {
+          "q": "Can I close it?",
+          "a": "No, this grille is always open. If you want to close the airflow, choose the V12, the Flower Power or the rotating valve."
+        },
+        {
+          "q": "Do you have other colours?",
+          "a": "White, light grey and black are standard. Other colours are available on request."
+        }
+      ],
       "fits": [
         "le-mans",
         "rooftop-round"
@@ -1549,7 +1720,8 @@
         "White": 1,
         "Light grey": 2
       },
-      "feed_title": "ABS Honeycomb Vent Grille 270 mm for Le Mans and Round Roof Fan"
+      "feed_title": "ABS Honeycomb Vent Grille 270 mm for Le Mans and Round Roof Fan",
+      "meta_title": "ABS Grille Ø 270 mm for 230 mm Roof Fan"
     },
     {
       "id": "speedcontrol",
@@ -1614,11 +1786,28 @@
         {
           "q": "Can I use it together with a 3-way switch?",
           "a": "Yes. The switch selects blow / off / suck, the Speedcontrol sets the speed. The slower the fan runs, the quieter it is and the less air it moves."
+        },
+        {
+          "q": "Does it work on 12V and 24V?",
+          "a": "Yes. The input may be 11 to 30 V DC. The controller delivers 25 A continuously and 30 A at peak."
+        },
+        {
+          "q": "Can I control several fans with one unit?",
+          "a": "Yes, as long as they stay below 25 A together. A Le Mans on 12V draws about 6 A."
+        },
+        {
+          "q": "What is in the box?",
+          "a": "The controller, a potentiometer with knob and instructions. It connects with 6.3 mm flat connectors."
+        },
+        {
+          "q": "How big is it?",
+          "a": "80 x 60 x 20 mm, or 30 mm high including the connectors."
         }
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-speedcontrol-toerenregelaar-12v-24v-voor-dakventilator-traploos-0-tot-100-waterdicht/9300000401948654/",
-      "meta_title": "Speedcontrol 30-3004 Fan Speed Controller",
-      "feed_title": "Speed Controller 30-3004 for 12V and 24V Roof Fan, 25 A, Waterproof"
+      "meta_title": "Fan Speed Controller 12/24V, 30-3004",
+      "feed_title": "Speed Controller 30-3004 for 12V and 24V Roof Fan, 25 A, Waterproof",
+      "meta": "Stepless speed controller for 12V and 24V roof fans, 25 A continuous. Runs one or more fans from 0 to 100%, in a waterproof housing, with rotary knob."
     },
     {
       "id": "switch-round",
@@ -1675,14 +1864,29 @@
         "rooftop-round",
         "speedcontrol"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "What size is the hole for the switch?",
+          "a": "A round hole of 20 mm. The drawing in the data sheet shows the exact sizes."
+        },
+        {
+          "q": "What do the three positions do?",
+          "a": "One side blows air in, the middle is off and the other side extracts. The switch reverses the motor."
+        },
+        {
+          "q": "Can I combine it with the speed controller?",
+          "a": "Yes. The switch sets the direction, the Speedcontrol 30-3004 sets the speed."
+        }
+      ],
       "fits": [
         "le-mans",
         "rooftop-round",
         "v12-valve"
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-3-standen-schakelaar-rond-12v-24v-inbouw-wipschakelaar-voor-dakventilator/9300000401948666/",
-      "feed_title": "3-Way Rocker Switch Round 89-4002 for Roof Fan, On-Off-On"
+      "feed_title": "3-Way Rocker Switch Round 89-4002 for Roof Fan, On-Off-On",
+      "meta_title": "3-Way Switch Round for Roof Fan, 12/24V",
+      "meta": "Round 3-way switch 89-4002 for 12V and 24V roof fans: in, off and out with one rocker. Presses into a 20 mm round hole in your dashboard or panel."
     },
     {
       "id": "switch-square",
@@ -1738,14 +1942,29 @@
         "rooftop-round",
         "speedcontrol"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "What size is the cut-out?",
+          "a": "It is a rectangular cut-out. The exact sizes are on the drawing on this page."
+        },
+        {
+          "q": "What do the three positions do?",
+          "a": "One side blows air in, the middle is off and the other side extracts. The switch reverses the motor."
+        },
+        {
+          "q": "Round or square: is there a difference in use?",
+          "a": "No, both do the same. Only the shape and the hole in your panel differ: 89-4002 needs a round hole of 20 mm, 89-4005 a rectangular one."
+        }
+      ],
       "fits": [
         "le-mans",
         "rooftop-round",
         "v12-valve"
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-3-standen-schakelaar-vierkant-12v-24v-inbouw-wipschakelaar-voor-dakventilator/9300000401948669/",
-      "feed_title": "3-Way Rocker Switch Square 89-4005 for Roof Fan, On-Off-On"
+      "feed_title": "3-Way Rocker Switch Square 89-4005 for Roof Fan, On-Off-On",
+      "meta_title": "3-Way Switch Square for Roof Fan, 12/24V",
+      "meta": "Square 3-way switch 89-4005 for 12V and 24V roof fans: in, off and out with one rocker. Presses into a rectangular cut-out in dashboard or panel."
     },
     {
       "id": "switch-fan",
@@ -1803,14 +2022,29 @@
         "speedcontrol",
         "v12-valve"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "How much current can it handle?",
+          "a": "25 A at 12V and 15 A at 24V. A Le Mans on 12V draws about 6 A."
+        },
+        {
+          "q": "What is lit up?",
+          "a": "The switch has red and amber illumination and a printed ventilation symbol, so you can find it in the dark."
+        },
+        {
+          "q": "How does it fit in the dashboard?",
+          "a": "It presses into a rectangular holder or cut-out. The sizes are on the drawing on this page."
+        }
+      ],
       "fits": [
         "le-mans",
         "rooftop-round",
         "v12-valve"
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-verlichte-ventilatorschakelaar-3-standen-12v-24v-met-symbolen-voor-dakventilator/9300000401948663/",
-      "feed_title": "Illuminated Fan Switch 89-4008 for Roof Fan, On-Off-On, 12V and 24V"
+      "feed_title": "Illuminated Fan Switch 89-4008 for Roof Fan, On-Off-On, 12V and 24V",
+      "meta_title": "Illuminated Fan Switch 89-4008, 12/24V",
+      "meta": "Illuminated 3-way fan switch with ventilation symbol: in, off and out. For 12V up to 25 A and 24V up to 15 A. Rectangular rocker for the dashboard."
     },
     {
       "id": "control-unit",
@@ -1876,11 +2110,25 @@
         {
           "q": "My vehicle is 12V. Can I use it?",
           "a": "Yes, with a 12V to 24V converter (available on request, one per control unit)."
+        },
+        {
+          "q": "Can the hatch stay open when I am parked?",
+          "a": "Yes. The unit closes the hatches when you switch off the ignition, but you can open them again for ventilation."
+        },
+        {
+          "q": "How big is the unit?",
+          "a": "96 x 49 x 28 mm. The buttons are lit with orange LEDs."
+        },
+        {
+          "q": "Does it work with a manual hatch?",
+          "a": "No, only with the electric hatches 90-5000-E and 90-6000-E."
         }
       ],
       "addons": [],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-bedieningsunit-24v-voor-elektrische-dakluiken-bedient-1-of-2-dakluiken-emc-gekeurd/9300000401948622/",
-      "feed_title": "Control Unit 30-6000 for 1 or 2 Electric Roof Hatches, 24V"
+      "feed_title": "Control Unit 30-6000 for 1 or 2 Electric Roof Hatches, 24V",
+      "meta_title": "Control Unit for Electric Roof Hatch, 24V",
+      "meta": "Control unit 30-6000 for one or two electric roof hatches, 24V. Opens front and rear separately, shows the position and closes with the ignition off."
     },
     {
       "id": "floor-ventilator-129",
@@ -1935,9 +2183,28 @@
         "turbo-ii",
         "exhaust-ventilator"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "What size is the hole in the floor?",
+          "a": "A round hole of 129 mm. The flange on the floor is Ø 169 mm and the vent goes 90 mm deep."
+        },
+        {
+          "q": "Does it have a motor?",
+          "a": "No. It is an air inlet without power. The roof fan draws the air in through it."
+        },
+        {
+          "q": "Where do I put it?",
+          "a": "Diagonally opposite the roof fan. Then the air runs through the whole space. Check underneath for the tank, chassis beams and cables before you drill."
+        },
+        {
+          "q": "When do I choose stainless steel?",
+          "a": "If the floor is hosed down or carries heavy loads. The stainless version is also available for a hole of 129 mm."
+        }
+      ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-vloerventilator-o-129-mm-zwart-luchtinlaat-voor-dakventilator-in-bestelwagen-trailer-en-camper/9300000401948629/",
-      "feed_title": "Floor Vent 129 mm for Van, Horsebox and Trailer, Black PC/ABS"
+      "feed_title": "Floor Vent 129 mm for Van, Horsebox and Trailer, Black PC/ABS",
+      "meta_title": "Floor Vent Ø 129 mm for Vans and Trailers",
+      "meta": "Black floor vent for a 129 mm hole, flange Ø 169 mm. Lets fresh air in low down, so your roof fan can do its work. For van, horsebox and dog transport."
     },
     {
       "id": "floor-ventilator-80",
@@ -1991,10 +2258,25 @@
         "winglet",
         "turbo-iii"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "What size is the hole in the floor?",
+          "a": "A round hole of 80 mm. The outer size is Ø 119 mm and the vent goes 90 mm deep."
+        },
+        {
+          "q": "80 or 129 mm: which one do I choose?",
+          "a": "80 mm goes with the small fans: Winglet, Turbo III and the venturi vent. With a Le Mans or Round, which move far more air, choose 129 mm."
+        },
+        {
+          "q": "Does it have a motor?",
+          "a": "No. It is an air inlet without power, made of black PC/ABS. It weighs 0.4 kg."
+        }
+      ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-vloerventilator-o-80-mm-zwart-compact-luchtinlaat-voor-camper-bestelwagen-en-hondenbus/9300000401948661/",
       "feed_title": "Floor Vent 80 mm for Small Van and Dog Box, Black PC/ABS",
-      "weight_kg": 0.4
+      "weight_kg": 0.4,
+      "meta_title": "Floor Vent Ø 80 mm for Small Van or Camper",
+      "meta": "Black floor vent for an 80 mm hole, Ø 119 mm outside and 90 mm deep. The air inlet for a Winglet, Turbo III or venturi vent in a small van or camper."
     },
     {
       "id": "snowfilter",
@@ -2045,44 +2327,58 @@
         "le-mans",
         "rooftop-round"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "Which roof fans does it fit?",
+          "a": "The Le Mans 02-2200 and 02-2300 and the Round 02-0200 and 02-0300. It does not fit the Le Mans LL."
+        },
+        {
+          "q": "Do I need it against rain?",
+          "a": "No. The fans are built so that virtually no rain gets in. The filter is for snow, heavy weather and insects."
+        },
+        {
+          "q": "How much air do I lose?",
+          "a": "The filter is a coarse mesh, so the airflow stays almost the same. We have no measured figure for it."
+        }
+      ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-sneeuwfilter-voor-le-mans-en-ronde-dakventilator-houdt-sneeuw-regen-en-insecten-buiten/9300000401948645/",
-      "feed_title": "Snow Filter 89-5011 for Le Mans and Round Roof Fan, 860 x 40 x 10 mm"
+      "feed_title": "Snow Filter 89-5011 for Le Mans and Round Roof Fan, 860 x 40 x 10 mm",
+      "meta_title": "Snow Filter 89-5011 for Roof Fan",
+      "meta": "Snow filter 89-5011 for the Le Mans and Round roof fans. Coarse mesh strip of 860 x 40 x 10 mm that keeps out drifting snow and insects while air passes."
     },
     {
       "id": "roof-hatch-manual-small",
-      "name": "Roof Hatch Manual 530 x 530",
-      "short_name": "Roof Hatch Manual 530",
+      "name": "Glass Roof Hatch 530 x 530, Manual",
+      "short_name": "Glass Roof Hatch 530",
       "category": "roof-hatches",
-      "tagline": "ECE 43R glass dome, manual operation",
+      "tagline": "Daylight and fresh air through a compact opening",
       "badges": [
-        "ECE 43R",
-        "EC 2004/104"
+        "ECE 43R glass"
       ],
-      "summary": "Compact 530 x 530 mm manual roof hatch with dark tinted ECE 43R homologated glass dome. Suits roof thickness 30 to 70 mm, with high-quality gaskets and pre-drilled outer frame (640 x 640 mm). Grey finish, 8.5 kg.",
+      "summary": "Glass roof hatch for an opening of 530 x 530 mm in roofs of 30 to 70 mm thick. Opened by hand from inside, no wiring needed.",
       "description": [
-        "Our small roof hatch brings daylight, ventilation and privacy to minibuses, horse trucks, ambulances and campers. The dark tinted glass dome is homologated ECE 43R (UV transmission 6%, heat 16%, light 17%), and the hatch is homologated according to EC 2004/104.",
-        "The internal frame mounts easily inside the outside frame, which comes pre-drilled with mounting holes (outer frame 640 x 640 mm, 40 mm high; screw or bond). High-quality gaskets keep wind and water out. Suits roof thicknesses from 30 to 70 mm.",
-        "Need automation? The same hatch is available as an electric version (90-5000-E)."
+        "A compact glass hatch for campers, vans, minibuses, horse trucks and ambulances. It gives daylight and fresh air where a large hatch does not fit. You open it from inside with the handles.",
+        "You cut an opening of 530 x 530 mm with corners of 80 mm radius. The pre-drilled outer frame of 640 x 640 mm lies on the roof, the inner frame closes the edge from below. The roof must be flat under the frame and 30 to 70 mm thick. The dark safety glass is approved under ECE 43R and lets through 17% of the light, 16% of the heat and 6% of the UV.",
+        "A blind, a fly screen and sealant are not included."
       ],
       "features": [
-        "Aperture 530 x 530 mm, R80 corners",
-        "Dark tinted glass dome, homologated ECE 43R",
-        "Homologated EC 2004/104",
-        "Suits roof thickness 30 to 70 mm",
-        "High-quality gaskets",
-        "Pre-drilled outer frame 640 x 640 mm, easy internal frame mounting",
-        "Grey finish, manual operation, 8.5 kg"
+        "Opening in the roof 530 x 530 mm, corners R80",
+        "Pre-drilled outer frame 640 x 640 mm",
+        "For roofs of 30 to 70 mm thick",
+        "Dark safety glass, approved under ECE 43R",
+        "For light and air, not an emergency exit",
+        "Opened by hand from inside, about 8.5 kg"
       ],
       "specs": {
-        "Aperture": "530 x 530 mm",
+        "Opening in the roof": "530 x 530 mm, R80",
+        "Tolerance": "530 to 535 x 530 to 535 mm",
         "Outer frame": "640 x 640 mm, 40 mm high",
-        "Radius": "R80",
-        "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
         "Roof thickness": "30 to 70 mm",
+        "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
         "Operation": "Manual",
         "Weight": "approx. 8.5 kg",
-        "Approvals": "ECE 43R, EC 2004/104",
+        "Approvals": "Glass ECE 43R",
+        "Included": "Glass, outer frame, inner frame, gaskets",
         "Colour": "Grey"
       },
       "variants": [
@@ -2105,53 +2401,76 @@
         "horse-trailers",
         "ambulance-emergency",
         "campers",
-        "marine"
+        "marine",
+        "commercial-vans"
       ],
       "accessories": [
         "roof-hatch-electric-small",
         "lighting-round"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "Is 530 x 530 mm the hole or the hatch?",
+          "a": "The hole. The opening in the roof may be 530 to 535 mm in both directions, with corners of 80 mm radius. The outer frame is 640 x 640 mm."
+        },
+        {
+          "q": "How thick must my roof be?",
+          "a": "30 to 70 mm, including the ceiling panel. On a thinner roof you first build a rim of wood or aluminium around the opening."
+        },
+        {
+          "q": "Is this hatch an emergency exit?",
+          "a": "No. It is for light and air. The 970 x 530 mm hatch is listed as an emergency exit."
+        },
+        {
+          "q": "Are a blind and a fly screen included?",
+          "a": "No, and they are not available for this hatch. The glass is dark: it lets through 17% of the light and 16% of the heat."
+        },
+        {
+          "q": "What is in the box?",
+          "a": "The glass panel with handles, the pre-drilled outer frame, the inner frame and the gaskets. You need your own sealant. Together it weighs about 8.5 kg."
+        }
+      ],
       "feed_title": "Glass Roof Hatch 530 x 530 mm Manual, Skylight for Camper, Van and Bus",
-      "weight_kg": 8.5
+      "weight_kg": 8.5,
+      "meta_title": "Glass Roof Hatch 530x530 mm, Camper and Bus",
+      "meta": "Glass roof hatch for a 530 x 530 mm hole in a camper, van or minibus. Opened by hand, dark safety glass (ECE 43R), for roofs of 30 to 70 mm thick."
     },
     {
       "id": "roof-hatch-manual-large",
-      "name": "Roof Hatch Manual 970 x 530 Emergency Exit",
-      "short_name": "Roof Hatch Manual 970",
+      "name": "Glass Roof Hatch 970 x 530, Manual, Emergency Exit",
+      "short_name": "Glass Roof Hatch 970",
       "category": "roof-hatches",
-      "tagline": "Emergency exit hatch, EC 2001/85 compliant",
+      "tagline": "Light, air and an emergency exit in one opening",
       "badges": [
         "Emergency exit",
-        "ECE 43R",
-        "Break-glass hammer"
+        "ECE 43R glass"
       ],
-      "summary": "Large 970 x 530 mm manual roof hatch designed as an emergency exit according to EC 2001/85. ECE 43R dark glass dome, 30 to 70 mm roof thickness, pre-drilled frame (1080 x 640 mm), break-glass hammer included. 14 kg.",
+      "summary": "Glass roof hatch for an opening of 970 x 530 mm in roofs of 30 to 70 mm thick. Opened by hand from inside, no wiring needed. Listed as an emergency exit, break-glass hammer included.",
       "description": [
-        "The large emergency roof hatch for buses, coaches and specialty vehicles. At 970 x 530 mm it meets the EC 2001/85 emergency exit standard and doubles as a generous ventilation and daylight opening.",
-        "The dark tinted glass dome is homologated ECE 43R and the hatch is homologated EC 2004/104. High-quality gaskets, an internal frame that mounts easily in the pre-drilled outside frame (1080 x 640 mm), interior trim frame and a break-glass hammer complete the package. Suits roof thicknesses from 30 to 70 mm.",
-        "Also available as an electric version (90-6000-E) with our 30-6000 control unit."
+        "A large glass hatch for buses, coaches, vans, campers and horse trucks. It gives daylight and fresh air and the data sheet lists it as an emergency exit according to directive 2001/85/EC. You open it from inside with the handles at the two short ends.",
+        "You cut an opening of 970 x 530 mm with corners of 80 mm radius. The pre-drilled outer frame of 1080 x 640 mm lies on the roof, the inner frame closes the edge from below. The roof must be flat under the frame and 30 to 70 mm thick. The dark safety glass is approved under ECE 43R and lets through 17% of the light, 16% of the heat and 6% of the UV.",
+        "A blind, a fly screen and sealant are not included. Directive 2001/85/EC is an older directive: check which rules apply to your vehicle type before you order."
       ],
       "features": [
-        "Aperture 970 x 530 mm, R80 corners",
-        "Emergency exit according to EC 2001/85",
-        "Dark glass dome homologated ECE 43R",
-        "Homologated EC 2004/104",
-        "Suits roof thickness 30 to 70 mm",
-        "High-quality gaskets, pre-drilled outer frame 1080 x 640 mm",
+        "Opening in the roof 970 x 530 mm, corners R80",
+        "Pre-drilled outer frame 1080 x 640 mm",
+        "For roofs of 30 to 70 mm thick",
+        "Dark safety glass, approved under ECE 43R",
+        "Listed as emergency exit (directive 2001/85/EC)",
         "Break-glass hammer included",
-        "Grey finish, approx. 14 kg"
+        "Opened by hand from inside, about 14 kg"
       ],
       "specs": {
-        "Aperture": "970 x 530 mm",
+        "Opening in the roof": "970 x 530 mm, R80",
+        "Tolerance": "970 to 980 x 530 to 535 mm",
         "Outer frame": "1080 x 640 mm, 40 mm high",
-        "Radius": "R80",
-        "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
         "Roof thickness": "30 to 70 mm",
+        "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
         "Operation": "Manual",
         "Weight": "approx. 14 kg",
-        "Approvals": "ECE 43R, EC 2004/104, EC 2001/85 emergency exit",
-        "Included": "Break-glass hammer"
+        "Approvals": "Glass ECE 43R, emergency exit according to directive 2001/85/EC",
+        "Included": "Glass, outer frame, inner frame, gaskets, break-glass hammer",
+        "Colour": "Grey"
       },
       "variants": [
         {
@@ -2170,53 +2489,80 @@
       "drawing": "assets/products/90-6000-DG-LUS-tekening-1.webp",
       "applications": [
         "buses-coaches",
-        "ambulance-emergency",
-        "horse-trailers"
+        "campers",
+        "commercial-vans",
+        "horse-trailers",
+        "ambulance-emergency"
       ],
       "accessories": [
         "roof-hatch-electric-large",
         "control-unit"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "Is 970 x 530 mm the hole or the hatch?",
+          "a": "The hole. The opening in the roof may be 970 to 980 mm long and 530 to 535 mm wide, with corners of 80 mm radius. The outer frame is 1080 x 640 mm."
+        },
+        {
+          "q": "How thick must my roof be?",
+          "a": "30 to 70 mm, including the ceiling panel. On a thinner roof, such as a panel van, you first build a rim around the opening. Ribs need a flat base."
+        },
+        {
+          "q": "Is it an emergency exit?",
+          "a": "The data sheet lists it as an emergency exit according to directive 2001/85/EC, an older directive, and a break-glass hammer is included. Check which rules apply to your vehicle type before you order."
+        },
+        {
+          "q": "Are a blind and a fly screen included?",
+          "a": "No, and they are not available for this hatch. The glass is dark: it lets through 17% of the light and 16% of the heat."
+        },
+        {
+          "q": "What is in the box?",
+          "a": "The glass panel with handles, the pre-drilled outer frame, the inner frame, the gaskets and the hammer. You need your own sealant. Together it weighs about 14 kg."
+        }
+      ],
       "feed_title": "Glass Roof Hatch 970 x 530 mm Manual, Emergency Exit for Bus, Coach and Van",
-      "weight_kg": 14
+      "weight_kg": 14,
+      "meta_title": "Glass Roof Hatch 970x530 mm, Bus and Van",
+      "meta": "Glass roof hatch for a 970 x 530 mm hole in a bus, van or camper. Opened by hand, dark safety glass (ECE 43R), emergency exit with break-glass hammer."
     },
     {
       "id": "roof-hatch-electric-small",
       "emc_report": true,
-      "name": "Roof Hatch Electric 530 x 530",
-      "short_name": "Roof Hatch Electric 530",
+      "name": "Electric Glass Roof Hatch 530 x 530, 24V",
+      "short_name": "Electric Roof Hatch 530",
       "category": "roof-hatches",
-      "tagline": "Push-button comfort, ECE 43R dome",
+      "tagline": "Open and close at the push of a button",
       "badges": [
         "Electric 24V",
-        "EMC approved",
-        "ECE 43R"
+        "ECE 43R glass",
+        "EMC approved"
       ],
-      "summary": "Electric 24V version of the 530 x 530 mm hatch. Dark tinted ECE 43R glass dome, EMC approved, homologated EC 2004/104, roof thickness 30 to 70 mm. Operate with the 30-6000 control unit (sold separately).",
+      "summary": "Glass roof hatch for an opening of 530 x 530 mm in roofs of 30 to 70 mm thick. Electric, 24V, front and rear open separately. Works with control unit 30-6000, sold separately.",
       "description": [
-        "Elevate the experience with push-button operation. The electric small roof hatch opens front or rear at the touch of the 30-6000 control unit, shows its position on the display and closes automatically when you switch off the ignition.",
-        "Dark tinted ECE 43R glass dome, EMC approved, homologated EC 2004/104, high-quality gaskets and a pre-drilled outer frame (640 x 640 mm). Suits roof thicknesses from 30 to 70 mm.",
-        "24V as standard. For 12V vehicles a 12V to 24V converter is available on request. Always combine with the 30-6000 control unit."
+        "The compact hatch for buses, ambulances and horse trucks, opened with a button. With control unit 30-6000 you open the front or the rear side, see the position on the LEDs and let the hatch close when the ignition goes off.",
+        "You cut an opening of 530 x 530 mm with corners of 80 mm radius. The pre-drilled outer frame of 640 x 640 mm lies on the roof, the inner frame closes the edge from below. The roof must be flat under the frame and 30 to 70 mm thick. The dark safety glass is approved under ECE 43R and lets through 17% of the light, 16% of the heat and 6% of the UV.",
+        "The hatch runs on 24V. For a 12V vehicle we supply a converter on request."
       ],
       "features": [
-        "Aperture 530 x 530 mm, electric 24V",
-        "Dark tinted glass dome homologated ECE 43R",
-        "EMC approved, homologated EC 2004/104",
-        "Suits roof thickness 30 to 70 mm",
-        "High-quality gaskets, pre-drilled outer frame 640 x 640 mm",
-        "Use with control unit 30-6000",
-        "12V possible via converter (on request)"
+        "Opening in the roof 530 x 530 mm, corners R80",
+        "Pre-drilled outer frame 640 x 640 mm",
+        "For roofs of 30 to 70 mm thick",
+        "Dark safety glass, approved under ECE 43R",
+        "For light and air, not an emergency exit",
+        "Electric 24V, control unit 30-6000 required",
+        "EMC approved, EC 2004/104"
       ],
       "specs": {
-        "Aperture": "530 x 530 mm",
-        "Outer frame": "640 x 640 mm",
-        "Radius": "R80",
-        "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
+        "Opening in the roof": "530 x 530 mm, R80",
+        "Tolerance": "530 to 535 x 530 to 535 mm",
+        "Outer frame": "640 x 640 mm, 40 mm high",
         "Roof thickness": "30 to 70 mm",
+        "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
         "Operation": "Electric 24V",
-        "Approvals": "EMC, ECE 43R, EC 2004/104",
-        "Required": "Control unit 30-6000"
+        "Approvals": "Glass ECE 43R, EMC, EC 2004/104",
+        "Included": "Glass, outer frame, inner frame, gaskets",
+        "Required": "Control unit 30-6000",
+        "Colour": "Grey"
       },
       "variants": [
         {
@@ -2242,50 +2588,74 @@
         "control-unit",
         "roof-hatch-electric-large"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "Is 530 x 530 mm the hole or the hatch?",
+          "a": "The hole. The opening may be 530 to 535 mm in both directions, with corners of 80 mm radius. The outer frame is 640 x 640 mm."
+        },
+        {
+          "q": "What do I need besides the hatch?",
+          "a": "Control unit 30-6000. One unit works for one or two electric hatches."
+        },
+        {
+          "q": "Does it work on 12V?",
+          "a": "Not directly, the hatch is 24V. For a 12V vehicle we supply a converter on request."
+        },
+        {
+          "q": "How thick must the roof be?",
+          "a": "30 to 70 mm, including the ceiling panel."
+        },
+        {
+          "q": "Is this hatch an emergency exit?",
+          "a": "No. If you need an emergency exit, look at the 970 x 530 mm hatch."
+        }
+      ],
       "addons": [
         "control-unit"
       ],
-      "feed_title": "Glass Roof Hatch 530 x 530 mm Electric 24V for Bus, Coach and Horse Truck"
+      "feed_title": "Glass Roof Hatch 530 x 530 mm Electric 24V for Bus, Coach and Horse Truck",
+      "meta_title": "Electric Roof Hatch 530x530 mm, 24V, Glass",
+      "meta": "Electric glass roof hatch for a 530 x 530 mm hole in a bus or ambulance, 24V. Opens front or rear at the push of a button. Control unit 30-6000 required."
     },
     {
       "id": "roof-hatch-electric-large",
       "emc_report": true,
-      "name": "Roof Hatch Electric 970 x 530 Emergency Exit",
-      "short_name": "Roof Hatch Electric 970",
+      "name": "Electric Glass Roof Hatch 970 x 530, 24V, Emergency Exit",
+      "short_name": "Electric Roof Hatch 970",
       "category": "roof-hatches",
-      "tagline": "The flagship hatch for buses and coaches",
+      "tagline": "Opens from the driver’s seat, emergency exit included",
       "badges": [
         "Electric 24V",
         "Emergency exit",
-        "ECE 43R"
+        "ECE 43R glass"
       ],
-      "summary": "Large electric 970 x 530 mm roof hatch: EC 2001/85 emergency exit, ECE 43R dark glass dome, EMC approved, EC 2004/104, 30 to 70 mm roof thickness, break-glass hammer included. Controlled by the 30-6000 unit (sold separately).",
+      "summary": "Glass roof hatch for an opening of 970 x 530 mm in roofs of 30 to 70 mm thick. Electric, 24V, front and rear open separately. Works with control unit 30-6000, sold separately. Listed as an emergency exit, break-glass hammer included.",
       "description": [
-        "Our flagship roof hatch redefines safety and comfort for buses, coaches and emergency vehicles. It combines an EC 2001/85 compliant emergency exit with electric operation: open front or rear from the 30-6000 control unit, read the position on the display, and let it close automatically when the ignition goes off.",
-        "The standard dark tinted glass dome is homologated ECE 43R and reduces glare and heat. The hatch is EMC approved and homologated EC 2004/104, fits roof thicknesses from 30 to 70 mm, and comes with high-quality gaskets, a pre-drilled outer frame (1080 x 640 mm) and a break-glass hammer.",
-        "24V as standard; for 12V vehicles a converter is available on request. Always combine with the 30-6000 control unit."
+        "The large hatch for buses and coaches, opened from the driver’s seat. With control unit 30-6000 you open the front or the rear side, see the position on the LEDs and let the hatch close when the ignition goes off. The data sheet lists it as an emergency exit according to directive 2001/85/EC.",
+        "You cut an opening of 970 x 530 mm with corners of 80 mm radius. The pre-drilled outer frame of 1080 x 640 mm lies on the roof, the inner frame closes the edge from below. The roof must be flat under the frame and 30 to 70 mm thick. The dark safety glass is approved under ECE 43R and lets through 17% of the light, 16% of the heat and 6% of the UV.",
+        "The hatch runs on 24V. For a 12V vehicle we supply a converter on request. Directive 2001/85/EC is an older directive: check which rules apply to your vehicle type before you order."
       ],
       "features": [
-        "Aperture 970 x 530 mm, electric 24V",
-        "Emergency exit according to EC 2001/85",
-        "Dark tinted glass dome homologated ECE 43R",
-        "EMC approved, homologated EC 2004/104",
-        "Suits roof thickness 30 to 70 mm",
-        "High-quality gaskets, pre-drilled outer frame 1080 x 640 mm",
+        "Opening in the roof 970 x 530 mm, corners R80",
+        "Pre-drilled outer frame 1080 x 640 mm",
+        "For roofs of 30 to 70 mm thick",
+        "Dark safety glass, approved under ECE 43R",
+        "Listed as emergency exit (directive 2001/85/EC)",
         "Break-glass hammer included",
-        "Use with control unit 30-6000"
+        "Electric 24V, control unit 30-6000 required",
+        "EMC approved, EC 2004/104"
       ],
       "specs": {
-        "Aperture": "970 x 530 mm",
-        "Outer frame": "1080 x 640 mm",
-        "Radius": "R80",
-        "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
+        "Opening in the roof": "970 x 530 mm, R80",
+        "Tolerance": "970 to 980 x 530 to 535 mm",
+        "Outer frame": "1080 x 640 mm, 40 mm high",
         "Roof thickness": "30 to 70 mm",
+        "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
         "Operation": "Electric 24V",
-        "Approvals": "EMC, ECE 43R, EC 2004/104, EC 2001/85",
-        "Included": "Break-glass hammer",
-        "Required": "Control unit 30-6000"
+        "Approvals": "Glass ECE 43R, EMC, EC 2004/104, emergency exit according to directive 2001/85/EC",
+        "Included": "Glass, outer frame, inner frame, gaskets, break-glass hammer",
+        "Required": "Control unit 30-6000",
+        "Colour": "Grey"
       },
       "variants": [
         {
@@ -2311,11 +2681,34 @@
         "control-unit",
         "roof-hatch-electric-small"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "Is 970 x 530 mm the hole or the hatch?",
+          "a": "The hole. The opening may be 970 to 980 mm long and 530 to 535 mm wide, with corners of 80 mm radius. The outer frame is 1080 x 640 mm."
+        },
+        {
+          "q": "What do I need besides the hatch?",
+          "a": "Control unit 30-6000. One unit works for one or two electric hatches, so for two hatches you order one unit."
+        },
+        {
+          "q": "Is it an emergency exit?",
+          "a": "The data sheet lists it as an emergency exit according to directive 2001/85/EC, an older directive, and a break-glass hammer is included. Check which rules apply to your vehicle type before you order."
+        },
+        {
+          "q": "Does it work on 12V?",
+          "a": "Not directly, the hatch is 24V. For a 12V vehicle we supply a converter on request."
+        },
+        {
+          "q": "How thick must the roof be?",
+          "a": "30 to 70 mm, including the ceiling panel."
+        }
+      ],
       "addons": [
         "control-unit"
       ],
-      "feed_title": "Glass Roof Hatch 970 x 530 mm Electric 24V, Emergency Exit for Bus and Coach"
+      "feed_title": "Glass Roof Hatch 970 x 530 mm Electric 24V, Emergency Exit for Bus and Coach",
+      "meta_title": "Electric Bus Roof Hatch 970x530 mm, 24V",
+      "meta": "Electric glass roof hatch for a 970 x 530 mm hole in a bus or coach, 24V, listed as emergency exit, with hammer. Control unit 30-6000 is required."
     },
     {
       "id": "lighting-round",
@@ -2395,7 +2788,24 @@
         "lighting-rectangle",
         "roof-hatch-manual-small"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "Does it work on 12V and 24V?",
+          "a": "Yes, one lamp works on both voltages."
+        },
+        {
+          "q": "How do I connect the white and blue light?",
+          "a": "Black is ground. Power on red gives full white light, on white gives half, on blue gives the night light."
+        },
+        {
+          "q": "Can it get wet?",
+          "a": "Yes. IP67 means dust-tight and protected against brief immersion in water. It is also impact resistant to IK10."
+        },
+        {
+          "q": "How thick is it on the ceiling?",
+          "a": "13.5 mm, with a diameter of 150 mm and a weight of 150 grams."
+        }
+      ],
       "addons": [
         "lighting-rectangle"
       ],
@@ -2405,7 +2815,9 @@
       },
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-led-plafonniere-rond-o-150-mm-12v-24v-wit-en-blauw-nachtlicht-waterdicht-ip67-wit/9300000401948680/",
       "feed_title": "LED Dome Light Round 150 mm, 12V and 24V, IP67, for Van, Camper and Trailer",
-      "weight_kg": 0.15
+      "weight_kg": 0.15,
+      "meta_title": "LED Dome Light Round Ø 150 mm, 12/24V, IP67",
+      "meta": "Round LED ceiling light for horsebox, ambulance and van: 230 lumen at 2 W, blue night light, 12V and 24V, IP67. Ø 150 mm and only 13.5 mm thick."
     },
     {
       "id": "lighting-rectangle",
@@ -2487,7 +2899,24 @@
         "lighting-round",
         "roof-hatch-manual-large"
       ],
-      "faq": [],
+      "faq": [
+        {
+          "q": "Does it work on 12V and 24V?",
+          "a": "Yes, one lamp works on both voltages. A 230V version is available on request."
+        },
+        {
+          "q": "How do I connect the white and blue light?",
+          "a": "Black is ground. Power on red gives full white light, on white gives half, on blue gives the night light."
+        },
+        {
+          "q": "Can it be hosed down?",
+          "a": "The lamp is IP66: dust-tight and protected against strong jets of water. It is also impact resistant to IK10."
+        },
+        {
+          "q": "Round or rectangular?",
+          "a": "The rectangular one gives more light: about 368 lumen against 230. The round one is smaller and fits between beams."
+        }
+      ],
       "addons": [
         "lighting-round"
       ],
@@ -2497,7 +2926,9 @@
       },
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-led-plafonniere-rechthoekig-350-x-140-mm-12v-24v-wit-en-blauw-nachtlicht-ip66-ik10-wit/9300000401948679/",
       "feed_title": "LED Dome Light Rectangular 350 x 140 mm, 12V and 24V, for Van, Bus and Ambulance",
-      "weight_kg": 0.25
+      "weight_kg": 0.25,
+      "meta_title": "LED Interior Light 350x140 mm, 12/24V, IP66",
+      "meta": "Rectangular LED ceiling light for bus, ambulance and horsebox: about 368 lumen at 3.2 W, blue night light, 12V and 24V, IP66. 350 x 140 x 13.6 mm."
     },
     {
       "id": "axial-ventilator",
@@ -2547,8 +2978,27 @@
         "radial-ventilator",
         "auto-ventilator"
       ],
-      "faq": [],
-      "quote_only": true
+      "faq": [
+        {
+          "q": "What do you need to know for a quote?",
+          "a": "The outer diameter, the voltage, whether the fan must push or pull and what it is for. A photo of the old fan with its label helps most."
+        },
+        {
+          "q": "Why is there no price here?",
+          "a": "There are many models and sizes. We only give a price when we know which fan fits your vehicle."
+        },
+        {
+          "q": "Axial or radial: which one do I need?",
+          "a": "An axial fan moves a lot of air straight through, for example past a radiator. If the air has to go through a duct or hose, a radial fan is the better choice."
+        },
+        {
+          "q": "Is this a fan for in the roof?",
+          "a": "No. For the roof of a van, camper or bus look at the Le Mans or Round roof fan."
+        }
+      ],
+      "quote_only": true,
+      "meta_title": "Axial Fan 12V or 24V for Vehicles",
+      "meta": "Axial fans, blower motors and radiator cooling fans for buses, trucks and off-road machines. Send us size, voltage and application and we find the match."
     },
     {
       "id": "radial-ventilator",
@@ -2599,8 +3049,27 @@
       "accessories": [
         "axial-ventilator"
       ],
-      "faq": [],
-      "quote_only": true
+      "faq": [
+        {
+          "q": "What do you need to know for a quote?",
+          "a": "The voltage, the space you have, the size of the outlet and how much air you need. A photo of the old fan with its label helps most."
+        },
+        {
+          "q": "When do I need a radial fan?",
+          "a": "When the air has to go through a duct, hose or narrow opening. For a lot of air straight through, an axial fan is the better choice."
+        },
+        {
+          "q": "What is the difference between single and double?",
+          "a": "A single fan has one impeller, a double fan has one on each side of the motor and moves more air."
+        },
+        {
+          "q": "Why is there no price here?",
+          "a": "There are many models. We only give a price when we know which fan fits your vehicle."
+        }
+      ],
+      "quote_only": true,
+      "meta_title": "Radial Fan 12V or 24V, Single or Double",
+      "meta": "Radial fans for air through ducts and hoses in buses, ambulances and special vehicles. Single or double, EMC approved. Send your sizes for a quote."
     },
     {
       "id": "auto-ventilator",
@@ -2651,8 +3120,27 @@
       "accessories": [
         "axial-ventilator"
       ],
-      "faq": [],
-      "quote_only": true
+      "faq": [
+        {
+          "q": "Which versions are there?",
+          "a": "12V or 24V, one or two speeds, with or without a built-in switch and with or without a protective grid."
+        },
+        {
+          "q": "How do I order one?",
+          "a": "Send us the version you want and the number. You receive a price and delivery time by email."
+        },
+        {
+          "q": "Does it refresh the air?",
+          "a": "No, it moves the air in the cabin. To remove stale or humid air you need a roof fan."
+        },
+        {
+          "q": "12V or 24V: which one do I need?",
+          "a": "Cars and campers are usually 12V, trucks usually 24V. The voltage is on the battery or in the manual of your vehicle."
+        }
+      ],
+      "quote_only": true,
+      "meta_title": "Swivel Cabin Fan 12V or 24V for Vehicles",
+      "meta": "Swivel cabin fan for car, camper, truck or boat, in 12V or 24V. One or two speeds, with or without switch and protective grid. Available on request."
     },
     {
       "id": "ceilingflow",
@@ -2973,7 +3461,23 @@
         "winglet"
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-aan-uit-wipschakelaar-voor-winglet-mini-dakventilator-klikmontage/9300000401948693/",
-      "feed_title": "On/Off Rocker Switch for Winglet Roof Fan, Snap-In, Black"
+      "feed_title": "On/Off Rocker Switch for Winglet Roof Fan, Snap-In, Black",
+      "meta_title": "On/Off Rocker Switch for Winglet Roof Fan",
+      "meta": "Black on/off rocker switch for the Winglet mini roof fan. Snaps into the panel without screws, two spade terminals, 0 and I marking. Rated 6 A at 250 V AC.",
+      "faq": [
+        {
+          "q": "Which fan is it for?",
+          "a": "For the Winglet mini roof fan. The Winglet only extracts, so on and off is all you need."
+        },
+        {
+          "q": "Can I use it for the Le Mans?",
+          "a": "Not if you want to blow in and extract. For that you need a 3-way switch that reverses the motor, such as 89-4002."
+        },
+        {
+          "q": "How do I mount and connect it?",
+          "a": "You snap it into a hole in the panel and slide the two wires onto the spade terminals. Put a fuse in the positive wire."
+        }
+      ]
     },
     {
       "id": "seal-foam",
@@ -3033,7 +3537,23 @@
         "rooftop-round"
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-super-seal-opvulschuim-voor-dakventilator-afdichtstrip-voor-oneffen-daken/9300000401948690/",
-      "feed_title": "Super Seal Foam Strip for Roof Fan on Corrugated or Uneven Van Roof"
+      "feed_title": "Super Seal Foam Strip for Roof Fan on Corrugated or Uneven Van Roof",
+      "meta_title": "Roof Fan Foam Seal for a Ribbed Roof",
+      "meta": "Black foam strip that closes the gap between a Le Mans or Round roof fan and a ribbed or uneven roof. Cut to length and lay it under the base of the fan.",
+      "faq": [
+        {
+          "q": "When do I need this foam?",
+          "a": "When the roof is not flat under the fan, for example because of ribs or a joint. On a flat roof it is not needed."
+        },
+        {
+          "q": "Which fans is it for?",
+          "a": "The Le Mans and the Round roof fan, both with a hole of 230 mm."
+        },
+        {
+          "q": "Does it replace the sealant?",
+          "a": "No. The foam fills the space, the sealant keeps the water out. Use both on a ribbed roof."
+        }
+      ]
     },
     {
       "id": "rock-light",
@@ -3089,7 +3609,26 @@
         "lighting-rectangle"
       ],
       "meta": "LED rock light with nine bright SMD LEDs in a sealed black housing with two mounting eyes and a fixed cable, for cargo areas, lockers, steps and wheel arches.",
-      "feed_title": "LED Rock Light with 9 LEDs for Cargo Area, Step and Underside, per Piece"
+      "feed_title": "LED Rock Light with 9 LEDs for Cargo Area, Step and Underside, per Piece",
+      "meta_title": "LED Rock Light 12V for Van and Trailer",
+      "faq": [
+        {
+          "q": "Which voltage does it need?",
+          "a": "12V DC. It is not suitable for connecting directly to 24V."
+        },
+        {
+          "q": "Can I use it outside?",
+          "a": "Yes, for example on the underside, at a step or in a wheel arch. The housing is sealed."
+        },
+        {
+          "q": "How do I fix it?",
+          "a": "With two screws or bolts through the mounting eyes. The cable is fixed to the lamp."
+        },
+        {
+          "q": "Is there a switch on it?",
+          "a": "No. Wire it to a switch or to the courtesy light. If you want a lamp with its own switch, look at the reading light 92-4500."
+        }
+      ]
     },
     {
       "id": "floor-ventilator-rvs",
@@ -3155,7 +3694,27 @@
         "floor-ventilator-129"
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-rvs-vloerventilator-afspuitbaar-roestvrij-vloerrooster-voor-paardentrailer-en-bestelwagen-o-83-mm/9300000401948637/",
-      "feed_title": "Stainless Steel Floor Vent for Horse Truck and Livestock Trailer"
+      "feed_title": "Stainless Steel Floor Vent for Horse Truck and Livestock Trailer",
+      "meta_title": "Stainless Steel Floor Vent Ø 83 or 129 mm",
+      "meta": "Stainless steel floor vent for a hole of 83 or 129 mm in horsebox, livestock vehicle or van. For floors that are hosed down. Fixed with three screws.",
+      "faq": [
+        {
+          "q": "Which size do I choose?",
+          "a": "Ø 129 mm with a Le Mans or Round roof fan, Ø 83 mm in a smaller body or with a small roof vent."
+        },
+        {
+          "q": "How do I fix it?",
+          "a": "Drill a round hole of 83 or 129 mm and fix the top plate with three screws."
+        },
+        {
+          "q": "What is the difference with the black floor vent?",
+          "a": "The material. The black one is PC/ABS and costs less. The stainless one is made for hooves, heavy loads and a pressure washer."
+        },
+        {
+          "q": "Does it have a motor?",
+          "a": "No. It is an air inlet without power. The roof fan draws the air in through it."
+        }
+      ]
     },
     {
       "id": "reading-light",
@@ -3208,7 +3767,27 @@
         "lighting-round",
         "rock-light"
       ],
-      "feed_title": "LED Reading Light with Switch for Camper and Van, Surface Mounted, White"
+      "feed_title": "LED Reading Light with Switch for Camper and Van, Surface Mounted, White",
+      "meta_title": "LED Reading Light 12V with Switch",
+      "meta": "LED reading light for 12V with its own on/off switch and rotating head. Screws onto any flat surface by the bunk of a camper, horsebox or truck cab.",
+      "faq": [
+        {
+          "q": "Which voltage does it need?",
+          "a": "12V DC. It is not suitable for connecting directly to 24V."
+        },
+        {
+          "q": "Do I need a separate switch?",
+          "a": "No, the switch is on the lamp."
+        },
+        {
+          "q": "How do I mount it?",
+          "a": "With two screws on a flat surface. Then connect the two wires."
+        },
+        {
+          "q": "Can I aim the light?",
+          "a": "Yes, the head rotates, so you point the beam at your book or workbench."
+        }
+      ]
     }
   ]
 }

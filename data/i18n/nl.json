@@ -76,7 +76,7 @@
  "Variant": "Variant",
  "Request technical datasheet (PDF)": "Technische datasheet aanvragen (PDF)",
  "Complete the system": "Maak het systeem compleet",
- "Goes well with the": "Past goed bij de",
+ "Goes well with the": "Past goed bij:",
  "Less": "Minder",
  "More": "Meer",
  "Ideal for:": "Ideaal voor:",
@@ -687,5 +687,9 @@
  "Parts from real stock in the Netherlands, so you can plan the job around them.": "Onderdelen uit echte voorraad in Nederland, zodat je de klus eromheen kunt plannen.",
  "Specialists who answer technical questions with drawings and data sheets, not with a chatbot.": "Specialisten die technische vragen beantwoorden met tekeningen en datasheets, niet met een chatbot.",
  "article numbers, from roof fan to light": "artikelnummers, van dakventilator tot lamp",
- "Your order ships from the Netherlands as a single consignment. Trade customers get the bundle price on top of their account terms.": "Je bestelling gaat als één zending uit Nederland weg. Zakelijke klanten krijgen de pakketprijs bovenop hun accountvoorwaarden."
+ "Your order ships from the Netherlands as a single consignment. Trade customers get the bundle price on top of their account terms.": "Je bestelling gaat als één zending uit Nederland weg. Zakelijke klanten krijgen de pakketprijs bovenop hun accountvoorwaarden.",
+ "All parts by article number": "Alle onderdelen op artikelnummer",
+ "Spare parts by article number": "Onderdelen op artikelnummer",
+ "Roof hatch for van and camper": "Dakluik voor camper en bestelbus",
+ "Roof hatch for bus and coach": "Dakluik voor bus en touringcar"
 }

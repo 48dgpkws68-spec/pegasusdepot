@@ -33,6 +33,7 @@
         "le-mans",
         "floor-ventilator-80",
         "v12-valve",
+        "roof-hatch-manual-large",
         "roof-hatch-manual-small",
         "reading-light"
       ],
@@ -146,7 +147,9 @@
         "switch-round",
         "v12-valve",
         "speedcontrol",
-        "snowfilter"
+        "snowfilter",
+        "roof-hatch-manual-large",
+        "roof-hatch-manual-small"
       ],
       "bundles": [
         "le-mans-complete-kit",
@@ -215,7 +218,7 @@
       "faq": [
         {
           "q": "Are the roof hatches homologated?",
-          "a": "Yes. The glass dome is homologated ECE 43R, the hatches EC 2004/104, and the 970 x 530 mm versions comply with EC 2001/85 as emergency exits."
+          "a": "Yes. The glass is approved under ECE 43R, the electric hatches are EMC approved and the data sheets list the 970 x 530 mm versions as emergency exits according to EC 2001/85. That is an older directive, so check which rules apply to your vehicle type."
         },
         {
           "q": "Do the electric hatches work on 12V?",
