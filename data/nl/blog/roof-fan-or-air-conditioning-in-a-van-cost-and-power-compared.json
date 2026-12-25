@@ -1,0 +1,67 @@
+{
+  "slug": "dakventilator-of-airco-in-je-bus-kosten-en-stroom-vergeleken",
+  "title": "Dakventilator of airco in je bus: kosten en stroom vergeleken",
+  "meta_title": "Dakventilator of airco in je bus?",
+  "meta": "Dakventilator of airco in je bestelbus of camper? Vergelijk stroom, accu en prijs met een rekenvoorbeeld en zie wanneer een ventilator genoeg is.",
+  "excerpt": "Een 12V dakventilator verbruikt maar een fractie van de stroom van een airco en kost veel minder om te kopen en te monteren. Zo verhouden de cijfers zich en zo weet je wanneer een ventilator genoeg is.",
+  "answer": "In de meeste bussen is een dakventilator genoeg, tenzij je het binnen kouder wilt hebben dan buiten. De Le Mans verplaatst 850 m³/h bij 80 W, ongeveer 6 A op 12V. De Winglet gebruikt maar 3 W. Pegasus Depot levert beide uit voorraad in Nederland, kijk op de <a href=\"products/le-mans.html\">Le Mans</a>-pagina voor de actuele prijs.",
+  "date": "2026-12-25",
+  "keywords": [
+    "dakventilator of airco bus",
+    "dakventilator camper stroomverbruik",
+    "airco camper accu",
+    "ventilatie bestelbus zomer",
+    "le mans dakventilator",
+    "winglet dakventilator"
+  ],
+  "vehicle": "campers",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "Wat is het echte verschil tussen een dakventilator en een airco?",
+      "html": "<p>Een dakventilator ververst warme binnenlucht met buitenlucht, een airco koelt de lucht met een compressor tot onder de buitentemperatuur. Een ventilator maakt je bus dus nooit koeler dan de lucht buiten. Wel haalt hij de warmte weg die zich onder een zonbeschenen dak ophoopt, vaak 10 graden of meer boven de buitentemperatuur.</p><p>Dat verschil bepaalt de rest: stroomverbruik, accugrootte, gewicht, kosten en hoeveel dak je moet uitzagen. Is de buitenlucht 's avonds aangenaam, dan lost een ventilator het op. Sta je midden op de dag in 35 graden met een hond binnen, dan verlaagt alleen actieve koeling de temperatuur.</p>"
+    },
+    {
+      "h2": "Hoeveel stroom gebruikt een dakventilator vergeleken met een airco?",
+      "html": "<p>Een dakventilator gebruikt tussen 3 W en 80 W, een compressor-airco heeft tijdens het draaien meestal honderden watts of meer nodig. De ventilatorcijfers hieronder komen rechtstreeks uit onze catalogus. Haal voor een airco altijd het opgenomen vermogen uit het datasheet van het toestel dat je overweegt.</p><table><tr><th>Ventilator</th><th>Luchtverplaatsing</th><th>Vermogen</th><th>Stroom op 12V</th><th>Geluid</th></tr><tr><td><a href=\"products/winglet.html\">Winglet mini-dakventilator</a></td><td>65 m³/h</td><td>3 W</td><td>ca. 0,25 A</td><td>32 dB(A)</td></tr><tr><td><a href=\"products/le-mans-ll.html\">Le Mans LL borstelloos</a></td><td>515 m³/h (12V)</td><td>34 W</td><td>ca. 2,8 A</td><td>65 dB(A)</td></tr><tr><td><a href=\"products/le-mans.html\">Le Mans</a></td><td>850 m³/h</td><td>80 W</td><td>ca. 6 A</td><td>52 dB(A)</td></tr><tr><td><a href=\"products/turbo-ii.html\">Turbo II op windkracht</a></td><td>ca. 245 m³/h bij 100 km/h</td><td>0 W</td><td>geen</td><td>geen motor</td></tr></table><p>De stroom is gewoon watt gedeeld door 12 volt. De volledige berekening met inschakelduur lees je in <a href=\"blog/hoeveel-stroom-verbruikt-een-12v-dakventilator.html\">hoeveel stroom een 12V dakventilator verbruikt</a>.</p>"
+    },
+    {
+      "h2": "Rekenvoorbeeld: één warme nacht op een accu van 100 Ah",
+      "html": "<p>Een Le Mans die 8 uur op volle snelheid draait gebruikt ongeveer 48 Ah, zo'n halve lithiumaccu van 100 Ah. Zet je hem met een <a href=\"products/speedcontrol.html\">Speedcontrol</a> op ongeveer halve snelheid, dan daalt het verbruik verder. Eén accu haalt de nacht dan ruim.</p><ol><li>Le Mans: 80 W / 12 V = ca. 6,7 A, volgens de catalogus ongeveer 6 A. 6 A x 8 uur = 48 Ah.</li><li>Le Mans LL: 34 W / 12 V = ca. 2,8 A. 2,8 A x 8 uur = ca. 23 Ah.</li><li>Winglet: 3 W / 12 V = 0,25 A. 0,25 A x 8 uur = 2 Ah.</li><li>Airco: neem het opgenomen vermogen uit het datasheet, deel door 12 en vermenigvuldig met het aantal uren. Een toestel van 600 W trekt 50 A, over 8 uur 400 Ah. Dat is meer dan de meeste accubanken in een bus aankunnen.</li></ol><p>Die 600 W is alleen een voorbeeld van de rekenmethode, geen productspecificatie. Voor elk compressortoestel geldt hetzelfde: accu, laadsysteem en vaak walstroom moeten meegroeien.</p>"
+    },
+    {
+      "h2": "Wat kost elke optie om te kopen en te monteren?",
+      "html": "<p>Een complete dakventilator kost aan onderdelen ongeveer 100 tot 260 euro. Bij een airco komen daar het toestel, een grotere accubank en vaak een zwaardere omvormer of lader bij. De prijzen hieronder zijn actuele catalogusprijzen incl. btw.</p><table><tr><th>Opstelling</th><th>Onderdelen</th><th>Prijs incl. btw</th></tr><tr><td>Voordelige afzuiging</td><td>Winglet + aan/uit-wipschakelaar</td><td>vanaf € 89,00 + € 15,12</td></tr><tr><td>Standaard camperventilator</td><td>Le Mans + ventilatorschakelaar 89-4008 + Super Seal-schuim</td><td>vanaf € 66,55 + € 14,52 + € 30,25</td></tr><tr><td>Zuinig borstelloos</td><td>Le Mans LL + V12-binnenklep</td><td>vanaf € 187,55 + € 42,35</td></tr><tr><td>Helemaal geen bedrading</td><td>Turbo II op windkracht</td><td>€ 108,90</td></tr></table><p>Zakelijke kopers zien op elke productpagina de prijs excl. btw. De Le Mans begint bij € 55,00 excl. btw. Verzending binnen Nederland kost € 9,50 per bestelling.</p>"
+    },
+    {
+      "h2": "Wanneer is een dakventilator genoeg?",
+      "html": "<p>Een dakventilator is genoeg zolang de buitenlucht koeler is dan de lucht in je bus. Dat geldt voor de meeste avonden, nachten en ochtenden in een Europese zomer. Gebruik deze beslisregel:</p><ul><li><strong>Slapen, koken of de bus droog houden:</strong> een ventilator is genoeg. Laat lucht laag binnenkomen via een raam of een <a href=\"products/floor-ventilator-80.html\">vloerventilator</a> en blaas hem via het dak naar buiten.</li><li><strong>Overdag in de zon geparkeerd, niemand binnen:</strong> een ventilator voorkomt dat de dakwarmte zich ophoopt. De Turbo II op windkracht doet dat tijdens het rijden zonder accuverbruik.</li><li><strong>Dieren of mensen binnen midden op de dag bij meer dan 30 graden:</strong> een ventilator alleen is niet genoeg. Dan heb je actieve koeling nodig, of schaduw met walstroom.</li><li><strong>Beperkte accu zonder walstroom:</strong> kies een ventilator. Een compressortoestel draait niet lang genoeg om verschil te maken.</li></ul>"
+    },
+    {
+      "h2": "Kun je een dakventilator met een airco combineren?",
+      "html": "<p>Ja, de ventilator laat de airco dan minder hard werken. Zet de ventilator 's avonds op afzuigen om de hete lucht onder het dak kwijt te raken voordat je de koeling aanzet. De compressor begint dan bij een lagere temperatuur.</p><p>De omkeerbare Le Mans en Round kunnen ook inblazen, handig op een koele nacht als de airco uit is. Geef ventilator en airco elk een eigen dakopening. Onze ventilatoren hebben een uitsparing van Ø 230 mm of Ø 80 mm nodig, uitgelegd in <a href=\"blog/maten-dakventilatie-uitsparingen-voor-elke-ventilator-en-dakluik.html\">maten van dakventilatoren uitgelegd</a>. Meer manieren om koel te blijven zonder compressor lees je in <a href=\"blog/bestelbus-of-camper-koel-houden-in-de-zomer-zonder-airco.html\">je bus koel houden in de zomer</a>.</p>"
+    },
+    {
+      "h2": "Welke dakventilator kies je in plaats van een airco?",
+      "html": "<p>Voor de meeste campers is de Le Mans de beste vervanger van een airco, want met 850 m³/h ververs je de lucht in een grote bus in een paar minuten. Kies de Le Mans LL als je accucapaciteit krap is en je een borstelloze motor van 34 W wilt. Kies de Winglet voor een kleine bus, een hondenbox of een kast waar 65 m³/h bij 32 dB(A) ruim voldoende is.</p><p>Alle drie zijn EMC-goedgekeurd en leverbaar in 12V. De Le Mans en Le Mans LL zijn er ook in 24V voor vrachtwagens en bussen. Het complete aanbod voor recreatievoertuigen vind je op de pagina <a href=\"vehicles/campers.html\">campers en kampeerauto's</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is een dakventilator net zo goed als een airco in een bus?",
+      "a": "Nee, een dakventilator koelt niet tot onder de buitentemperatuur. Hij haalt opgehoopte warmte en vocht wel heel goed weg. In een mild klimaat of 's nachts is dat vaak alles wat je nodig hebt."
+    },
+    {
+      "q": "Hoe lang draait een dakventilator op een accu van 100 Ah?",
+      "a": "Een Le Mans op volle snelheid trekt ongeveer 6 A, dus zo'n 16 uur op een volle lithiumaccu van 100 Ah. Een Winglet op 0,25 A draait dagenlang."
+    },
+    {
+      "q": "Kan ik een airco in mijn bus op de huishoudaccu laten draaien?",
+      "a": "Bij de meeste accubanken maar kort, want een compressortoestel trekt vele malen meer stroom dan een ventilator. Kijk naar het opgenomen vermogen in het datasheet en reken de ampère-uren uit voordat je koopt."
+    },
+    {
+      "q": "Wat is de goedkoopste manier om een bus zonder stroom te ventileren?",
+      "a": "Een ventilator op windkracht zoals de Turbo II zuigt ongeveer 245 m³/h af bij 100 km/h en heeft geen bedrading nodig. Hij werkt tijdens het rijden of bij wind."
+    }
+  ]
+}

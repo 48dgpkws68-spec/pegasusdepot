@@ -1,0 +1,67 @@
+{
+  "slug": "roof-fan-or-air-conditioning-in-a-van-cost-and-power-compared",
+  "title": "Roof Fan or Air Conditioning in a Van: Cost and Power Compared",
+  "meta_title": "Roof Fan vs Air Conditioning in a Van",
+  "meta": "Roof fan or air conditioning in your van? Compare power draw, battery size and purchase cost with a worked example, and learn when a 12V roof fan is enough.",
+  "excerpt": "A 12V roof fan uses a small fraction of the power of a van air conditioner and costs far less to buy and fit. Here is how the numbers compare and when a fan is all you need.",
+  "answer": "A roof fan is enough in most vans unless you need the interior below outside temperature. The Le Mans moves 850 m³/h at 80 W, about 6 A at 12V, and the Winglet uses only 3 W. Pegasus Depot ships both from stock in the Netherlands, see the <a href=\"products/le-mans.html\">Le Mans</a> page for the current price.",
+  "date": "2026-12-25",
+  "keywords": [
+    "roof vent vs air conditioning van",
+    "van roof fan or air conditioning",
+    "12v roof fan power",
+    "camper air conditioning battery",
+    "le mans roof fan",
+    "winglet mini roof fan"
+  ],
+  "vehicle": "campers",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "What is the real difference between a roof fan and air conditioning?",
+      "html": "<p>A roof fan replaces hot interior air with outside air, while air conditioning cools the air below outside temperature with a compressor. A fan can never make the van cooler than the air outside, but it can remove the heat that builds up under a sun-loaded roof, which is often 10 degrees or more above ambient.</p><p>That difference decides everything else: power use, battery size, weight, cost and how much roof you need to cut. If the outside air at night is pleasant, a fan solves the problem. If you park in 35 degree heat at midday with a dog inside, only active cooling lowers the temperature.</p>"
+    },
+    {
+      "h2": "How much power does a roof fan use compared with air conditioning?",
+      "html": "<p>A roof fan uses between 3 W and 80 W, while a compressor air conditioner typically needs several hundred watts or more while running. The fan figures below come straight from our catalogue; for an air conditioner, always take the input power from the datasheet of the unit you are considering.</p><table><tr><th>Ventilator</th><th>Airflow</th><th>Power</th><th>Current at 12V</th><th>Noise</th></tr><tr><td><a href=\"products/winglet.html\">Winglet Mini Roof Fan</a></td><td>65 m³/h</td><td>3 W</td><td>approx. 0.25 A</td><td>32 dB(A)</td></tr><tr><td><a href=\"products/le-mans-ll.html\">Le Mans LL Brushless</a></td><td>515 m³/h (12V)</td><td>34 W</td><td>approx. 2.8 A</td><td>65 dB(A)</td></tr><tr><td><a href=\"products/le-mans.html\">Le Mans</a></td><td>850 m³/h</td><td>80 W</td><td>approx. 6 A</td><td>52 dB(A)</td></tr><tr><td><a href=\"products/turbo-ii.html\">Turbo II wind-driven</a></td><td>approx. 245 m³/h at 100 km/h</td><td>0 W</td><td>none</td><td>no motor</td></tr></table><p>The currents are simply watts divided by 12 volts. For the full calculation with duty cycles, see <a href=\"blog/how-much-power-does-a-12v-roof-fan-use.html\">how much power a 12V roof fan uses</a>.</p>"
+    },
+    {
+      "h2": "Worked example: one hot night on a 100 Ah battery",
+      "html": "<p>A Le Mans running 8 hours at full speed uses about 48 Ah, roughly half of a 100 Ah lithium battery. Turned down with a <a href=\"products/speedcontrol.html\">Speedcontrol</a> to around half speed, the draw drops further, so a single battery covers a night with plenty in reserve.</p><ol><li>Le Mans: 80 W / 12 V = approx. 6.7 A, call it 6 A as the catalogue states. 6 A x 8 h = 48 Ah.</li><li>Le Mans LL: 34 W / 12 V = approx. 2.8 A. 2.8 A x 8 h = approx. 23 Ah.</li><li>Winglet: 3 W / 12 V = 0.25 A. 0.25 A x 8 h = 2 Ah.</li><li>Air conditioner: take the input power from its datasheet, divide by 12 and multiply by the hours it runs. A unit drawing 600 W would need 50 A, or 400 Ah over 8 hours, which is more than most van battery banks hold.</li></ol><p>The 600 W figure is only an illustration of the method, not a product spec. The point holds for any compressor unit: the battery, charging and often shore power have to grow with it.</p>"
+    },
+    {
+      "h2": "What does each option cost to buy and fit?",
+      "html": "<p>A complete roof fan installation costs roughly 100 to 260 euro in parts, while air conditioning adds the price of the unit, a larger battery bank and often an inverter or charger upgrade. The fan parts below are current catalogue prices incl. VAT.</p><table><tr><th>Setup</th><th>Parts</th><th>Price incl. VAT</th></tr><tr><td>Budget extraction</td><td>Winglet + on/off rocker switch</td><td>from € 89.00 + € 15.12</td></tr><tr><td>Standard camper fan</td><td>Le Mans + Fan Switch 89-4008 + Super Seal foam</td><td>from € 66.55 + € 14.52 + € 30.25</td></tr><tr><td>Low-power brushless</td><td>Le Mans LL + V12 interior valve</td><td>from € 187.55 + € 42.35</td></tr><tr><td>No wiring at all</td><td>Turbo II wind-driven</td><td>€ 108.90</td></tr></table><p>Trade buyers see ex-VAT prices on every product page; the Le Mans starts at € 55.00 ex VAT. Shipping within the Netherlands is € 9.50 per order.</p>"
+    },
+    {
+      "h2": "When is a roof fan enough?",
+      "html": "<p>A roof fan is enough when the outside air is cooler than the air inside your van, which covers most evenings, nights and mornings in a European summer. Use this decision rule:</p><ul><li><strong>Sleeping, cooking, drying the van out:</strong> a fan is enough. Pull air in low through a window or a <a href=\"products/floor-ventilator-80.html\">floor ventilator</a> and push it out at the roof.</li><li><strong>Parked in the sun during the day, nobody inside:</strong> a fan keeps the roof heat from building up, and the wind-driven Turbo II does it without any battery use while driving.</li><li><strong>Animals or people inside at midday in 30 degrees plus:</strong> a fan is not enough on its own; you need active cooling or shade and shore power.</li><li><strong>Limited battery and no shore power:</strong> choose a fan; a compressor unit will not run long enough to matter.</li></ul>"
+    },
+    {
+      "h2": "Can you combine a roof fan with air conditioning?",
+      "html": "<p>Yes, and the fan makes the air conditioner work less. Running the fan in extraction mode in the evening dumps the hot air trapped under the roof before you switch to active cooling, so the compressor starts from a lower temperature.</p><p>The reversible Le Mans and Round can also blow in, which helps on a cool night after the air conditioning is off. Keep the fan and the air conditioner in separate roof openings; the fans in our range all need a Ø 230 mm or Ø 80 mm cut-out, explained in <a href=\"blog/roof-vent-sizes-explained-cut-outs-for-every-fan-and-hatch.html\">roof vent sizes explained</a>. For more ways to stay cool without a compressor, read <a href=\"blog/how-to-keep-a-van-cool-in-summer-without-air-conditioning.html\">how to keep a van cool in summer</a>.</p>"
+    },
+    {
+      "h2": "Which roof fan should you choose instead of air conditioning?",
+      "html": "<p>For most campers the Le Mans is the best replacement for air conditioning, because 850 m³/h changes the air in a large van in a few minutes. Choose the Le Mans LL when battery capacity is tight and you want a brushless motor at 34 W. Choose the Winglet for a small van, a dog box or a cupboard where 65 m³/h at 32 dB(A) is plenty.</p><p>All three are EMC approved and available in 12V; the Le Mans and Le Mans LL also come in 24V for trucks and buses. Find the complete range for leisure vehicles on the <a href=\"vehicles/campers.html\">campers and motorhomes</a> page.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a roof fan as good as air conditioning in a van?",
+      "a": "No, a roof fan cannot cool below the outside temperature. It is very effective at removing trapped heat and moisture though, and in mild climates or at night it is often all you need."
+    },
+    {
+      "q": "How long will a 100 Ah battery run a roof fan?",
+      "a": "A Le Mans at full speed draws about 6 A, so roughly 16 hours from a full 100 Ah lithium battery. A Winglet at 0.25 A runs for days."
+    },
+    {
+      "q": "Can I run van air conditioning off my leisure battery?",
+      "a": "Only briefly with most battery banks, because compressor units draw many times more current than a fan. Check the input power on the datasheet and calculate the amp hours before you buy."
+    },
+    {
+      "q": "What is the cheapest way to ventilate a van without power?",
+      "a": "A wind-driven ventilator such as the Turbo II extracts around 245 m³/h at 100 km/h and needs no wiring. It works while driving or in a breeze."
+    }
+  ]
+}

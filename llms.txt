@@ -127,8 +127,9 @@ Alle 35 producten met de prijs uit de productfeed. Prijzen excl. btw staan op el
 
 
 <!-- blogmotor:start -->
-## Guides (43, Dutch versions under /nl/blog/)
+## Guides (44, Dutch versions under /nl/blog/)
 
+- [Roof Fan or Air Conditioning in a Van: Cost and Power Compared](https://pegasusdepot.com/blog/roof-fan-or-air-conditioning-in-a-van-cost-and-power-compared.html): A roof fan is enough in most vans unless you need the interior below outside temperature. The Le Mans moves 850 m³/h at 80 W, about 6 A at 12V, and the Winglet uses only 3 W. Pegasus Depot ships both from stock in the Netherlands, see the Le Mans page for the current price.
 - [Brushless vs Brushed Roof Fans for Vans and Buses](https://pegasusdepot.com/blog/brushless-vs-brushed-roof-fans-for-vans-and-buses.html): Choose a brushless roof fan when battery runtime matters most: the Le Mans LL draws 34 W against 80 W for the brushed Le Mans. Choose brushed when you need maximum airflow (850 m³/h) or blowing in as well as extracting. Pegasus Depot ships both in 12V and 24V from stock in the Netherlands.
 - [Winter Restoration Checklist: Parts to Order Before Spring for a Classic Bus or Horsebox](https://pegasusdepot.com/blog/winter-restoration-checklist-parts-to-order-for-a-classic-bus-or-horsebox.html): Order the parts that are tied to an existing hole or voltage first: roof vents, roof hatches and switches. Measure each roof cut-out, the roof thickness and the system voltage before you order. Pegasus Depot ships vents, hatches, valves and lights from stock in the Netherlands, from €9.68 for a snow filter.
 - [Horsebox Roof Vents: Lorry vs Trailer](https://pegasusdepot.com/blog/horsebox-roof-vents-lorry-vs-trailer.html): A horsebox lorry usually takes a 24V powered fan such as the Le Mans (850 m³/h) plus a roof hatch, while a horse trailer suits a 12V Le Mans or a wind-driven Turbo II on its thinner roof. Pegasus Depot ships the Le Mans in 12V and 24V from stock in the Netherlands, for € 127.05 incl. VAT.
