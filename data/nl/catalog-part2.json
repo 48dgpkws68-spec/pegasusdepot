@@ -49,7 +49,7 @@
    "tagline": "Daglicht en frisse lucht door een compacte opening",
    "summary": "Glazen dakluik voor een opening van 530 x 530 mm in daken van 30 tot 70 mm dik. Met de hand te openen van binnenuit, zonder bedrading.",
    "description": [
-    "Een compact glazen luik voor campers, bestelbussen, minibussen, paardenwagens en ambulances. Het geeft daglicht en frisse lucht waar een groot luik niet past. Je opent het van binnenuit met de handgrepen.",
+    "Een compact glazen luik voor campers, bestelbussen, minibussen, paardenwagens en ambulances. Het geeft daglicht en frisse lucht waar een groot luik niet past. Je opent het van binnenuit met de handgrepen. Het glas komt dan ongeveer 44 mm omhoog, het klapt niet open.",
     "Je zaagt een opening van 530 x 530 mm met hoeken van 80 mm straal. Het voorgeboorde buitenframe van 640 x 640 mm ligt op het dak, het binnenframe dekt de rand van onderaf af. Het dak moet onder het frame vlak zijn en 30 tot 70 mm dik. Het donkere veiligheidsglas is goedgekeurd volgens ECE 43R en laat 17% van het licht, 16% van de warmte en 6% van de uv door.",
     "Verduistering, hor en kit zitten er niet bij."
    ],
@@ -63,7 +63,7 @@
    ],
    "specs": {
     "Opening in het dak": "530 x 530 mm, R80",
-    "Speling": "530 tot 535 x 530 tot 535 mm",
+    "Toegestane opening": "530 tot 535 x 530 tot 535 mm",
     "Buitenframe": "640 x 640 mm, 40 mm hoog",
     "Dakdikte": "30 tot 70 mm",
     "Glas": "Donker, uv 6% / warmte 16% / licht 17%, ECE 43R",
@@ -82,16 +82,20 @@
      "a": "Het gat. De opening in het dak mag in beide richtingen 530 tot 535 mm zijn, met hoeken van 80 mm straal. Het buitenframe is 640 x 640 mm."
     },
     {
+     "q": "Hoe ver gaat het open?",
+     "a": "Het glas komt ongeveer 44 mm omhoog, aan de voorkant, aan de achterkant of aan allebei. Het klapt niet helemaal open. De vrije doorgang is ook kleiner dan het gat, omdat aan twee kanten de bediening zit: ongeveer 325 x 500 mm, gemeten op onze tekening. Heb je de exacte maat nodig, vraag die dan voordat je bestelt."
+    },
+    {
      "q": "Hoe dik moet mijn dak zijn?",
      "a": "30 tot 70 mm, inclusief plafondplaat. Bij een dunner dak maak je eerst een rand van hout of aluminium rond de opening."
     },
     {
      "q": "Is dit luik een nooduitgang?",
-     "a": "Nee. Het is voor licht en lucht. Het luik van 970 x 530 mm staat wel als nooduitgang te boek."
+     "a": "Nee. Het is voor licht en lucht."
     },
     {
      "q": "Zitten er een verduistering en hor bij?",
-     "a": "Nee en die zijn er voor dit luik ook niet. Het glas is wel donker: het laat 17% van het licht en 16% van de warmte door."
+     "a": "Nee. Voor dit luik verkopen we geen verduistering of hor. Het glas is wel donker: het laat 17% van het licht en 16% van de warmte door."
     },
     {
      "q": "Wat zit erbij?",
@@ -104,38 +108,38 @@
   },
   {
    "id": "roof-hatch-manual-large",
-   "name": "Glazen dakluik 970 x 530, handbediend, nooduitgang",
+   "name": "Glazen dakluik 970 x 530, handbediend",
    "short_name": "Glazen dakluik 970",
-   "tagline": "Licht, lucht en een nooduitgang in één opening",
-   "summary": "Glazen dakluik voor een opening van 970 x 530 mm in daken van 30 tot 70 mm dik. Met de hand te openen van binnenuit, zonder bedrading. Staat te boek als nooduitgang, noodhamer inbegrepen.",
+   "tagline": "Licht en lucht door één grote opening",
+   "summary": "Glazen dakluik voor een opening van 970 x 530 mm in daken van 30 tot 70 mm dik. Met de hand te openen van binnenuit, zonder bedrading. Noodhamer inbegrepen.",
    "description": [
-    "Een groot glazen luik voor bussen, touringcars, bestelbussen, campers en paardenwagens. Het geeft daglicht en frisse lucht en het productblad noemt het een nooduitgang volgens richtlijn 2001/85/EG. Je opent het van binnenuit met de handgrepen aan de twee korte kanten.",
+    "Een groot glazen luik voor bussen, touringcars, bestelbussen, campers en paardenwagens. Het geeft daglicht en frisse lucht. Je opent het van binnenuit met de handgrepen aan de twee korte kanten. Het glas komt dan ongeveer 44 mm omhoog, het klapt niet open.",
     "Je zaagt een opening van 970 x 530 mm met hoeken van 80 mm straal. Het voorgeboorde buitenframe van 1080 x 640 mm ligt op het dak, het binnenframe dekt de rand van onderaf af. Het dak moet onder het frame vlak zijn en 30 tot 70 mm dik. Het donkere veiligheidsglas is goedgekeurd volgens ECE 43R en laat 17% van het licht, 16% van de warmte en 6% van de uv door.",
-    "Verduistering, hor en kit zitten er niet bij. Richtlijn 2001/85/EG is een oudere richtlijn: controleer voor je bestelt welke regels voor jouw voertuigtype gelden."
+    "Verduistering, hor en kit zitten er niet bij. Het productblad noemt het luik een nooduitgang volgens richtlijn 2001/85/EG. Die richtlijn is in 2014 ingetrokken, controleer dus voor je bestelt welke regels voor jouw voertuig gelden."
    ],
    "features": [
     "Opening in het dak 970 x 530 mm, hoeken R80",
     "Voorgeboord buitenframe 1080 x 640 mm",
     "Voor daken van 30 tot 70 mm dik",
     "Donker veiligheidsglas, goedgekeurd volgens ECE 43R",
-    "Te boek als nooduitgang (richtlijn 2001/85/EG)",
+    "Glas komt ongeveer 44 mm omhoog",
     "Noodhamer inbegrepen",
     "Met de hand te openen van binnenuit, ongeveer 14 kg"
    ],
    "specs": {
     "Opening in het dak": "970 x 530 mm, R80",
-    "Speling": "970 tot 980 x 530 tot 535 mm",
+    "Toegestane opening": "970 tot 980 x 530 tot 535 mm",
     "Buitenframe": "1080 x 640 mm, 40 mm hoog",
     "Dakdikte": "30 tot 70 mm",
     "Glas": "Donker, uv 6% / warmte 16% / licht 17%, ECE 43R",
     "Bediening": "Handbediend",
     "Gewicht": "ongeveer 14 kg",
-    "Keuringen": "Glas ECE 43R, nooduitgang volgens richtlijn 2001/85/EG",
+    "Keuringen": "Glas ECE 43R",
     "Inbegrepen": "Glas, buitenframe, binnenframe, afdichtingen, noodhamer",
     "Kleur": "Grijs"
    },
    "badges": [
-    "Nooduitgang",
+    "Noodhamer erbij",
     "Glas ECE 43R"
    ],
    "faq": [
@@ -144,25 +148,29 @@
      "a": "Het gat. De opening in het dak mag 970 tot 980 mm lang en 530 tot 535 mm breed zijn, met hoeken van 80 mm straal. Het buitenframe is 1080 x 640 mm."
     },
     {
+     "q": "Hoe ver gaat het open?",
+     "a": "Het glas komt ongeveer 44 mm omhoog, aan de voorkant, aan de achterkant of aan allebei. Het klapt niet helemaal open. De vrije doorgang is ook kleiner dan het gat, omdat aan beide korte kanten de bediening zit: ongeveer 760 x 500 mm, gemeten op onze tekening. Heb je de exacte maat nodig, vraag die dan voordat je bestelt."
+    },
+    {
      "q": "Hoe dik moet mijn dak zijn?",
      "a": "30 tot 70 mm, inclusief plafondplaat. Bij een dunner dak, zoals dat van een bestelbus, maak je eerst een rand rond de opening. Bij ribbels is een vlakke ondergrond nodig."
     },
     {
      "q": "Is het een nooduitgang?",
-     "a": "Het productblad noemt het een nooduitgang volgens richtlijn 2001/85/EG, een oudere richtlijn. Er zit een noodhamer bij. Controleer voor je bestelt welke regels voor jouw voertuigtype gelden."
+     "a": "Het productblad noemt het een nooduitgang volgens richtlijn 2001/85/EG en er zit een noodhamer bij. Die richtlijn is in 2014 ingetrokken, voor nieuwe bussen geldt nu VN-reglement 107. We hebben geen certificaat volgens dat reglement. Vraag je keuringsinstantie of het luik in jouw voertuig als nooduitgang telt."
     },
     {
      "q": "Zitten er een verduistering en hor bij?",
-     "a": "Nee en die zijn er voor dit luik ook niet. Het glas is wel donker: het laat 17% van het licht en 16% van de warmte door."
+     "a": "Nee. Voor dit luik verkopen we geen verduistering of hor. Het glas is wel donker: het laat 17% van het licht en 16% van de warmte door."
     },
     {
      "q": "Wat zit erbij?",
      "a": "De glasplaat met handgrepen, het voorgeboorde buitenframe, het binnenframe, de afdichtingen en de noodhamer. Kit moet je zelf hebben. Samen weegt het ongeveer 14 kg."
     }
    ],
-   "feed_title": "Glazen dakluik 970 x 530 mm handbediend, nooduitgang voor bus, touringcar en camper",
+   "feed_title": "Glazen dakluik 970 x 530 mm handbediend, voor camper, bestelbus, bus en touringcar",
    "meta_title": "Glazen dakluik 970x530 mm, bus en camper",
-   "meta": "Glazen dakluik voor een gat van 970 x 530 mm in bus, bestelbus of camper. Handbediend, donker veiligheidsglas (ECE 43R), nooduitgang met noodhamer."
+   "meta": "Glazen dakluik voor een gat van 970 x 530 mm in bus, bestelbus of camper. Handbediend, donker veiligheidsglas (ECE 43R), met noodhamer erbij."
   },
   {
    "id": "roof-hatch-electric-small",
@@ -186,7 +194,7 @@
    ],
    "specs": {
     "Opening in het dak": "530 x 530 mm, R80",
-    "Speling": "530 tot 535 x 530 tot 535 mm",
+    "Toegestane opening": "530 tot 535 x 530 tot 535 mm",
     "Buitenframe": "640 x 640 mm, 40 mm hoog",
     "Dakdikte": "30 tot 70 mm",
     "Glas": "Donker, uv 6% / warmte 16% / licht 17%, ECE 43R",
@@ -205,6 +213,10 @@
     {
      "q": "Is 530 x 530 mm het gat of het luik?",
      "a": "Het gat. De opening mag in beide richtingen 530 tot 535 mm zijn, met hoeken van 80 mm straal. Het buitenframe is 640 x 640 mm."
+    },
+    {
+     "q": "Hoe ver gaat het open?",
+     "a": "Het glas komt ongeveer 44 mm omhoog, aan de voorkant, aan de achterkant of aan allebei. Het klapt niet helemaal open. De vrije doorgang is ook kleiner dan het gat, omdat aan twee kanten de bediening zit: ongeveer 325 x 500 mm, gemeten op onze tekening. Heb je de exacte maat nodig, vraag die dan voordat je bestelt."
     },
     {
      "q": "Wat heb ik nodig naast het luik?",
@@ -229,40 +241,40 @@
   },
   {
    "id": "roof-hatch-electric-large",
-   "name": "Elektrisch glazen dakluik 970 x 530, 24V, nooduitgang",
+   "name": "Elektrisch glazen dakluik 970 x 530, 24V",
    "short_name": "Elektrisch dakluik 970",
-   "tagline": "Open vanaf de bestuurdersstoel, met nooduitgang",
-   "summary": "Glazen dakluik voor een opening van 970 x 530 mm in daken van 30 tot 70 mm dik. Elektrisch, 24V, voor- en achterkant openen apart. Werkt met bedieningsunit 30-6000, los verkrijgbaar. Staat te boek als nooduitgang, noodhamer inbegrepen.",
+   "tagline": "Open vanaf de bestuurdersstoel",
+   "summary": "Glazen dakluik voor een opening van 970 x 530 mm in daken van 30 tot 70 mm dik. Elektrisch, 24V, voor- en achterkant openen apart. Werkt met bedieningsunit 30-6000, los verkrijgbaar. Noodhamer inbegrepen.",
    "description": [
-    "Het grote luik voor bussen en touringcars, te openen vanaf de bestuurdersstoel. Met bedieningsunit 30-6000 open je de voor- of achterkant, zie je de stand op de leds en sluit het luik als het contact uitgaat. Het productblad noemt het een nooduitgang volgens richtlijn 2001/85/EG.",
+    "Het grote luik voor bussen en touringcars, te openen vanaf de bestuurdersstoel. Met bedieningsunit 30-6000 open je de voor- of achterkant, zie je de stand op de leds en sluit het luik als het contact uitgaat. Het glas komt ongeveer 44 mm omhoog, het klapt niet open.",
     "Je zaagt een opening van 970 x 530 mm met hoeken van 80 mm straal. Het voorgeboorde buitenframe van 1080 x 640 mm ligt op het dak, het binnenframe dekt de rand van onderaf af. Het dak moet onder het frame vlak zijn en 30 tot 70 mm dik. Het donkere veiligheidsglas is goedgekeurd volgens ECE 43R en laat 17% van het licht, 16% van de warmte en 6% van de uv door.",
-    "Het luik werkt op 24V. Voor een voertuig op 12V leveren we op aanvraag een omvormer. Richtlijn 2001/85/EG is een oudere richtlijn: controleer voor je bestelt welke regels voor jouw voertuigtype gelden."
+    "Het luik werkt op 24V. Voor een voertuig op 12V leveren we op aanvraag een omvormer. Het productblad noemt het luik een nooduitgang volgens richtlijn 2001/85/EG. Die richtlijn is in 2014 ingetrokken, controleer dus voor je bestelt welke regels voor jouw voertuig gelden."
    ],
    "features": [
     "Opening in het dak 970 x 530 mm, hoeken R80",
     "Voorgeboord buitenframe 1080 x 640 mm",
     "Voor daken van 30 tot 70 mm dik",
     "Donker veiligheidsglas, goedgekeurd volgens ECE 43R",
-    "Te boek als nooduitgang (richtlijn 2001/85/EG)",
+    "Glas komt ongeveer 44 mm omhoog",
     "Noodhamer inbegrepen",
     "Elektrisch 24V, bedieningsunit 30-6000 nodig",
     "EMC-gekeurd, EG 2004/104"
    ],
    "specs": {
     "Opening in het dak": "970 x 530 mm, R80",
-    "Speling": "970 tot 980 x 530 tot 535 mm",
+    "Toegestane opening": "970 tot 980 x 530 tot 535 mm",
     "Buitenframe": "1080 x 640 mm, 40 mm hoog",
     "Dakdikte": "30 tot 70 mm",
     "Glas": "Donker, uv 6% / warmte 16% / licht 17%, ECE 43R",
     "Bediening": "Elektrisch 24V",
-    "Keuringen": "Glas ECE 43R, EMC, EG 2004/104, nooduitgang volgens richtlijn 2001/85/EG",
+    "Keuringen": "Glas ECE 43R, EMC, EG 2004/104",
     "Inbegrepen": "Glas, buitenframe, binnenframe, afdichtingen, noodhamer",
     "Benodigd": "Bedieningsunit 30-6000",
     "Kleur": "Grijs"
    },
    "badges": [
     "Elektrisch 24V",
-    "Nooduitgang",
+    "Noodhamer erbij",
     "Glas ECE 43R"
    ],
    "faq": [
@@ -271,12 +283,16 @@
      "a": "Het gat. De opening mag 970 tot 980 mm lang en 530 tot 535 mm breed zijn, met hoeken van 80 mm straal. Het buitenframe is 1080 x 640 mm."
     },
     {
+     "q": "Hoe ver gaat het open?",
+     "a": "Het glas komt ongeveer 44 mm omhoog, aan de voorkant, aan de achterkant of aan allebei. Het klapt niet helemaal open. De vrije doorgang is ook kleiner dan het gat, omdat aan beide korte kanten de bediening zit: ongeveer 760 x 500 mm, gemeten op onze tekening. Heb je de exacte maat nodig, vraag die dan voordat je bestelt."
+    },
+    {
      "q": "Wat heb ik nodig naast het luik?",
      "a": "Bedieningsunit 30-6000. Eén unit werkt voor één of twee elektrische luiken, dus bij twee luiken bestel je één unit."
     },
     {
      "q": "Is het een nooduitgang?",
-     "a": "Het productblad noemt het een nooduitgang volgens richtlijn 2001/85/EG, een oudere richtlijn. Er zit een noodhamer bij. Controleer voor je bestelt welke regels voor jouw voertuigtype gelden."
+     "a": "Het productblad noemt het een nooduitgang volgens richtlijn 2001/85/EG en er zit een noodhamer bij. Die richtlijn is in 2014 ingetrokken, voor nieuwe bussen geldt nu VN-reglement 107. We hebben geen certificaat volgens dat reglement. Vraag je keuringsinstantie of het luik in jouw voertuig als nooduitgang telt."
     },
     {
      "q": "Werkt het op 12V?",
@@ -287,9 +303,9 @@
      "a": "30 tot 70 mm, inclusief plafondplaat."
     }
    ],
-   "feed_title": "Glazen dakluik 970 x 530 mm elektrisch 24V, nooduitgang voor bus en touringcar",
+   "feed_title": "Glazen dakluik 970 x 530 mm elektrisch 24V, voor bus en touringcar",
    "meta_title": "Elektrisch dakluik bus 970x530 mm, 24V",
-   "meta": "Elektrisch glazen dakluik voor een gat van 970 x 530 mm in bus of touringcar, 24V, met nooduitgang en noodhamer. Bedieningsunit 30-6000 is nodig."
+   "meta": "Elektrisch glazen dakluik voor een gat van 970 x 530 mm in bus of touringcar, 24V, met noodhamer erbij. Bedieningsunit 30-6000 is nodig."
   },
   {
    "id": "lighting-round",

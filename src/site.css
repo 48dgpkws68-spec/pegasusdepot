@@ -785,3 +785,16 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 @media(max-width:600px){.holes th,.holes td{padding:11px 10px;font-size:14px}.fit-grid .steps{grid-template-columns:1fr}.hub-top .fit-btns .btn,.fit-out .btn{width:100%}.fit-btns>span{width:100%}.fit-row{grid-template-columns:1fr 1fr}.fit-row .field:last-child{grid-column:1/-1}.hcards{gap:10px}.hcard{padding:12px}.hcard img{height:100px}.hcard h3{font-size:15.5px}.hcard ul{font-size:13px}.hcard .btn{padding-left:8px;padding-right:8px;font-size:13px}.hc-price b{font-size:19px}.hub-two{gap:8px}.hub-opt{padding:14px 12px}.hub-opt .btn{padding-left:8px;padding-right:8px;font-size:13.5px}.prow{flex-wrap:wrap;gap:8px 12px;padding:13px 14px}.prow .pr-n{flex:1 1 60%}.prow .btn{flex:1 1 auto}.prow .pr-p{flex:1 1 40%}.prow.ask .pr-n{flex:1 1 100%}.tpl{padding:18px 16px}.hband{padding:16px}}
 .nw{white-space:nowrap}
 @media(max-width:480px){.nw{white-space:normal}}
+
+/* electric hatch: with or without control unit */
+.addon-u{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);cursor:pointer}
+.addon-u:hover{border-color:var(--text)}
+.addon-u:has(input:checked){border-color:var(--gold-deep);background:var(--gold-soft)}
+.addon-u input{accent-color:var(--gold-deep);width:18px;height:18px;flex:none}
+.addon-u img{width:44px;height:44px;object-fit:contain;background:var(--paper);border-radius:8px;padding:3px}
+.addon-u b,.addon-u small{display:block}.addon-u b{font-size:14.5px}.addon-u small{font-size:12.5px;color:var(--text-2)}
+.addon-u em{margin-left:auto;font-style:normal;font-weight:800;font-size:15px;white-space:nowrap}
+.addons.unit{margin:18px 0 18px}
+.unit-msg{margin:0;padding:8px 12px;border-radius:10px;background:#fdecea;color:#8c1d18;font-size:13.5px;font-weight:600}
+.unit-tot{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);padding:4px 2px}
+.hc-unit{margin:6px 0 0;font-size:13px;color:var(--text-2);text-align:center}

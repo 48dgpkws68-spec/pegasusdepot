@@ -174,13 +174,13 @@
       "name": "Buses & Coaches",
       "nav": "Buses & coaches",
       "eyebrow": "Public transport",
-      "headline": "Homologated hatches. Proven roof fans.",
-      "intro": "City buses, coaches and minibuses need ventilation that meets strict standards for airflow, noise and safety. Our ECE 43R roof hatches with EC 2001/85 emergency exit compliance and our EMC approved 24V ventilators are fitted by bus builders and fleet workshops across Europe.",
+      "headline": "Glass roof hatches and 24V roof fans.",
+      "intro": "City buses, coaches and minibuses need ventilation that meets strict standards for airflow, noise and safety. We supply glass roof hatches with ECE 43R safety glass and 24V roof fans for new builds and for replacing old ones.",
       "hero": "assets/media/vanhool_a12_022-scaled.webp",
       "pains": [
         {
-          "title": "Emergency exit compliance",
-          "text": "970 x 530 mm hatches according to EC 2001/85, with break-glass hammer, manual or electric."
+          "title": "Large hatch with hammer",
+          "text": "970 x 530 mm hatches, manual or electric, with break-glass hammer. The data sheet calls them an emergency exit under a directive that has since been repealed, so check the rules for your bus."
         },
         {
           "title": "Passenger comfort",
@@ -217,8 +217,8 @@
       ],
       "faq": [
         {
-          "q": "Are the roof hatches homologated?",
-          "a": "Yes. The glass is approved under ECE 43R, the electric hatches are EMC approved and the data sheets list the 970 x 530 mm versions as emergency exits according to EC 2001/85. That is an older directive, so check which rules apply to your vehicle type."
+          "q": "Are the roof hatches approved for buses?",
+          "a": "The glass is approved under ECE 43R and the electric hatches are EMC approved. The data sheets call the 970 x 530 mm versions an emergency exit according to directive 2001/85/EC. That directive was repealed in 2014 and new buses now follow UN Regulation 107. We have no certificate for that regulation, so ask your inspection body whether the hatch counts as an emergency exit in your bus."
         },
         {
           "q": "Do the electric hatches work on 12V?",

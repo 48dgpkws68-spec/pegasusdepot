@@ -460,7 +460,7 @@
    "faq": [
     {
      "q": "Hoe groot is het gat in het dak?",
-     "a": "Hooguit 140 mm rond. De kap is 285 x 185 mm en 50 mm hoog."
+     "a": "Hooguit 140 mm rond. Gebruik je ons rooster van Ø 140 mm, maak het gat in het plafond dan kleiner dan 140 mm. Zo dekt het rooster de rand af. De kap op het dak is 285 x 185 mm en 50 mm hoog."
     },
     {
      "q": "Hoe maak ik hem vast?",
@@ -631,7 +631,7 @@
    ],
    "feed_title": "Draaibaar afsluitbaar binnenrozet 300 mm voor dakventilator",
    "meta_title": "Draaiventiel Ø 300 mm voor dakventilator",
-   "meta": "Draaiventiel Ø 300 mm dat het gat van 230 mm van een Le Mans of ronde dakventilator afdekt. Zwart, wit of grijs of wit met ingebouwde verlichting 12/24V."
+   "meta": "Draaiventiel Ø 300 mm dat het gat van 230 mm van een Le Mans of ronde dakventilator afdekt. In zwart, wit en grijs. De witte is er ook met verlichting, 12/24V."
   },
   {
    "id": "grill-small",
@@ -664,7 +664,7 @@
     },
     {
      "q": "Is Ø 140 mm de maat van het gat?",
-     "a": "Nee, dat is de buitenmaat van het rooster. Het is 4 mm dik. Meet eerst je gat, het rooster moet de rand afdekken."
+     "a": "Nee, dat is de buitenmaat van het rooster. Het is 4 mm dik. Het gat in het plafond moet kleiner zijn dan 140 mm, zodat het rooster de rand afdekt."
     },
     {
      "q": "Kan het rooster dicht?",
@@ -972,7 +972,7 @@
     },
     {
      "q": "Hoe groot is de unit?",
-     "a": "96 x 49 x 28 mm. De knoppen zijn verlicht met oranje leds."
+     "a": "96 x 49 x 28 mm. Het gat in het dashboard is 87 x 38 mm. Houd 35 mm diepte vrij. De knoppen zijn verlicht met oranje leds."
     },
     {
      "q": "Werkt hij met een handbediend luik?",

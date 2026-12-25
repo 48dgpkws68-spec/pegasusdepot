@@ -15,7 +15,7 @@ TXT = {
           'Cut each sheet along the thin frame and tape the sheets together: rows A, B, C from top to bottom, numbers from left to right.',
           'Check the taped template with a tape measure: {L} mm long and {B} mm wide between the thick lines.',
           'Always lay the supplied outer frame ({FL} x {FB} mm) on the roof first. Check that it lies flat all round and that no rib, rail, beam or cable is in the way.',
-          'Only then mark the thick line and cut. The frame you received is leading, not the paper.'],
+          'Only then mark the thick line and cut. Always go by the frame you received, not by the paper.'],
    check='Check line: exactly 100 mm', sheet='Sheet', cut='CUT AWAY', keep='ROOF', corner='Corner template R80. Cut out along the thick line and use it for all four corners.', centre='centre line', map='How the sheets fit together', short='No room for {n} sheets? Use the corner template on sheet 2 with a tape measure and a square.', foot='pegasusdepot.com', file='roof-hatch-cut-out-template-{L}x{B}.pdf'),
  'nl': dict(title='Zaagmal dakluik', size='Opening in het dak: {L} x {B} mm, hoekstraal 80 mm', tol='Toegestaan: lengte {L} tot {L2} mm, breedte {B} tot {B2} mm. Nooit kleiner.',
    steps=['Print alle vellen op A4 op 100% ("werkelijke grootte"). Zet "aanpassen aan pagina" uit.',
@@ -23,7 +23,7 @@ TXT = {
           'Knip elk vel af langs het dunne kader en plak de vellen aan elkaar: rij A, B en C van boven naar beneden, nummers van links naar rechts.',
           'Meet de geplakte mal na met een rolmaat: {L} mm lang en {B} mm breed tussen de dikke lijnen.',
           'Leg altijd eerst het meegeleverde buitenframe ({FL} x {FB} mm) op het dak. Kijk of het rondom vlak ligt en of er geen ribbel, rail, balk of kabel in de weg zit.',
-          'Teken pas daarna de dikke lijn af en zaag. Het frame dat je hebt ontvangen is leidend, niet het papier.'],
+          'Teken pas daarna de dikke lijn af en zaag. Ga altijd uit van het frame dat je hebt ontvangen, niet van het papier.'],
    check='Controlelijn: precies 100 mm', sheet='Vel', cut='WEGZAGEN', keep='DAK', corner='Hoekmal R80. Knip uit langs de dikke lijn en gebruik hem voor alle vier de hoeken.', centre='hartlijn', map='Zo passen de vellen aan elkaar', short='Geen plek voor {n} vellen? Gebruik de hoekmal op vel 2 met een rolmaat en een winkelhaak.', foot='pegasusdepot.com/nl', file='zaagmal-dakluik-{L}x{B}.pdf'),
 }
 def make(lang, L, B, tl, tb, FL, FB):

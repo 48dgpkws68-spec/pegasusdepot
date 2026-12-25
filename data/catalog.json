@@ -1053,7 +1053,7 @@
       "faq": [
         {
           "q": "What size is the hole in the roof?",
-          "a": "At most 140 mm round. The cover is 285 x 185 mm and 50 mm high."
+          "a": "At most 140 mm round. If you use our Ø 140 mm grille, make the hole in the ceiling panel smaller than 140 mm, so that the grille covers the edge. The cover on the roof is 285 x 185 mm and 50 mm high."
         },
         {
           "q": "How do I fix it to the roof?",
@@ -1065,7 +1065,7 @@
         },
         {
           "q": "Does it work when parked?",
-          "a": "Only when there is some wind. Do you need air when standing still without wind, then choose an electric roof fan."
+          "a": "Only when there is some wind. If you need air while parked with no wind, choose an electric roof fan."
         }
       ],
       "addons": [
@@ -1258,7 +1258,7 @@
       "description": [
         "Flower Power is our design interior valve: a Ø 280 mm closable grille with a distinctive radial pattern that looks as good in a luxury horsebox as in a camper. It keeps the full airflow of your roof ventilator while letting you shut it off completely.",
         "Choose the plain version in white or light grey, or the LED version with 21 white and 9 blue LEDs for courtesy and night lighting, in 12V or 24V.",
-        "Designed for vehicles with a canopy or ceiling. No ceiling? Choose a standard grille instead."
+        "Designed for vehicles with a headliner or ceiling. No ceiling? Choose a standard grille instead."
       ],
       "features": [
         "Closable Ø 280 mm interior valve",
@@ -1376,7 +1376,7 @@
         },
         {
           "q": "I have no ceiling. Does it still fit?",
-          "a": "It is designed for vehicles with a canopy or ceiling. On a bare roof the fixed ABS grille of Ø 270 mm is the better choice."
+          "a": "It is designed for vehicles with a headliner or ceiling. On a bare roof the fixed ABS grille of Ø 270 mm is the better choice."
         }
       ],
       "image_by_option": {
@@ -1594,7 +1594,7 @@
         },
         {
           "q": "Is Ø 140 mm the size of the hole?",
-          "a": "No, it is the outer size of the grille. It is 4 mm thick. Measure your hole first, the grille must cover the edge."
+          "a": "No, it is the outer size of the grille. It is 4 mm thick. The hole in the ceiling panel must be smaller than 140 mm, so that the grille covers the edge."
         },
         {
           "q": "Can I close it?",
@@ -2117,7 +2117,7 @@
         },
         {
           "q": "How big is the unit?",
-          "a": "96 x 49 x 28 mm. The buttons are lit with orange LEDs."
+          "a": "96 x 49 x 28 mm. The hole in the dashboard is 87 x 38 mm and you keep 35 mm of depth free. The buttons are lit with orange LEDs."
         },
         {
           "q": "Does it work with a manual hatch?",
@@ -2357,7 +2357,7 @@
       ],
       "summary": "Glass roof hatch for an opening of 530 x 530 mm in roofs of 30 to 70 mm thick. Opened by hand from inside, no wiring needed.",
       "description": [
-        "A compact glass hatch for campers, vans, minibuses, horse trucks and ambulances. It gives daylight and fresh air where a large hatch does not fit. You open it from inside with the handles.",
+        "A compact glass hatch for campers, vans, minibuses, horse trucks and ambulances. It gives daylight and fresh air where a large hatch does not fit. You open it from inside with the handles. The glass then comes up about 44 mm, it does not swing open.",
         "You cut an opening of 530 x 530 mm with corners of 80 mm radius. The pre-drilled outer frame of 640 x 640 mm lies on the roof, the inner frame closes the edge from below. The roof must be flat under the frame and 30 to 70 mm thick. The dark safety glass is approved under ECE 43R and lets through 17% of the light, 16% of the heat and 6% of the UV.",
         "A blind, a fly screen and sealant are not included."
       ],
@@ -2371,7 +2371,7 @@
       ],
       "specs": {
         "Opening in the roof": "530 x 530 mm, R80",
-        "Tolerance": "530 to 535 x 530 to 535 mm",
+        "Permitted opening": "530 to 535 x 530 to 535 mm",
         "Outer frame": "640 x 640 mm, 40 mm high",
         "Roof thickness": "30 to 70 mm",
         "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
@@ -2414,16 +2414,20 @@
           "a": "The hole. The opening in the roof may be 530 to 535 mm in both directions, with corners of 80 mm radius. The outer frame is 640 x 640 mm."
         },
         {
+          "q": "How far does it open?",
+          "a": "The glass comes up about 44 mm, at the front, at the rear or at both ends. It does not swing open like a door. The clear passage is also smaller than the hole, because the operating parts sit at two sides: about 325 x 500 mm, measured on our drawing. Need the exact size? Ask us before you order."
+        },
+        {
           "q": "How thick must my roof be?",
           "a": "30 to 70 mm, including the ceiling panel. On a thinner roof you first build a rim of wood or aluminium around the opening."
         },
         {
           "q": "Is this hatch an emergency exit?",
-          "a": "No. It is for light and air. The 970 x 530 mm hatch is listed as an emergency exit."
+          "a": "No. It is for light and air."
         },
         {
           "q": "Are a blind and a fly screen included?",
-          "a": "No, and they are not available for this hatch. The glass is dark: it lets through 17% of the light and 16% of the heat."
+          "a": "No. We do not sell a blind or a fly screen for this hatch. The glass is dark: it lets through 17% of the light and 16% of the heat."
         },
         {
           "q": "What is in the box?",
@@ -2437,38 +2441,38 @@
     },
     {
       "id": "roof-hatch-manual-large",
-      "name": "Glass Roof Hatch 970 x 530, Manual, Emergency Exit",
+      "name": "Glass Roof Hatch 970 x 530, Manual",
       "short_name": "Glass Roof Hatch 970",
       "category": "roof-hatches",
-      "tagline": "Light, air and an emergency exit in one opening",
+      "tagline": "Light and air through one large opening",
       "badges": [
-        "Emergency exit",
+        "Break-glass hammer",
         "ECE 43R glass"
       ],
-      "summary": "Glass roof hatch for an opening of 970 x 530 mm in roofs of 30 to 70 mm thick. Opened by hand from inside, no wiring needed. Listed as an emergency exit, break-glass hammer included.",
+      "summary": "Glass roof hatch for an opening of 970 x 530 mm in roofs of 30 to 70 mm thick. Opened by hand from inside, no wiring needed. Break-glass hammer included.",
       "description": [
-        "A large glass hatch for buses, coaches, vans, campers and horse trucks. It gives daylight and fresh air and the data sheet lists it as an emergency exit according to directive 2001/85/EC. You open it from inside with the handles at the two short ends.",
+        "A large glass hatch for buses, coaches, vans, campers and horse trucks. It gives daylight and fresh air. You open it from inside with the handles at the two short ends. The glass then comes up about 44 mm, it does not swing open.",
         "You cut an opening of 970 x 530 mm with corners of 80 mm radius. The pre-drilled outer frame of 1080 x 640 mm lies on the roof, the inner frame closes the edge from below. The roof must be flat under the frame and 30 to 70 mm thick. The dark safety glass is approved under ECE 43R and lets through 17% of the light, 16% of the heat and 6% of the UV.",
-        "A blind, a fly screen and sealant are not included. Directive 2001/85/EC is an older directive: check which rules apply to your vehicle type before you order."
+        "A blind, a fly screen and sealant are not included. The data sheet calls the hatch an emergency exit according to directive 2001/85/EC. That directive was repealed in 2014, so check which rules apply to your vehicle before you order."
       ],
       "features": [
         "Opening in the roof 970 x 530 mm, corners R80",
         "Pre-drilled outer frame 1080 x 640 mm",
         "For roofs of 30 to 70 mm thick",
         "Dark safety glass, approved under ECE 43R",
-        "Listed as emergency exit (directive 2001/85/EC)",
+        "Glass comes up about 44 mm",
         "Break-glass hammer included",
         "Opened by hand from inside, about 14 kg"
       ],
       "specs": {
         "Opening in the roof": "970 x 530 mm, R80",
-        "Tolerance": "970 to 980 x 530 to 535 mm",
+        "Permitted opening": "970 to 980 x 530 to 535 mm",
         "Outer frame": "1080 x 640 mm, 40 mm high",
         "Roof thickness": "30 to 70 mm",
         "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
         "Operation": "Manual",
         "Weight": "approx. 14 kg",
-        "Approvals": "Glass ECE 43R, emergency exit according to directive 2001/85/EC",
+        "Approvals": "Glass ECE 43R",
         "Included": "Glass, outer frame, inner frame, gaskets, break-glass hammer",
         "Colour": "Grey"
       },
@@ -2504,26 +2508,30 @@
           "a": "The hole. The opening in the roof may be 970 to 980 mm long and 530 to 535 mm wide, with corners of 80 mm radius. The outer frame is 1080 x 640 mm."
         },
         {
+          "q": "How far does it open?",
+          "a": "The glass comes up about 44 mm, at the front, at the rear or at both ends. It does not swing open like a door. The clear passage is also smaller than the hole, because the operating parts sit at both ends: about 760 x 500 mm, measured on our drawing. Need the exact size? Ask us before you order."
+        },
+        {
           "q": "How thick must my roof be?",
           "a": "30 to 70 mm, including the ceiling panel. On a thinner roof, such as a panel van, you first build a rim around the opening. Ribs need a flat base."
         },
         {
           "q": "Is it an emergency exit?",
-          "a": "The data sheet lists it as an emergency exit according to directive 2001/85/EC, an older directive, and a break-glass hammer is included. Check which rules apply to your vehicle type before you order."
+          "a": "The data sheet calls it an emergency exit according to directive 2001/85/EC and a break-glass hammer is included. That directive was repealed in 2014, new buses now follow UN Regulation 107. We have no certificate for that regulation. Ask your inspection body whether the hatch counts as an emergency exit in your vehicle."
         },
         {
           "q": "Are a blind and a fly screen included?",
-          "a": "No, and they are not available for this hatch. The glass is dark: it lets through 17% of the light and 16% of the heat."
+          "a": "No. We do not sell a blind or a fly screen for this hatch. The glass is dark: it lets through 17% of the light and 16% of the heat."
         },
         {
           "q": "What is in the box?",
           "a": "The glass panel with handles, the pre-drilled outer frame, the inner frame, the gaskets and the hammer. You need your own sealant. Together it weighs about 14 kg."
         }
       ],
-      "feed_title": "Glass Roof Hatch 970 x 530 mm Manual, Emergency Exit for Bus, Coach and Van",
+      "feed_title": "Glass Roof Hatch 970 x 530 mm Manual, for Camper, Van, Bus and Coach",
       "weight_kg": 14,
       "meta_title": "Glass Roof Hatch 970x530 mm, Bus and Van",
-      "meta": "Glass roof hatch for a 970 x 530 mm hole in a bus, van or camper. Opened by hand, dark safety glass (ECE 43R), emergency exit with break-glass hammer."
+      "meta": "Glass roof hatch for a 970 x 530 mm hole in a bus, van or camper. Opened by hand, dark safety glass (ECE 43R), with break-glass hammer."
     },
     {
       "id": "roof-hatch-electric-small",
@@ -2554,7 +2562,7 @@
       ],
       "specs": {
         "Opening in the roof": "530 x 530 mm, R80",
-        "Tolerance": "530 to 535 x 530 to 535 mm",
+        "Permitted opening": "530 to 535 x 530 to 535 mm",
         "Outer frame": "640 x 640 mm, 40 mm high",
         "Roof thickness": "30 to 70 mm",
         "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
@@ -2594,6 +2602,10 @@
           "a": "The hole. The opening may be 530 to 535 mm in both directions, with corners of 80 mm radius. The outer frame is 640 x 640 mm."
         },
         {
+          "q": "How far does it open?",
+          "a": "The glass comes up about 44 mm, at the front, at the rear or at both ends. It does not swing open like a door. The clear passage is also smaller than the hole, because the operating parts sit at two sides: about 325 x 500 mm, measured on our drawing. Need the exact size? Ask us before you order."
+        },
+        {
           "q": "What do I need besides the hatch?",
           "a": "Control unit 30-6000. One unit works for one or two electric hatches."
         },
@@ -2607,7 +2619,7 @@
         },
         {
           "q": "Is this hatch an emergency exit?",
-          "a": "No. If you need an emergency exit, look at the 970 x 530 mm hatch."
+          "a": "No. It is for light and air."
         }
       ],
       "addons": [
@@ -2620,39 +2632,39 @@
     {
       "id": "roof-hatch-electric-large",
       "emc_report": true,
-      "name": "Electric Glass Roof Hatch 970 x 530, 24V, Emergency Exit",
+      "name": "Electric Glass Roof Hatch 970 x 530, 24V",
       "short_name": "Electric Roof Hatch 970",
       "category": "roof-hatches",
-      "tagline": "Opens from the driver’s seat, emergency exit included",
+      "tagline": "Opens from the driver’s seat",
       "badges": [
         "Electric 24V",
-        "Emergency exit",
+        "Break-glass hammer",
         "ECE 43R glass"
       ],
-      "summary": "Glass roof hatch for an opening of 970 x 530 mm in roofs of 30 to 70 mm thick. Electric, 24V, front and rear open separately. Works with control unit 30-6000, sold separately. Listed as an emergency exit, break-glass hammer included.",
+      "summary": "Glass roof hatch for an opening of 970 x 530 mm in roofs of 30 to 70 mm thick. Electric, 24V, front and rear open separately. Works with control unit 30-6000, sold separately. Break-glass hammer included.",
       "description": [
-        "The large hatch for buses and coaches, opened from the driver’s seat. With control unit 30-6000 you open the front or the rear side, see the position on the LEDs and let the hatch close when the ignition goes off. The data sheet lists it as an emergency exit according to directive 2001/85/EC.",
+        "The large hatch for buses and coaches, opened from the driver’s seat. With control unit 30-6000 you open the front or the rear side, see the position on the LEDs and let the hatch close when the ignition goes off. The glass comes up about 44 mm, it does not swing open.",
         "You cut an opening of 970 x 530 mm with corners of 80 mm radius. The pre-drilled outer frame of 1080 x 640 mm lies on the roof, the inner frame closes the edge from below. The roof must be flat under the frame and 30 to 70 mm thick. The dark safety glass is approved under ECE 43R and lets through 17% of the light, 16% of the heat and 6% of the UV.",
-        "The hatch runs on 24V. For a 12V vehicle we supply a converter on request. Directive 2001/85/EC is an older directive: check which rules apply to your vehicle type before you order."
+        "The hatch runs on 24V. For a 12V vehicle we supply a converter on request. The data sheet calls the hatch an emergency exit according to directive 2001/85/EC. That directive was repealed in 2014, so check which rules apply to your vehicle before you order."
       ],
       "features": [
         "Opening in the roof 970 x 530 mm, corners R80",
         "Pre-drilled outer frame 1080 x 640 mm",
         "For roofs of 30 to 70 mm thick",
         "Dark safety glass, approved under ECE 43R",
-        "Listed as emergency exit (directive 2001/85/EC)",
+        "Glass comes up about 44 mm",
         "Break-glass hammer included",
         "Electric 24V, control unit 30-6000 required",
         "EMC approved, EC 2004/104"
       ],
       "specs": {
         "Opening in the roof": "970 x 530 mm, R80",
-        "Tolerance": "970 to 980 x 530 to 535 mm",
+        "Permitted opening": "970 to 980 x 530 to 535 mm",
         "Outer frame": "1080 x 640 mm, 40 mm high",
         "Roof thickness": "30 to 70 mm",
         "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
         "Operation": "Electric 24V",
-        "Approvals": "Glass ECE 43R, EMC, EC 2004/104, emergency exit according to directive 2001/85/EC",
+        "Approvals": "Glass ECE 43R, EMC, EC 2004/104",
         "Included": "Glass, outer frame, inner frame, gaskets, break-glass hammer",
         "Required": "Control unit 30-6000",
         "Colour": "Grey"
@@ -2687,12 +2699,16 @@
           "a": "The hole. The opening may be 970 to 980 mm long and 530 to 535 mm wide, with corners of 80 mm radius. The outer frame is 1080 x 640 mm."
         },
         {
+          "q": "How far does it open?",
+          "a": "The glass comes up about 44 mm, at the front, at the rear or at both ends. It does not swing open like a door. The clear passage is also smaller than the hole, because the operating parts sit at both ends: about 760 x 500 mm, measured on our drawing. Need the exact size? Ask us before you order."
+        },
+        {
           "q": "What do I need besides the hatch?",
           "a": "Control unit 30-6000. One unit works for one or two electric hatches, so for two hatches you order one unit."
         },
         {
           "q": "Is it an emergency exit?",
-          "a": "The data sheet lists it as an emergency exit according to directive 2001/85/EC, an older directive, and a break-glass hammer is included. Check which rules apply to your vehicle type before you order."
+          "a": "The data sheet calls it an emergency exit according to directive 2001/85/EC and a break-glass hammer is included. That directive was repealed in 2014, new buses now follow UN Regulation 107. We have no certificate for that regulation. Ask your inspection body whether the hatch counts as an emergency exit in your vehicle."
         },
         {
           "q": "Does it work on 12V?",
@@ -2706,9 +2722,9 @@
       "addons": [
         "control-unit"
       ],
-      "feed_title": "Glass Roof Hatch 970 x 530 mm Electric 24V, Emergency Exit for Bus and Coach",
+      "feed_title": "Glass Roof Hatch 970 x 530 mm Electric 24V, for Bus and Coach",
       "meta_title": "Electric Bus Roof Hatch 970x530 mm, 24V",
-      "meta": "Electric glass roof hatch for a 970 x 530 mm hole in a bus or coach, 24V, listed as emergency exit, with hammer. Control unit 30-6000 is required."
+      "meta": "Electric glass roof hatch for a 970 x 530 mm hole in a bus or coach, 24V, with break-glass hammer. Control unit 30-6000 is required."
     },
     {
       "id": "lighting-round",
@@ -2992,7 +3008,7 @@
           "a": "An axial fan moves a lot of air straight through, for example past a radiator. If the air has to go through a duct or hose, a radial fan is the better choice."
         },
         {
-          "q": "Is this a fan for in the roof?",
+          "q": "Is this a roof fan?",
           "a": "No. For the roof of a van, camper or bus look at the Le Mans or Round roof fan."
         }
       ],

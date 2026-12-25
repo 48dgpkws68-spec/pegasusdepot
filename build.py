@@ -160,7 +160,7 @@ IMG_OUT.mkdir(parents=True, exist_ok=True)
 (ROOT / 'assets/js').mkdir(parents=True, exist_ok=True)
 for d in ['products', 'bundles', 'vehicles']:
     (ROOT / d).mkdir(exist_ok=True)
-VERSION = '19'
+VERSION = '20'
 import datetime as _dt
 BUILD_DATE = _dt.date.today().isoformat()
 PAYMENT_METHODS = 'Visa · Mastercard · American Express · Bancontact · Klarna · PayPal · Apple Pay · Google Pay'
@@ -558,7 +558,7 @@ def card(p, depth=0, dark=False):
     prices = sorted(set(v['price'] for v in p['variants'] if v.get('price') is not None))
     multi = len([v for v in p['variants'] if v.get('price') is not None]) > 1
     pr = (pr2(pf, ex_from(p)) if pf is not None else 'On request') + (f'<small>{len(p["variants"])} options</small>' if multi else '')
-    add = (f'<a class="add" href="{r}products/{p["id"]}.html" aria-label="Choose options">{ICON["arrow"]}</a>' if multi or p.get('quote_only') or not in_stock(first)
+    add = (f'<a class="add" href="{r}products/{p["id"]}.html" aria-label="Choose options">{ICON["arrow"]}</a>' if multi or p.get('quote_only') or not in_stock(first) or p['id'].startswith('roof-hatch-electric')
            else f'<button class="add" data-add-sku="{first["sku"]}" data-product="{p["id"]}" aria-label="Add to cart">{ICON["plus"]}</button>')
     return f'''<article class="card {'card--dark' if dark else ''}" data-card data-cat="{p['category']}" data-veh="{','.join(p.get('applications',[]))}" data-volt="{','.join(voltages(p))}" data-price="{pf or 99999}" data-name="{esc(p['name'])}" data-order="{PRODUCTS.index(p)}" data-txt="{esc((p['name']+' '+p['tagline']+' '+' '.join(v['sku'] for v in p['variants'])).lower())}">
   <div class="card-media"><div class="card-badges">{badges}</div><img src="{r}{sq(p['images'][0])}" alt="{esc(p['name'])}" loading="lazy"></div>
@@ -811,7 +811,7 @@ def page_product(p):
         if grp and grp[0] in seen_groups: continue
         if grp and len([a] + [m for m in grp[3] if m != a]) == 1 and len(priced) == 1: seen_groups.add(grp[0]); grp = None
         uid = f'ad-{ap["id"]}'
-        checked = ' checked' if ap['id'] == 'control-unit' and p['id'].startswith('roof-hatch-electric') else ''
+        checked = ''
         if grp:
             seen_groups.add(grp[0])
             members = [a] + [m for m in grp[3] if m != a]
@@ -847,8 +847,9 @@ def page_product(p):
     ideal = ('<div class="pill-row" style="margin-top:10px"><span class="muted" style="font-size:13px;align-self:center">Ideal for:</span>' + ''.join(f'<a class="pill" href="{r}vehicles/{v["id"]}.html">{esc(v["nav"])}</a>' for v in vehicles) + '</div>') if vehicles else ''
     buy_btn = (f'<a class="btn btn-gold btn-lg" href="{r}contact.html?product={p["id"]}">Request a quote {ICON["arrow"]}</a>' if quote
                else f'<button class="btn btn-gold btn-lg" id="add-btn">Add to cart {ICON["bag"]}</button>')
-    required_note = '<p style="font-size:12.5px;color:var(--text-2);padding:2px">Required: the 30-6000 control unit (one unit drives two hatches). Ticked above, remove it if you already have one.</p>' if p['id'].startswith('roof-hatch-electric') else ''
-    addons_html = f'<div class="addons"><h6 class="eyebrow" style="margin-bottom:4px">Frequently added</h6>{addons}<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);padding:4px 2px"><span>Total with selected add-ons, incl. VAT</span><b id="addon-total"></b></div><div id="addon-kit-hint" style="font-size:12.5px;color:var(--text-2);padding:2px;display:none"></div>{required_note}</div>' if addons and not quote else ''
+    addons_html = f'<div class="addons"><h6 class="eyebrow" style="margin-bottom:4px">Frequently added</h6>{addons}<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-2);padding:4px 2px"><span>Total with selected add-ons, incl. VAT</span><b id="addon-total"></b></div><div id="addon-kit-hint" style="font-size:12.5px;color:var(--text-2);padding:2px;display:none"></div></div>' if addons and not quote else ''
+    unit_html = hub.unit_choice(p, r) if p['id'].startswith('roof-hatch-electric') and not quote else ''
+    if unit_html: addons_html = ''
     drawing_html = f'<div class="drawing-box"><img src="{r}{opt(p["drawing"],1400)}" alt="Dimensional drawing {esc(p["name"])}" loading="lazy"></div>' if p.get('drawing') else ''
     faq_tab_btn = '<button data-tab="t-faq">FAQ</button>' if p.get('faq') else ''
     faq_tab = f'<div class="tab-panel" id="t-faq">{faq_block(p["faq"])}</div>' if p.get('faq') else ''
@@ -898,6 +899,7 @@ def page_product(p):
     <div class="sku" id="pdp-sku">Article no. {first['sku']}</div>
     {opts_html}
     {'<p class="motorless-note" id="motorless-note" hidden><b>This version has no motor.</b> It is a passive vent opening without powered airflow. Choose ' + ('12V' if p['id'] == 'winglet' else '12V or 24V') + ' if you want the fan to extract air.</p>' if any(v.get('motorless') for v in p['variants']) else ''}
+    {unit_html}
     <div class="buy-row">{qty_html}{buy_btn}</div>
     {'' if quote else out_html}
     {'' if quote else ship_line + hub.product_line(p, r)}

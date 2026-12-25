@@ -1,7 +1,7 @@
 {
  "slug": "coach-and-bus-ventilation-roof-hatches-and-fans-for-passenger-comfort",
  "title": "Coach and Bus Ventilation: Roof Hatches and Fans for Comfort",
- "meta": "Why a coach needs two roof hatches, how the ventilation position works, glazed emergency exit hatches and when to add a powered roof fan for passengers.",
+ "meta": "Why a coach needs two roof hatches, how the ventilation position works, glazed hatches and exit rules and when to add a powered roof fan for passengers.",
  "excerpt": "A coach is a long room with fifty people in it. Two roof hatches, one forward and one aft, plus a powered fan for standing traffic, is the practical recipe for passenger comfort.",
  "answer": "As a rule of thumb a coach needs two roof hatches: one forward near the driver and one over the rear third of the saloon, so one acts as inlet and the other as outlet. Add a powered roof fan such as the Le Mans if the coach spends long periods stationary with passengers aboard.",
  "date": "2026-07-10",
@@ -25,7 +25,7 @@
   },
   {
    "h2": "Emergency exits and glazed hatches",
-   "html": "<p>Roof hatches on coaches are rarely just about air. The larger 970 by 530 mm hatch is designed as an emergency exit, with a release on the inside so that the opening can be used in an evacuation. Whether a particular vehicle needs a roof exit, and how many, depends on its seating capacity and the rules that apply where it is registered, so check with your certifying body before you cut the roof. What we can tell you is that the hatch itself is built for the purpose, which is not true of every leisure-vehicle hatch on the market.</p><p>Glazing is the other consideration. A hatch with a glass panel to ECE 43R lets daylight into a saloon that can otherwise feel like a corridor, and it makes the vehicle feel roomier from the passenger's seat. Glass also does not craze or go milky in strong sun the way some acrylic panels do after a few summers. If the coach will spend its life on the Mediterranean coast, glass is the sensible choice.</p>"
+   "html": "<p>Roof hatches on coaches are rarely just about air. The larger 970 by 530 mm hatch comes with a break-glass hammer and its data sheet calls it an emergency exit according to directive 2001/85/EC, which was repealed in 2014. Whether a particular vehicle needs a roof exit, and how many, depends on its seating capacity and the rules that apply where it is registered, so check with your certifying body before you cut the roof. Ask too whether this hatch is accepted as one.</p><p>Glazing is the other consideration. A hatch with a glass panel to ECE 43R lets daylight into a saloon that can otherwise feel like a corridor, and it makes the vehicle feel roomier from the passenger's seat. Glass also does not craze or go milky in strong sun the way some acrylic panels do after a few summers. If the coach will spend its life on the Mediterranean coast, glass is the sensible choice.</p>"
   },
   {
    "h2": "The ventilation position: how a hatch breathes when it is not fully open",
@@ -51,7 +51,7 @@
   },
   {
    "q": "Can a roof hatch be used as an emergency exit?",
-   "a": "The 970 by 530 mm hatch is designed as an emergency exit with an inside release. Whether your vehicle requires one depends on its capacity and where it is registered, so check before fitting."
+   "a": "That depends on the rules for your vehicle. The data sheet of the 970 by 530 mm hatch calls it an emergency exit according to directive 2001/85/EC, but that directive was repealed in 2014 and we have no certificate for UN Regulation 107, which new buses follow. Ask your certifying body before you order."
   },
   {
    "q": "Can I leave the hatch open in the rain?",

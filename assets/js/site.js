@@ -349,11 +349,16 @@
       const t = e.target.closest('.tile'); if (t) { const tp = byId[t.dataset.pid]; const first = tp && tp.variants.find(x => x.price != null && !x.out); if (first) chooseAddon(row, first.sku); return; }
       const ch = e.target.closest('.vchip'); if (ch) chooseAddon(row, ch.dataset.sku);
     }));
+    // electric hatch: with or without control unit, the buyer has to choose
+    const unitR = $$('#unit-choice input[name=unit]');
+    unitR.forEach(x => x.addEventListener('change', () => { $('#ad-control-unit').checked = x.value === '1'; $('#unit-msg').hidden = true; updateAddons(); }));
     const add = () => {
+      if (unitR.length && !unitR.some(x => x.checked)) { $('#unit-msg').hidden = false; $('#unit-choice').scrollIntoView({ block: 'center', behavior: 'smooth' }); unitR[0].focus({ preventScroll: true }); return; }
       const v = cur(); if (v.price == null || v.out) return;
       const q = getQ();
       addLine({ type: 'product', id: p.id, skus: [v.sku], title: p.name, sub: v.label + ' · ' + v.sku, price: v.price, qty: q, image: imgFor(p, v) });
       $$('.addon input:checked').forEach(i => { const { p: ap, v: av } = addonVariant(i); const aq = ap.id === 'control-unit' && p.category === 'roof-hatches' ? Math.ceil(q / 2) : q; addLine({ type: 'product', id: ap.id, skus: [av.sku], title: ap.name, sub: av.label + ' · ' + av.sku, price: av.price, qty: aq, image: imgFor(ap, av) }); i.checked = false; });
+      unitR.forEach(x => { x.checked = false; });
       updateAddons();
     };
     $('#add-btn')?.addEventListener('click', add);
@@ -530,22 +535,25 @@
     const fmt = (n) => String(Math.round(n * 10) / 10).replace('.', document.documentElement.lang === 'nl' ? ',' : '.');
     f.addEventListener('submit', (e) => {
       e.preventDefault();
-      let a = num('l'), c = num('b'); const th = num('t'); const show = [];
+      let a = num('l'), c = num('b'), th = num('t'); const raw = th; const show = [];
       if (!a || !c) show.push('empty');
       else {
-        const cm = a <= 200 && c <= 200; if (cm) { a *= 10; c *= 10; show.push('cm'); }
+        const cm = a <= 200 && c <= 200; const thcm = !!th && th < 10; // a roof thickness under 10 can only be centimetres
+        if (cm) { a *= 10; c *= 10; if (thcm) th *= 10; show.push('cm'); }
         const L = Math.max(a, c), B = Math.min(a, c); let out;
         if (mode() === 'roof') out = L >= 1080 && B >= 640 ? 'roof-large' : B >= 640 ? 'roof-small' : 'roof-none';
         else if (L >= 970 && L <= 980 && B >= 530 && B <= 535) out = 'hole-large';
         else if (L >= 530 && L <= 535 && B >= 530) out = 'hole-small';
         else out = L <= 980 && B <= 535 ? 'enlarge' : 'hole-big';
-        const n = { L, B, sl: 530 - L, sb: 530 - B, ll: 970 - L, lb: 530 - B };
+        const n = { L, B, sl: 530 - L, sb: 530 - B, ll: 970 - L, lb: 530 - B, R: raw || 0, T: thcm ? raw * 10 : raw || 0 };
         Object.keys(n).forEach(k => $$('[data-n=' + k + ']', res).forEach(s => { s.textContent = fmt(Math.max(0, n[k])); }));
+        $$('[data-fit-thcm]', res).forEach(s => { s.hidden = !(cm && thcm); });
         $$('[data-fit-small]', res).forEach(s => { s.hidden = L > 535; });
         show.push(out); if (out !== 'roof-none' && out !== 'hole-big') show.push(!th ? 't-none' : th < 30 ? 't-thin' : th > 70 ? 't-thick' : 't-ok');
+        if (!cm && raw >= 3 && raw < 10 && show.includes('t-thin')) show.push('t-cm');
         const q = '?soort=' + mode() + '&maten=' + encodeURIComponent(fmt(L) + ' x ' + fmt(B) + ' x ' + (th ? fmt(th) : '?'));
         $$('[data-fit-link]', res).forEach(x => { x.href = PAGES + 'contact.html' + q; });
-        try { window.umami && umami.track('meethulp', { uitkomst: out, dikte: show[show.length - 1], plek: f.dataset.place }); } catch (x) {}
+        try { window.umami && umami.track('meethulp', { uitkomst: out, dikte: show.find(x => x.startsWith('t-')) || '', plek: f.dataset.place }); } catch (x) {}
       }
       $$('.fit-out', res).forEach(o => { o.hidden = !show.includes(o.dataset.fit); });
     });

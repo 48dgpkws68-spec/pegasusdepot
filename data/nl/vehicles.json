@@ -101,12 +101,12 @@
    "name": "Bussen & touringcars",
    "nav": "Bussen",
    "eyebrow": "Openbaar vervoer",
-   "headline": "Gekeurde dakluiken. Bewezen dakventilatoren.",
-   "intro": "Stadsbussen, touringcars en minibussen hebben ventilatie nodig die voldoet aan strenge eisen voor luchtverplaatsing, geluid en veiligheid. Onze ECE 43R-dakluiken met nooduitgang conform EC 2001/85 en onze EMC-gekeurde 24V-ventilators worden gemonteerd door busbouwers en wagenparkwerkplaatsen in heel Europa.",
+   "headline": "Glazen dakluiken en 24V-dakventilatoren.",
+   "intro": "Stadsbussen, touringcars en minibussen hebben ventilatie nodig die voldoet aan strenge eisen voor luchtverplaatsing, geluid en veiligheid. Wij leveren glazen dakluiken met veiligheidsglas volgens ECE 43R en 24V-dakventilatoren, voor nieuwbouw en om oude te vervangen.",
    "pains": [
     {
-     "title": "Nooduitgang conform de regels",
-     "text": "Dakluiken van 970 x 530 mm volgens EC 2001/85, met noodhamer, handbediend of elektrisch."
+     "title": "Groot luik met noodhamer",
+     "text": "Dakluiken van 970 x 530 mm, handbediend of elektrisch, met noodhamer. Het productblad noemt ze een nooduitgang volgens een richtlijn die inmiddels is ingetrokken. Controleer dus welke regels voor jouw bus gelden."
     },
     {
      "title": "Passagierscomfort",
@@ -119,8 +119,8 @@
    ],
    "faq": [
     {
-     "q": "Zijn de dakluiken gehomologeerd?",
-     "a": "Ja. Het glas is goedgekeurd volgens ECE 43R, de elektrische luiken zijn EMC-gekeurd en de productbladen noemen de uitvoeringen van 970 x 530 mm een nooduitgang volgens EG 2001/85. Dat is een oudere richtlijn, dus controleer welke regels voor jouw voertuigtype gelden."
+     "q": "Zijn de dakluiken goedgekeurd voor bussen?",
+     "a": "Het glas is goedgekeurd volgens ECE 43R en de elektrische luiken zijn EMC-gekeurd. De productbladen noemen de uitvoeringen van 970 x 530 mm een nooduitgang volgens richtlijn 2001/85/EG. Die richtlijn is in 2014 ingetrokken, voor nieuwe bussen geldt nu VN-reglement 107. We hebben geen certificaat volgens dat reglement. Vraag je keuringsinstantie dus of het luik in jouw bus als nooduitgang telt."
     },
     {
      "q": "Werken de elektrische dakluiken op 12V?",
