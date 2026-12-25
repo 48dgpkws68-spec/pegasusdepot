@@ -108,7 +108,8 @@
      "q": "Hoe monteer ik hem?",
      "a": "Zaag een gat van 230 mm, bescherm de rand tegen corrosie, richt de pijl op de ring in de rijrichting en verlijm de ring met een MS-polymeerkit of schroef hem vast door de acht gaten in de rand. Monteer het binnenrooster of -ventiel voordat je de bedrading aansluit."
     }
-   ]
+   ],
+   "feed_title": "Le Mans dakventilator voor bestelbus, camper en paardentrailer, 850 m³/h, gat 230 mm"
   },
   {
    "id": "le-mans-ll",
@@ -157,7 +158,8 @@
      "q": "Kan ik het toerental regelen?",
      "a": "Ja: bestel de versie 02-4250 (12V) of 02-4350 (24V) met de geïntegreerde toerenregeling. De losse Speedcontrol 30-3004 is ontworpen voor de Le Mans met koolborstels en de Ronde dakventilator."
     }
-   ]
+   ],
+   "feed_title": "Le Mans LL borstelloze dakventilator voor bestelbus, bus en ambulance, gat 230 mm"
   },
   {
    "id": "rooftop-round",
@@ -202,7 +204,8 @@
      "q": "Le Mans of Ronde: welke moet ik kiezen?",
      "a": "Technisch identiek (850 m³/h, 80 W). De Le Mans heeft een lagere, meer aerodynamische kap; de Ronde past bij klassieke daken en krappe ruimtes. Beide gebruiken een opening van 230 mm."
     }
-   ]
+   ],
+   "feed_title": "Ronde dakventilator voor bestelbus, camper en aanhanger, 850 m³/h, gat 230 mm"
   },
   {
    "id": "winglet",
@@ -248,7 +251,8 @@
      "a": "Ja, een eenvoudige aan/uit-schakelaar of een van onze 3-standenschakelaars. De Winglet zuigt uitsluitend af, dus je gebruikt maar één stand."
     }
    ],
-   "meta": "Kleine elektrische afzuiger voor bestelwagens, camperkeukens, caravans, hondenboxen en toiletten: 65 m³/h door een gat van 80 mm bij maar 3 W, met rooster."
+   "meta": "Kleine elektrische afzuiger voor bestelwagens, camperkeukens, caravans, hondenboxen en toiletten: 65 m³/h door een gat van 80 mm bij maar 3 W, met rooster.",
+   "feed_title": "Winglet mini-dakventilator voor kleine bestelbus, camper en caravan, gat 80 mm"
   },
   {
    "id": "turbo-ii",
@@ -293,7 +297,8 @@
      "q": "Ventileert hij ook bij stilstand?",
      "a": "Alleen als er wind staat. Voor gegarandeerde luchtverplaatsing bij stilstand kies je een elektrisch model zoals de Le Mans of Winglet, of combineer je de Turbo II met een vloerventilator voor natuurlijke convectie."
     }
-   ]
+   ],
+   "feed_title": "Turbo II windgedreven dakventilator voor bestelbus en trailer, zonder stroom, gat 128 mm"
   },
   {
    "id": "turbo-iii",
@@ -350,7 +355,8 @@
      "q": "Past hij onder mijn dakdrager?",
      "a": "Waarschijnlijk wel. De Turbo III is maar 59,5 mm hoog en heeft een gat van 80 mm nodig in een dak van 1 tot 17 mm dik."
     }
-   ]
+   ],
+   "feed_title": "Turbo III compacte windgedreven dakventilator voor bestelbus en camper, zonder stroom, gat 80 mm"
   },
   {
    "id": "exhaust-ventilator",
@@ -384,7 +390,8 @@
     "Geen stroom nodig",
     "Past onder dakdragers"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Venturi dakontluchter voor bestelbus en trailer, zonder stroom, 285 x 185 mm"
   },
   {
    "id": "v12-valve",
@@ -424,7 +431,8 @@
      "q": "Past hij op de Le Mans?",
      "a": "Ja. De V12 is ontworpen voor de opening van 230 mm van de Le Mans, Le Mans LL en Ronde dakventilator."
     }
-   ]
+   ],
+   "feed_title": "V12 afsluitbaar binnenrozet 290 mm voor dakventilator met gat van 230 mm"
   },
   {
    "id": "flower-power",
@@ -434,7 +442,7 @@
    "summary": "Een luxe afsluitbaar plafondrooster (Ø 280 mm) voor voertuigen met een plafond. Behoudt de maximale luchtverplaatsing, gaat met de hand open en dicht en is leverbaar met 21 witte + 9 blauwe LED's in 12V of 24V.",
    "description": [
     "Flower Power is ons design-binnenrozet: een afsluitbaar rooster van Ø 280 mm met een kenmerkend radiaal patroon dat er in een luxe paardenvrachtwagen net zo goed uitziet als in een camper. Het behoudt de volledige luchtverplaatsing van je dakventilator en laat je hem toch helemaal afsluiten.",
-    "Kies de standaardversie in wit, lichtgrijs of lichtgrijs met donkergrijs accent, of de LED-versie met 21 witte en 9 blauwe LED's voor sfeer- en nachtverlichting, in 12V of 24V.",
+    "Kies de standaardversie in wit of lichtgrijs, of de LED-versie met 21 witte en 9 blauwe LED's voor sfeer- en nachtverlichting, in 12V of 24V.",
     "Ontworpen voor voertuigen met een hemel of plafond. Geen plafond? Kies dan een standaardrooster."
    ],
    "features": [
@@ -442,21 +450,22 @@
     "Behoudt maximale luchtverplaatsing in geopende stand",
     "Optioneel LED: 21 witte + 9 blauwe LED's, 12V of 24V",
     "Hoogwaardig ABS, modern design",
-    "Wit, lichtgrijs of tweekleurig grijs"
+    "Wit of lichtgrijs"
    ],
    "specs": {
     "Totale diameter": "Ø 280 mm",
     "Bediening": "Handmatig open/dicht",
     "LED-versie": "21 witte / 9 blauwe LED's, 12V of 24V",
     "Materiaal": "ABS",
-    "Kleuren": "Wit, lichtgrijs, lichtgrijs / donkergrijs",
+    "Kleuren": "Wit, lichtgrijs",
     "Geschikt voor": "Le Mans, Le Mans LL, Ronde dakventilator"
    },
    "badges": [
     "Designventiel",
     "LED-optie"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Flower Power afsluitbaar binnenrozet 280 mm voor dakventilator"
   },
   {
    "id": "rotating-valve-300",
@@ -487,7 +496,8 @@
    "badges": [
     "Verlichtingsoptie"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Draaibaar afsluitbaar binnenrozet 300 mm voor dakventilator"
   },
   {
    "id": "grill-small",
@@ -513,7 +523,8 @@
    "badges": [
     "Voor 02-1030"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "ABS-ventilatierooster honingraat 140 mm voor interieur van bestelbus en trailer"
   },
   {
    "id": "grill-large",
@@ -542,7 +553,8 @@
     "Voor Le Mans"
    ],
    "faq": [],
-   "meta": "ABS-honingraatrooster Ø 270 mm voor de binnenkant van de Le Mans 02-2200 en Ronde dakventilator 02-0200. Vast, voor vrije luchtstroom en vingerbescherming."
+   "meta": "ABS-honingraatrooster Ø 270 mm voor de binnenkant van de Le Mans 02-2200 en Ronde dakventilator 02-0200. Vast, voor vrije luchtstroom en vingerbescherming.",
+   "feed_title": "ABS-ventilatierooster honingraat 270 mm voor Le Mans en ronde dakventilator"
   },
   {
    "id": "speedcontrol",
@@ -582,7 +594,8 @@
      "a": "Ja. De schakelaar kiest blazen / uit / zuigen, de Speedcontrol bepaalt het toerental. Hoe langzamer de ventilator draait, hoe stiller hij is en hoe minder lucht hij verplaatst."
     }
    ],
-   "meta_title": "Speedcontrol 30-3004 toerenregelaar 12/24V"
+   "meta_title": "Speedcontrol 30-3004 toerenregelaar 12/24V",
+   "feed_title": "Toerenregelaar 30-3004 voor 12V- en 24V-dakventilator, 25 A, waterdicht"
   },
   {
    "id": "switch-round",
@@ -612,7 +625,8 @@
    "badges": [
     "3 standen"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Wipschakelaar rond 89-4002 met 3 standen voor dakventilator, aan-uit-aan"
   },
   {
    "id": "switch-square",
@@ -642,7 +656,8 @@
    "badges": [
     "3 standen"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Wipschakelaar vierkant 89-4005 met 3 standen voor dakventilator, aan-uit-aan"
   },
   {
    "id": "switch-fan",
@@ -674,7 +689,8 @@
     "Verlicht",
     "3 standen"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Verlichte ventilatorschakelaar 89-4008 voor dakventilator, aan-uit-aan, 12V en 24V"
   },
   {
    "id": "control-unit",
@@ -717,7 +733,8 @@
      "q": "Mijn voertuig is 12V. Kan ik hem gebruiken?",
      "a": "Ja, met een 12V-naar-24V-omvormer (op aanvraag leverbaar, één per bedieningsunit)."
     }
-   ]
+   ],
+   "feed_title": "Bedieningsunit 30-6000 voor 1 of 2 elektrische dakluiken, 24V"
   },
   {
    "id": "floor-ventilator-129",
@@ -746,7 +763,8 @@
     "Bestseller",
     "PC/ABS"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Vloerventilator 129 mm voor bestelbus, paardentrailer en aanhanger, zwart PC/ABS"
   },
   {
    "id": "floor-ventilator-80",
@@ -776,7 +794,8 @@
     "Nieuw",
     "Compact"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Vloerventilator 80 mm voor kleine bestelbus en hondenbox, zwart PC/ABS"
   }
  ]
 }

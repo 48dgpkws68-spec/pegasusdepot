@@ -8,7 +8,6 @@
     "phone": "",
     "address": "Kazemat 7, 3905 NR Veenendaal, the Netherlands",
     "currency": "EUR",
-    "vat_note": "All prices include 21% VAT. Ex-VAT pricing available for business accounts at checkout.",
     "free_shipping_from": null,
     "ships_in": "Ships within 24h from our Dutch warehouse",
     "shipping": {
@@ -66,6 +65,8 @@
             "Estonia",
             "Latvia",
             "Lithuania",
+            "Malta",
+            "Cyprus",
             "Other EU"
           ],
           "price": 34.5,
@@ -73,11 +74,17 @@
         },
         {
           "id": "noneu",
-          "label": "UK, Switzerland, Norway",
+          "label": "Outside the EU",
           "countries": [
             "United Kingdom",
             "Switzerland",
-            "Norway"
+            "Norway",
+            "Iceland",
+            "United States",
+            "Canada",
+            "Australia",
+            "New Zealand",
+            "Another country"
           ],
           "price": null,
           "free_from": null
@@ -197,7 +204,6 @@
             "Colour": "White"
           },
           "price": 127.05,
-          "compare_at": 185,
           "price_ex": 105.0,
           "gtin": "6156727161167"
         },
@@ -209,7 +215,6 @@
             "Colour": "Black"
           },
           "price": 127.05,
-          "compare_at": 185,
           "price_ex": 105.0,
           "gtin": "6156727211237"
         },
@@ -221,7 +226,6 @@
             "Colour": "White"
           },
           "price": 127.05,
-          "compare_at": 185,
           "price_ex": 105.0,
           "gtin": "6156727212272"
         },
@@ -233,7 +237,6 @@
             "Colour": "Black"
           },
           "price": 127.05,
-          "compare_at": 185,
           "price_ex": 105.0,
           "gtin": "6156727234250"
         },
@@ -245,9 +248,11 @@
             "Colour": "White"
           },
           "price": 66.55,
-          "compare_at": 115,
           "price_ex": 55.0,
-          "gtin": "6156727419480"
+          "gtin": "6156727419480",
+          "feed_title": "Le Mans Roof Vent Cover without Motor, Passive, 230 mm Cut-Out, White",
+          "feed_title_nl": "Le Mans dakkap zonder motor, passieve ventilatie, gat 230 mm, wit",
+          "motorless": true
         }
       ],
       "images": [
@@ -315,7 +320,9 @@
         "Black": 1,
         "White": 0
       },
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-le-mans-dakventilator-850-m-h-zuigen-en-blazen-laag-profiel-emc-gekeurd-12v-wit/9300000401948662/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-le-mans-dakventilator-850-m-h-zuigen-en-blazen-laag-profiel-emc-gekeurd-12v-wit/9300000401948662/",
+      "feed_title": "Le Mans Roof Fan for Van, Camper and Horsebox, 850 m³/h, 230 mm Cut-Out",
+      "weight_kg": 1.3
     },
     {
       "id": "le-mans-ll",
@@ -365,7 +372,6 @@
             "Speed control": "Without"
           },
           "price": 187.55,
-          "compare_at": 299,
           "price_ex": 155.0,
           "gtin": "6156726554519"
         },
@@ -377,7 +383,6 @@
             "Speed control": "Integrated"
           },
           "price": 199.65,
-          "compare_at": 345,
           "price_ex": 165.0,
           "gtin": "6156726846805"
         },
@@ -389,7 +394,6 @@
             "Speed control": "Without"
           },
           "price": 187.55,
-          "compare_at": 299,
           "price_ex": 155.0,
           "gtin": "6156726881813"
         },
@@ -401,7 +405,6 @@
             "Speed control": "Integrated"
           },
           "price": 199.65,
-          "compare_at": 345,
           "price_ex": 165.0,
           "gtin": "6156727114187"
         }
@@ -435,7 +438,8 @@
         "flower-power",
         "floor-ventilator-129"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-le-mans-ll-borstelloze-dakventilator-zuinig-34-w-lange-levensduur-emc-gekeurd-12v/9300000401948656/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-le-mans-ll-borstelloze-dakventilator-zuinig-34-w-lange-levensduur-emc-gekeurd-12v/9300000401948656/",
+      "feed_title": "Le Mans LL Brushless Roof Fan for Van, Bus and Ambulance, 230 mm Cut-Out"
     },
     {
       "id": "rooftop-round",
@@ -485,7 +489,6 @@
             "Colour": "White"
           },
           "price": 127.05,
-          "compare_at": 159,
           "price_ex": 105.0,
           "gtin": "6156728314340"
         },
@@ -497,7 +500,6 @@
             "Colour": "Black"
           },
           "price": 127.05,
-          "compare_at": 159,
           "price_ex": 105.0,
           "gtin": "6156728370353"
         },
@@ -509,7 +511,6 @@
             "Colour": "White"
           },
           "price": 127.05,
-          "compare_at": 159,
           "price_ex": 105.0,
           "gtin": "6156728628645"
         },
@@ -521,7 +522,6 @@
             "Colour": "Black"
           },
           "price": 127.05,
-          "compare_at": 159,
           "price_ex": 105.0,
           "gtin": "6156728740774"
         },
@@ -533,13 +533,16 @@
             "Colour": "White"
           },
           "price": 72.6,
-          "compare_at": 99,
           "price_ex": 60.0,
-          "gtin": "6156728811894"
+          "gtin": "6156728811894",
+          "feed_title": "Round Roof Vent Cover without Motor, Passive, 230 mm Cut-Out, White",
+          "feed_title_nl": "Ronde dakkap zonder motor, passieve ventilatie, gat 230 mm, wit",
+          "motorless": true
         }
       ],
       "images": [
-        "assets/products/02-0200-foto.webp"
+        "assets/products/02-0200-foto.webp",
+        "assets/products/pd-round-black.jpg"
       ],
       "drawing": "assets/products/02-0200-tekening.webp",
       "applications": [
@@ -572,7 +575,13 @@
         "floor-ventilator-129",
         "seal-foam"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-ronde-dakventilator-850-m-h-zuigen-en-blazen-klassiek-model-emc-gekeurd-12v-wit/9300000401948653/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-ronde-dakventilator-850-m-h-zuigen-en-blazen-klassiek-model-emc-gekeurd-12v-wit/9300000401948653/",
+      "image_by_option": {
+        "White": 0,
+        "Black": 1
+      },
+      "feed_title": "Round Roof Fan for Van, Camper and Trailer, 850 m³/h, 230 mm Cut-Out",
+      "weight_kg": 1.5
     },
     {
       "id": "winglet",
@@ -622,7 +631,6 @@
             "Colour": "White"
           },
           "price": 102.85,
-          "compare_at": 179,
           "price_ex": 85.0,
           "gtin": "6156732931991"
         },
@@ -634,7 +642,6 @@
             "Colour": "Black"
           },
           "price": 102.85,
-          "compare_at": 179,
           "price_ex": 85.0,
           "gtin": "6156732933940"
         },
@@ -646,9 +653,11 @@
             "Colour": "White"
           },
           "price": 89,
-          "compare_at": 99,
           "price_ex": 73.55,
-          "gtin": "6156733226201"
+          "gtin": "6156733226201",
+          "feed_title": "Winglet Mini Roof Vent without Motor, Passive, 80 mm Cut-Out, White",
+          "feed_title_nl": "Winglet mini-dakventiel zonder motor, passieve ventilatie, gat 80 mm, wit",
+          "motorless": true
         },
         {
           "sku": "02-5600",
@@ -658,16 +667,19 @@
             "Colour": "Black"
           },
           "price": 89,
-          "compare_at": 99,
           "price_ex": 73.55,
-          "gtin": "6156733262223"
+          "gtin": "6156733262223",
+          "feed_title": "Winglet Mini Roof Vent without Motor, Passive, 80 mm Cut-Out, Black",
+          "feed_title_nl": "Winglet mini-dakventiel zonder motor, passieve ventilatie, gat 80 mm, zwart",
+          "motorless": true
         }
       ],
       "images": [
         "assets/products/bovenaanzicht-scaled.webp",
         "assets/products/uitgeklapt-scaled.webp",
         "assets/media/vooraanzicht-scaled.jpg",
-        "assets/media/ingeklapt-scaled.jpg"
+        "assets/media/ingeklapt-scaled.jpg",
+        "assets/products/pd-winglet-black.jpg"
       ],
       "drawing": null,
       "applications": [
@@ -691,7 +703,13 @@
         "switch-rocker",
         "floor-ventilator-80"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-winglet-mini-dakventilator-fluisterstil-voor-gat-van-80-mm-12v-wit/9300000401948685/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-winglet-mini-dakventilator-fluisterstil-voor-gat-van-80-mm-12v-wit/9300000401948685/",
+      "image_by_option": {
+        "White": 0,
+        "Black": 4
+      },
+      "feed_title": "Winglet Mini Roof Fan for Small Van, Camper and Caravan, 80 mm Cut-Out",
+      "weight_kg": 0.5
     },
     {
       "id": "turbo-ii",
@@ -740,7 +758,6 @@
             "Colour": "Black"
           },
           "price": 108.9,
-          "compare_at": 139,
           "price_ex": 90.0,
           "gtin": "6156731250260"
         },
@@ -751,14 +768,14 @@
             "Colour": "White"
           },
           "price": 108.9,
-          "compare_at": 139,
           "price_ex": 90.0,
           "gtin": "6156731620643"
         }
       ],
       "images": [
         "assets/products/02-7100-foto2-scaled.webp",
-        "assets/products/02-7100-foto1-scaled.webp"
+        "assets/products/02-7100-foto1-scaled.webp",
+        "assets/products/pd-turbo-ii-white.jpg"
       ],
       "drawing": "assets/products/02-7100-tekening-scaled.webp",
       "applications": [
@@ -781,9 +798,12 @@
         "floor-ventilator-129"
       ],
       "image_by_option": {
-        "Black": 0
+        "Black": 0,
+        "White": 2
       },
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-turbo-ii-windgedreven-dakventilator-245-m-h-zonder-stroom-incl-binnenrooster-en-schuif-wit/9300000401948659/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-turbo-ii-windgedreven-dakventilator-245-m-h-zonder-stroom-incl-binnenrooster-en-schuif-wit/9300000401948659/",
+      "feed_title": "Turbo II Wind-Driven Roof Vent for Van and Trailer, No Power Needed, 128 mm Cut-Out",
+      "weight_kg": 1.2
     },
     {
       "id": "turbo-iii",
@@ -832,7 +852,6 @@
             "Colour": "White"
           },
           "price": 96.8,
-          "compare_at": 135,
           "price_ex": 80.0,
           "gtin": "6156731755765"
         },
@@ -843,7 +862,6 @@
             "Colour": "Black"
           },
           "price": 96.8,
-          "compare_at": 135,
           "price_ex": 80.0,
           "gtin": "6156731914940"
         }
@@ -851,7 +869,8 @@
       "images": [
         "assets/products/TURBO-III-1-1-scaled.webp",
         "assets/media/TURBO-III-2-scaled.webp",
-        "assets/media/TURBO-III-3-scaled.jpg"
+        "assets/media/TURBO-III-3-scaled.jpg",
+        "assets/products/pd-turbo-iii-white.jpg"
       ],
       "drawing": null,
       "applications": [
@@ -886,7 +905,13 @@
       "addons": [
         "floor-ventilator-80"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-turbo-iii-compacte-windgedreven-dakventilator-zonder-stroom-gat-van-80-mm-wit/9300000401948687/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-turbo-iii-compacte-windgedreven-dakventilator-zonder-stroom-gat-van-80-mm-wit/9300000401948687/",
+      "image_by_option": {
+        "White": 3,
+        "Black": 0
+      },
+      "feed_title": "Turbo III Compact Wind-Driven Roof Vent for Van and Camper, No Power Needed, 80 mm Cut-Out",
+      "weight_kg": 0.55
     },
     {
       "id": "exhaust-ventilator",
@@ -929,7 +954,6 @@
             "Colour": "White"
           },
           "price": 66.55,
-          "compare_at": null,
           "price_ex": 55.0,
           "gtin": "6156724969919"
         },
@@ -940,7 +964,6 @@
             "Colour": "Black"
           },
           "price": 66.55,
-          "compare_at": null,
           "price_ex": 55.0,
           "gtin": "6156725077033"
         }
@@ -964,7 +987,13 @@
         "grill-small",
         "floor-ventilator-129"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-afzuigventilator-venturi-voor-bestelwagen-en-aanhanger-stroomloos-past-onder-dakdragers-wit/9300000401948624/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-afzuigventilator-venturi-voor-bestelwagen-en-aanhanger-stroomloos-past-onder-dakdragers-wit/9300000401948624/",
+      "image_by_option": {
+        "White": 0,
+        "Black": 1
+      },
+      "feed_title": "Venturi Roof Exhaust Vent for Van and Trailer, No Power Needed, 285 x 185 mm",
+      "weight_kg": 0.5
     },
     {
       "id": "v12-valve",
@@ -1009,7 +1038,6 @@
             "Colour": "White"
           },
           "price": 42.35,
-          "compare_at": 69.95,
           "price_ex": 35.0,
           "gtin": "6156732250290"
         },
@@ -1021,7 +1049,6 @@
             "Colour": "Grey"
           },
           "price": 42.35,
-          "compare_at": 69.95,
           "price_ex": 35.0,
           "gtin": "6156732652698"
         },
@@ -1033,7 +1060,6 @@
             "Colour": "Dark grey"
           },
           "price": 42.35,
-          "compare_at": 69.95,
           "price_ex": 35.0,
           "gtin": "6156732681636"
         },
@@ -1045,9 +1071,9 @@
             "Colour": "White"
           },
           "price": 48.4,
-          "compare_at": 159,
           "price_ex": 40.0,
-          "gtin": "6156732910903"
+          "gtin": "6156732910903",
+          "weight_kg": 0.6
         },
         {
           "sku": "35-2510",
@@ -1057,9 +1083,9 @@
             "Colour": "Grey"
           },
           "price": 48.4,
-          "compare_at": 159,
           "price_ex": 40.0,
-          "gtin": "6156732918909"
+          "gtin": "6156732918909",
+          "weight_kg": 0.6
         },
         {
           "sku": "35-2540",
@@ -1069,15 +1095,16 @@
             "Colour": "Dark grey"
           },
           "price": 48.4,
-          "compare_at": 159,
           "price_ex": 40.0,
-          "gtin": "6156732927970"
+          "gtin": "6156732927970",
+          "weight_kg": 0.6
         }
       ],
       "images": [
         "assets/products/35-2400-foto-scaled.webp",
         "assets/products/35-2440-foto.webp",
-        "assets/media/PMH10.jpg"
+        "assets/media/PMH10.jpg",
+        "assets/products/pd-v12-grey.jpg"
       ],
       "drawing": "assets/products/35-2400-tekening-scaled.webp",
       "applications": [
@@ -1103,16 +1130,18 @@
         "switch-square"
       ],
       "image_by_option": {
-        "Dark grey": 1,
         "White": 0,
-        "Grey": 0
+        "Grey": 3,
+        "Dark grey": 1
       },
       "fits": [
         "le-mans",
         "le-mans-ll",
         "rooftop-round"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-v12-binnenrozet-o-290-mm-afsluitbaar-plafondventiel-voor-le-mans-en-ronde-dakventilator-handbediend-wit/9300000401948664/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-v12-binnenrozet-o-290-mm-afsluitbaar-plafondventiel-voor-le-mans-en-ronde-dakventilator-handbediend-wit/9300000401948664/",
+      "feed_title": "V12 Closable Interior Ceiling Vent 290 mm for 230 mm Roof Fan Opening",
+      "weight_kg": 0.5
     },
     {
       "id": "flower-power",
@@ -1127,7 +1156,7 @@
       "summary": "A luxurious closable ceiling grille (Ø 280 mm) for vehicles with a ceiling. Maintains maximum airflow, opens and closes by hand, and is available with 21 white + 9 blue LEDs in 12V or 24V.",
       "description": [
         "Flower Power is our design interior valve: a Ø 280 mm closable grille with a distinctive radial pattern that looks as good in a luxury horsebox as in a camper. It keeps the full airflow of your roof ventilator while letting you shut it off completely.",
-        "Choose the plain version in white, light grey or light grey with dark grey accent, or the LED version with 21 white and 9 blue LEDs for courtesy and night lighting, in 12V or 24V.",
+        "Choose the plain version in white or light grey, or the LED version with 21 white and 9 blue LEDs for courtesy and night lighting, in 12V or 24V.",
         "Designed for vehicles with a canopy or ceiling. No ceiling? Choose a standard grille instead."
       ],
       "features": [
@@ -1135,14 +1164,14 @@
         "Maintains maximum airflow when open",
         "Optional LED: 21 white + 9 blue LEDs, 12V or 24V",
         "High-quality ABS, modern design",
-        "White, light grey or two-tone grey"
+        "White or light grey"
       ],
       "specs": {
         "Overall diameter": "Ø 280 mm",
         "Operation": "Manual open/close",
         "LED version": "21 white / 9 blue LEDs, 12V or 24V",
         "Material": "ABS",
-        "Colours": "White, Light grey, Light grey / Dark grey",
+        "Colours": "White, Light grey",
         "Compatible with": "Le Mans, Le Mans LL, Round rooftop ventilators"
       },
       "variants": [
@@ -1154,7 +1183,6 @@
             "Colour": "White"
           },
           "price": 42.35,
-          "compare_at": 69.95,
           "price_ex": 35.0,
           "gtin": "6156725716765"
         },
@@ -1166,7 +1194,6 @@
             "Colour": "Light grey"
           },
           "price": 42.35,
-          "compare_at": 69.95,
           "price_ex": 35.0,
           "gtin": "6156725814805"
         },
@@ -1178,7 +1205,6 @@
             "Colour": "White"
           },
           "price": 84.7,
-          "compare_at": 129,
           "price_ex": 70.0,
           "gtin": "6156725911931"
         },
@@ -1190,7 +1216,6 @@
             "Colour": "White"
           },
           "price": 84.7,
-          "compare_at": 129,
           "price_ex": 70.0,
           "gtin": "6156726061093"
         },
@@ -1202,7 +1227,6 @@
             "Colour": "Light grey"
           },
           "price": 84.7,
-          "compare_at": 129,
           "price_ex": 70.0,
           "gtin": "6156726094084"
         },
@@ -1214,13 +1238,14 @@
             "Colour": "Light grey"
           },
           "price": 84.7,
-          "compare_at": 129,
           "price_ex": 70.0,
           "gtin": "6156726115161"
         }
       ],
       "images": [
-        "assets/products/35-2820-foto-1-scaled.webp",
+        "assets/products/pd-flower-power-white.jpg",
+        "assets/products/pd-flower-power-light-grey.jpg",
+        "assets/products/pd-flower-power-led-white.jpg",
         "assets/products/35-2910-foto-scaled.webp"
       ],
       "drawing": "assets/products/35-2820-tekening-scaled.webp",
@@ -1237,16 +1262,20 @@
       ],
       "faq": [],
       "image_by_option": {
-        "No LED": 0,
-        "LED 12V": 1,
-        "LED 24V": 1
+        "No LED|White": 0,
+        "No LED|Light grey": 1,
+        "LED 12V|White": 2,
+        "LED 24V|White": 2,
+        "LED 12V|Light grey": 3,
+        "LED 24V|Light grey": 3
       },
       "fits": [
         "le-mans",
         "le-mans-ll",
         "rooftop-round"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-flower-power-binnenrozet-o-280-mm-afsluitbaar-plafondventiel-voor-le-mans-en-ronde-dakventilator-wit/9300000401948642/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-flower-power-binnenrozet-o-280-mm-afsluitbaar-plafondventiel-voor-le-mans-en-ronde-dakventilator-wit/9300000401948642/",
+      "feed_title": "Flower Power Closable Interior Ceiling Vent 280 mm for Roof Fan"
     },
     {
       "id": "rotating-valve-300",
@@ -1287,7 +1316,6 @@
             "Light": "No"
           },
           "price": 42.35,
-          "compare_at": 54.95,
           "price_ex": 35.0,
           "gtin": "6156728913987"
         },
@@ -1299,7 +1327,6 @@
             "Light": "No"
           },
           "price": 42.35,
-          "compare_at": 54.95,
           "price_ex": 35.0,
           "gtin": "6156729333319"
         },
@@ -1311,7 +1338,6 @@
             "Light": "No"
           },
           "price": 42.35,
-          "compare_at": 54.95,
           "price_ex": 35.0,
           "gtin": "6156729585541"
         },
@@ -1323,9 +1349,9 @@
             "Light": "12/24V light"
           },
           "price": 72.6,
-          "compare_at": 99,
           "price_ex": 60.0,
-          "gtin": "6156729614685"
+          "gtin": "6156729614685",
+          "weight_kg": 0.7
         }
       ],
       "images": [
@@ -1345,15 +1371,17 @@
       ],
       "faq": [],
       "image_by_option": {
-        "No": 0,
-        "12/24V light": 1
+        "Black|No": 0,
+        "White|12/24V light": 1
       },
       "fits": [
         "le-mans",
         "le-mans-ll",
         "rooftop-round"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-draaiventiel-o-300-mm-afsluitbaar-plafondventiel-voor-dakventilator-optioneel-met-verlichting-wit/9300000401948665/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-draaiventiel-o-300-mm-afsluitbaar-plafondventiel-voor-dakventilator-optioneel-met-verlichting-wit/9300000401948665/",
+      "feed_title": "Rotating Closable Interior Ceiling Vent 300 mm for Roof Fan",
+      "weight_kg": 0.4
     },
     {
       "id": "grill-small",
@@ -1388,7 +1416,6 @@
             "Colour": "White"
           },
           "price": 18.15,
-          "compare_at": 24.95,
           "price_ex": 15.0,
           "gtin": "6156726412451"
         },
@@ -1399,7 +1426,6 @@
             "Colour": "Light grey"
           },
           "price": 18.15,
-          "compare_at": 24.95,
           "price_ex": 15.0,
           "gtin": "6156726475425"
         },
@@ -1410,13 +1436,13 @@
             "Colour": "Black"
           },
           "price": 18.15,
-          "compare_at": 24.95,
           "price_ex": 15.0,
           "gtin": "6156726528534"
         }
       ],
       "images": [
-        "assets/products/35-2610-foto.webp"
+        "assets/products/35-2610-foto.webp",
+        "assets/products/pd-grille-small-white.jpg"
       ],
       "drawing": null,
       "applications": [
@@ -1430,7 +1456,12 @@
       "fits": [
         "exhaust-ventilator"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-abs-binnenrooster-klein-o-140-mm-strakke-afwerking-voor-afzuigventilator-venturi-wit/9300000401948672/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-abs-binnenrooster-klein-o-140-mm-strakke-afwerking-voor-afzuigventilator-venturi-wit/9300000401948672/",
+      "image_by_option": {
+        "Light grey": 0,
+        "White": 1
+      },
+      "feed_title": "ABS Honeycomb Vent Grille 140 mm for Van and Trailer Interior"
     },
     {
       "id": "grill-large",
@@ -1467,7 +1498,6 @@
             "Colour": "White"
           },
           "price": 24.2,
-          "compare_at": 32.5,
           "price_ex": 20.0,
           "gtin": "6156726165104"
         },
@@ -1478,7 +1508,6 @@
             "Colour": "Light grey"
           },
           "price": 24.2,
-          "compare_at": 32.5,
           "price_ex": 20.0,
           "gtin": "6156726243215"
         },
@@ -1489,13 +1518,14 @@
             "Colour": "Black"
           },
           "price": 24.2,
-          "compare_at": 32.5,
           "price_ex": 20.0,
           "gtin": "6156726271263"
         }
       ],
       "images": [
-        "assets/products/35-2720-foto-scaled.webp"
+        "assets/products/35-2720-foto-scaled.webp",
+        "assets/products/pd-grille-large-white.jpg",
+        "assets/products/pd-grille-large-light-grey.jpg"
       ],
       "drawing": null,
       "applications": [
@@ -1513,7 +1543,13 @@
         "rooftop-round"
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-abs-binnenrooster-groot-o-270-mm-honingraat-rooster-voor-le-mans-en-ronde-dakventilator-wit/9300000401948636/",
-      "meta": "Ø 270 mm ABS honeycomb grille for the inside of the Le Mans 02-2200 and Round 02-0200 roof fans. Fixed for free airflow and a safe finger guard. 3 colours."
+      "meta": "Ø 270 mm ABS honeycomb grille for the inside of the Le Mans 02-2200 and Round 02-0200 roof fans. Fixed for free airflow and a safe finger guard. 3 colours.",
+      "image_by_option": {
+        "Black": 0,
+        "White": 1,
+        "Light grey": 2
+      },
+      "feed_title": "ABS Honeycomb Vent Grille 270 mm for Le Mans and Round Roof Fan"
     },
     {
       "id": "speedcontrol",
@@ -1554,7 +1590,6 @@
           "label": "Speedcontrol",
           "options": {},
           "price": 90.75,
-          "compare_at": 99,
           "price_ex": 75.0,
           "gtin": "6156730243263"
         }
@@ -1582,7 +1617,8 @@
         }
       ],
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-speedcontrol-toerenregelaar-12v-24v-voor-dakventilator-traploos-0-tot-100-waterdicht/9300000401948654/",
-      "meta_title": "Speedcontrol 30-3004 Fan Speed Controller"
+      "meta_title": "Speedcontrol 30-3004 Fan Speed Controller",
+      "feed_title": "Speed Controller 30-3004 for 12V and 24V Roof Fan, 25 A, Waterproof"
     },
     {
       "id": "switch-round",
@@ -1619,7 +1655,6 @@
           "label": "Round",
           "options": {},
           "price": 12.1,
-          "compare_at": 17.95,
           "price_ex": 10.0,
           "gtin": "6156730734778"
         }
@@ -1646,7 +1681,8 @@
         "rooftop-round",
         "v12-valve"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-3-standen-schakelaar-rond-12v-24v-inbouw-wipschakelaar-voor-dakventilator/9300000401948666/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-3-standen-schakelaar-rond-12v-24v-inbouw-wipschakelaar-voor-dakventilator/9300000401948666/",
+      "feed_title": "3-Way Rocker Switch Round 89-4002 for Roof Fan, On-Off-On"
     },
     {
       "id": "switch-square",
@@ -1683,7 +1719,6 @@
           "label": "Square",
           "options": {},
           "price": 12.1,
-          "compare_at": 14.95,
           "price_ex": 10.0,
           "gtin": "6156731036079"
         }
@@ -1709,7 +1744,8 @@
         "rooftop-round",
         "v12-valve"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-3-standen-schakelaar-vierkant-12v-24v-inbouw-wipschakelaar-voor-dakventilator/9300000401948669/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-3-standen-schakelaar-vierkant-12v-24v-inbouw-wipschakelaar-voor-dakventilator/9300000401948669/",
+      "feed_title": "3-Way Rocker Switch Square 89-4005 for Roof Fan, On-Off-On"
     },
     {
       "id": "switch-fan",
@@ -1748,7 +1784,6 @@
           "label": "Fan Switch",
           "options": {},
           "price": 14.52,
-          "compare_at": 24.95,
           "price_ex": 12.0,
           "gtin": "6156730611604"
         }
@@ -1774,7 +1809,8 @@
         "rooftop-round",
         "v12-valve"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-verlichte-ventilatorschakelaar-3-standen-12v-24v-met-symbolen-voor-dakventilator/9300000401948663/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-verlichte-ventilatorschakelaar-3-standen-12v-24v-met-symbolen-voor-dakventilator/9300000401948663/",
+      "feed_title": "Illuminated Fan Switch 89-4008 for Roof Fan, On-Off-On, 12V and 24V"
     },
     {
       "id": "control-unit",
@@ -1815,7 +1851,6 @@
           "label": "Control Unit 24V",
           "options": {},
           "price": 211.75,
-          "compare_at": 219,
           "price_ex": 175.0,
           "gtin": "6156724784789"
         }
@@ -1843,7 +1878,8 @@
         }
       ],
       "addons": [],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-bedieningsunit-24v-voor-elektrische-dakluiken-bedient-1-of-2-dakluiken-emc-gekeurd/9300000401948622/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-bedieningsunit-24v-voor-elektrische-dakluiken-bedient-1-of-2-dakluiken-emc-gekeurd/9300000401948622/",
+      "feed_title": "Control Unit 30-6000 for 1 or 2 Electric Roof Hatches, 24V"
     },
     {
       "id": "floor-ventilator-129",
@@ -1879,7 +1915,6 @@
           "label": "Ø 129 mm",
           "options": {},
           "price": 60.5,
-          "compare_at": 74.95,
           "price_ex": 50.0,
           "gtin": "6156725346337"
         }
@@ -1900,7 +1935,8 @@
         "exhaust-ventilator"
       ],
       "faq": [],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-vloerventilator-o-129-mm-zwart-luchtinlaat-voor-dakventilator-in-bestelwagen-trailer-en-camper/9300000401948629/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-vloerventilator-o-129-mm-zwart-luchtinlaat-voor-dakventilator-in-bestelwagen-trailer-en-camper/9300000401948629/",
+      "feed_title": "Floor Vent 129 mm for Van, Horsebox and Trailer, Black PC/ABS"
     },
     {
       "id": "floor-ventilator-80",
@@ -1937,7 +1973,6 @@
           "label": "Ø 80 mm",
           "options": {},
           "price": 54.45,
-          "compare_at": 67.5,
           "price_ex": 45.0,
           "gtin": "6156725587556"
         }
@@ -1956,7 +1991,9 @@
         "turbo-iii"
       ],
       "faq": [],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-vloerventilator-o-80-mm-zwart-compact-luchtinlaat-voor-camper-bestelwagen-en-hondenbus/9300000401948661/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-vloerventilator-o-80-mm-zwart-compact-luchtinlaat-voor-camper-bestelwagen-en-hondenbus/9300000401948661/",
+      "feed_title": "Floor Vent 80 mm for Small Van and Dog Box, Black PC/ABS",
+      "weight_kg": 0.4
     },
     {
       "id": "snowfilter",
@@ -1989,7 +2026,6 @@
           "label": "860 x 40 x 10 mm",
           "options": {},
           "price": 9.68,
-          "compare_at": 16.95,
           "price_ex": 8.0,
           "gtin": "6156729797760"
         }
@@ -2009,7 +2045,8 @@
         "rooftop-round"
       ],
       "faq": [],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-sneeuwfilter-voor-le-mans-en-ronde-dakventilator-houdt-sneeuw-regen-en-insecten-buiten/9300000401948645/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-sneeuwfilter-voor-le-mans-en-ronde-dakventilator-houdt-sneeuw-regen-en-insecten-buiten/9300000401948645/",
+      "feed_title": "Snow Filter 89-5011 for Le Mans and Round Roof Fan, 860 x 40 x 10 mm"
     },
     {
       "id": "roof-hatch-manual-small",
@@ -2053,7 +2090,6 @@
           "label": "Manual 530 x 530",
           "options": {},
           "price": 320.65,
-          "compare_at": 389,
           "price_ex": 265.0
         }
       ],
@@ -2074,7 +2110,9 @@
         "roof-hatch-electric-small",
         "lighting-round"
       ],
-      "faq": []
+      "faq": [],
+      "feed_title": "Glass Roof Hatch 530 x 530 mm Manual, Skylight for Camper, Van and Bus",
+      "weight_kg": 8.5
     },
     {
       "id": "roof-hatch-manual-large",
@@ -2120,7 +2158,6 @@
           "label": "Manual 970 x 530",
           "options": {},
           "price": 356.95,
-          "compare_at": 469,
           "price_ex": 295.0
         }
       ],
@@ -2139,7 +2176,9 @@
         "roof-hatch-electric-large",
         "control-unit"
       ],
-      "faq": []
+      "faq": [],
+      "feed_title": "Glass Roof Hatch 970 x 530 mm Manual, Emergency Exit for Bus, Coach and Van",
+      "weight_kg": 14
     },
     {
       "id": "roof-hatch-electric-small",
@@ -2152,7 +2191,7 @@
         "EMC approved",
         "ECE 43R"
       ],
-      "summary": "Electric 24V version of the 530 x 530 mm hatch. Dark tinted ECE 43R glass dome, EMC approved, homologated EC 2004/104, roof thickness 30 to 70 mm. Operate with the 30-6000 control unit (sold separately or in our kit).",
+      "summary": "Electric 24V version of the 530 x 530 mm hatch. Dark tinted ECE 43R glass dome, EMC approved, homologated EC 2004/104, roof thickness 30 to 70 mm. Operate with the 30-6000 control unit (sold separately).",
       "description": [
         "Elevate the experience with push-button operation. The electric small roof hatch opens front or rear at the touch of the 30-6000 control unit, shows its position on the display and closes automatically when you switch off the ignition.",
         "Dark tinted ECE 43R glass dome, EMC approved, homologated EC 2004/104, high-quality gaskets and a pre-drilled outer frame (640 x 640 mm). Suits roof thicknesses from 30 to 70 mm.",
@@ -2183,7 +2222,6 @@
           "label": "Electric 530 x 530",
           "options": {},
           "price": 623.15,
-          "compare_at": 1059,
           "price_ex": 515.0
         }
       ],
@@ -2205,7 +2243,8 @@
       "faq": [],
       "addons": [
         "control-unit"
-      ]
+      ],
+      "feed_title": "Glass Roof Hatch 530 x 530 mm Electric 24V for Bus, Coach and Horse Truck"
     },
     {
       "id": "roof-hatch-electric-large",
@@ -2218,7 +2257,7 @@
         "Emergency exit",
         "ECE 43R"
       ],
-      "summary": "Large electric 970 x 530 mm roof hatch: EC 2001/85 emergency exit, ECE 43R dark glass dome, EMC approved, EC 2004/104, 30 to 70 mm roof thickness, break-glass hammer included. Controlled by the 30-6000 unit (sold separately or in our kit).",
+      "summary": "Large electric 970 x 530 mm roof hatch: EC 2001/85 emergency exit, ECE 43R dark glass dome, EMC approved, EC 2004/104, 30 to 70 mm roof thickness, break-glass hammer included. Controlled by the 30-6000 unit (sold separately).",
       "description": [
         "Our flagship roof hatch redefines safety and comfort for buses, coaches and emergency vehicles. It combines an EC 2001/85 compliant emergency exit with electric operation: open front or rear from the 30-6000 control unit, read the position on the display, and let it close automatically when the ignition goes off.",
         "The standard dark tinted glass dome is homologated ECE 43R and reduces glare and heat. The hatch is EMC approved and homologated EC 2004/104, fits roof thicknesses from 30 to 70 mm, and comes with high-quality gaskets, a pre-drilled outer frame (1080 x 640 mm) and a break-glass hammer.",
@@ -2251,7 +2290,6 @@
           "label": "Electric 970 x 530",
           "options": {},
           "price": 659.45,
-          "compare_at": 1095,
           "price_ex": 545.0
         }
       ],
@@ -2273,7 +2311,8 @@
       "faq": [],
       "addons": [
         "control-unit"
-      ]
+      ],
+      "feed_title": "Glass Roof Hatch 970 x 530 mm Electric 24V, Emergency Exit for Bus and Coach"
     },
     {
       "id": "lighting-round",
@@ -2321,7 +2360,6 @@
             "Colour": "White"
           },
           "price": 48.4,
-          "compare_at": 69.95,
           "price_ex": 40.0,
           "gtin": "6156727575568"
         },
@@ -2332,7 +2370,6 @@
             "Colour": "Grey"
           },
           "price": 48.4,
-          "compare_at": 69.95,
           "price_ex": 40.0,
           "gtin": "6156727629667"
         }
@@ -2362,7 +2399,9 @@
         "Grey": 1,
         "White": 0
       },
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-led-plafonniere-rond-o-150-mm-12v-24v-wit-en-blauw-nachtlicht-waterdicht-ip67-wit/9300000401948680/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-led-plafonniere-rond-o-150-mm-12v-24v-wit-en-blauw-nachtlicht-waterdicht-ip67-wit/9300000401948680/",
+      "feed_title": "LED Dome Light Round 150 mm, 12V and 24V, IP67, for Van, Camper and Trailer",
+      "weight_kg": 0.15
     },
     {
       "id": "lighting-rectangle",
@@ -2411,7 +2450,6 @@
             "Colour": "Grey"
           },
           "price": 78.65,
-          "compare_at": 109,
           "price_ex": 65.0,
           "gtin": "6156727512501"
         },
@@ -2422,7 +2460,6 @@
             "Colour": "White"
           },
           "price": 78.65,
-          "compare_at": 109,
           "price_ex": 65.0,
           "gtin": "6156727548586"
         }
@@ -2453,7 +2490,9 @@
         "Grey": 0,
         "White": 1
       },
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-led-plafonniere-rechthoekig-350-x-140-mm-12v-24v-wit-en-blauw-nachtlicht-ip66-ik10-wit/9300000401948679/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-led-plafonniere-rechthoekig-350-x-140-mm-12v-24v-wit-en-blauw-nachtlicht-ip66-ik10-wit/9300000401948679/",
+      "feed_title": "LED Dome Light Rectangular 350 x 140 mm, 12V and 24V, for Van, Bus and Ambulance",
+      "weight_kg": 0.25
     },
     {
       "id": "axial-ventilator",
@@ -2487,8 +2526,7 @@
           "sku": "03-AXIAL",
           "label": "Configured on request",
           "options": {},
-          "price": null,
-          "compare_at": null
+          "price": null
         }
       ],
       "images": [
@@ -2539,8 +2577,7 @@
           "sku": "04-RADIAL",
           "label": "Configured on request",
           "options": {},
-          "price": null,
-          "compare_at": null
+          "price": null
         }
       ],
       "images": [
@@ -2593,8 +2630,7 @@
           "sku": "03-8000",
           "label": "Configured on request",
           "options": {},
-          "price": null,
-          "compare_at": null
+          "price": null
         }
       ],
       "images": [
@@ -2658,7 +2694,6 @@
             "Colour": "Black"
           },
           "price": 361.79,
-          "compare_at": null,
           "price_ex": 299,
           "gtin": "6156724449435"
         },
@@ -2669,7 +2704,6 @@
             "Colour": "White"
           },
           "price": 361.79,
-          "compare_at": null,
           "price_ex": 299,
           "gtin": "6156724728769"
         }
@@ -2692,7 +2726,12 @@
         "ceilingflow-frame",
         "air-purifier-small"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-ceilingflow-plafondventilator-595-x-595-mm-voor-systeemplafonds-plug-and-play-met-afstandsbediening-wit/9300000401948628/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-ceilingflow-plafondventilator-595-x-595-mm-voor-systeemplafonds-plug-and-play-met-afstandsbediening-wit/9300000401948628/",
+      "image_by_option": {
+        "White": 0
+      },
+      "feed_title": "Ceilingflow Ceiling Fan 600 x 600 mm for Suspended Ceiling, with Remote Control",
+      "weight_kg": 5.5
     },
     {
       "id": "ceilingflow-frame",
@@ -2724,7 +2763,6 @@
             "Colour": "White"
           },
           "price": 49,
-          "compare_at": null,
           "price_ex": 40.5,
           "gtin": "6156724115149"
         },
@@ -2735,13 +2773,13 @@
             "Colour": "Black"
           },
           "price": 49,
-          "compare_at": null,
           "price_ex": 40.5,
           "gtin": "6156724416406"
         }
       ],
       "images": [
-        "assets/products/plafondventilator-0-scaled.webp"
+        "assets/products/pd-ceilingflow-frame-black.jpg",
+        "assets/products/pd-ceilingflow-frame-black-top.jpg"
       ],
       "drawing": null,
       "applications": [],
@@ -2749,7 +2787,11 @@
         "ceilingflow"
       ],
       "faq": [],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-montageframe-voor-ceilingflow-plafondventilator-alleen-frame-ventilator-niet-inbegrepen-wit/9300000401948626/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-montageframe-voor-ceilingflow-plafondventilator-alleen-frame-ventilator-niet-inbegrepen-wit/9300000401948626/",
+      "feed_title": "Ceilingflow Mounting Frame for Solid Ceiling, Fan Not Included",
+      "image_by_option": {
+        "Black": 0
+      }
     },
     {
       "id": "air-purifier-small",
@@ -2792,7 +2834,6 @@
           "label": "Small",
           "options": {},
           "price": 132,
-          "compare_at": null,
           "price_ex": 109.09,
           "gtin": "6156723442444"
         }
@@ -2807,7 +2848,9 @@
         "air-purifier-large"
       ],
       "faq": [],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-hepa-luchtreiniger-klein-h13-met-actieve-kool-fluisterstil-27-db-voor-8-tot-15-m/9300000401948627/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-hepa-luchtreiniger-klein-h13-met-actieve-kool-fluisterstil-27-db-voor-8-tot-15-m/9300000401948627/",
+      "feed_title": "HEPA H13 Air Purifier for Rooms of 8 to 15 m², 125 m³/h, Dark Grey",
+      "weight_kg": 1.8
     },
     {
       "id": "air-purifier-large",
@@ -2851,7 +2894,6 @@
           "label": "Large",
           "options": {},
           "price": 359,
-          "compare_at": null,
           "price_ex": 296.69,
           "gtin": "6156723355300"
         }
@@ -2866,7 +2908,9 @@
         "air-purifier-small"
       ],
       "faq": [],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-hepa-luchtreiniger-groot-h13-met-actieve-kool-en-anionen-cadr-600-m-h-voor-42-tot-74-m/9300000401948631/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-hepa-luchtreiniger-groot-h13-met-actieve-kool-en-anionen-cadr-600-m-h-voor-42-tot-74-m/9300000401948631/",
+      "feed_title": "HEPA H13 Air Purifier for Rooms of 42 to 74 m², 600 m³/h, Dark Grey",
+      "weight_kg": 10.5
     },
     {
       "id": "switch-rocker",
@@ -2921,7 +2965,8 @@
       "fits": [
         "winglet"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-aan-uit-wipschakelaar-voor-winglet-mini-dakventilator-klikmontage/9300000401948693/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-aan-uit-wipschakelaar-voor-winglet-mini-dakventilator-klikmontage/9300000401948693/",
+      "feed_title": "On/Off Rocker Switch for Winglet Roof Fan, Snap-In, Black"
     },
     {
       "id": "seal-foam",
@@ -2980,7 +3025,8 @@
         "le-mans",
         "rooftop-round"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-super-seal-opvulschuim-voor-dakventilator-afdichtstrip-voor-oneffen-daken/9300000401948690/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-super-seal-opvulschuim-voor-dakventilator-afdichtstrip-voor-oneffen-daken/9300000401948690/",
+      "feed_title": "Super Seal Foam Strip for Roof Fan on Corrugated or Uneven Van Roof"
     },
     {
       "id": "rock-light",
@@ -3035,7 +3081,8 @@
         "lighting-round",
         "lighting-rectangle"
       ],
-      "meta": "LED rock light with nine bright SMD LEDs in a sealed black housing with two mounting eyes and a fixed cable, for cargo areas, lockers, steps and wheel arches."
+      "meta": "LED rock light with nine bright SMD LEDs in a sealed black housing with two mounting eyes and a fixed cable, for cargo areas, lockers, steps and wheel arches.",
+      "feed_title": "LED Rock Light with 9 LEDs for Cargo Area, Step and Underside, per Piece"
     },
     {
       "id": "floor-ventilator-rvs",
@@ -3100,7 +3147,8 @@
         "rooftop-round",
         "floor-ventilator-129"
       ],
-      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-rvs-vloerventilator-afspuitbaar-roestvrij-vloerrooster-voor-paardentrailer-en-bestelwagen-o-83-mm/9300000401948637/"
+      "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-rvs-vloerventilator-afspuitbaar-roestvrij-vloerrooster-voor-paardentrailer-en-bestelwagen-o-83-mm/9300000401948637/",
+      "feed_title": "Stainless Steel Floor Vent for Horse Truck and Livestock Trailer"
     },
     {
       "id": "reading-light",
@@ -3152,7 +3200,8 @@
       "accessories": [
         "lighting-round",
         "rock-light"
-      ]
+      ],
+      "feed_title": "LED Reading Light with Switch for Camper and Van, Surface Mounted, White"
     }
   ]
 }

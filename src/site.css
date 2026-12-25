@@ -201,7 +201,6 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;gap:10px}
 .price{font-weight:800;font-size:17px;letter-spacing:-.01em}
 .price small{font-weight:600;color:var(--text-3);font-size:11.5px;margin-left:6px}
-.price .was{font-weight:500;color:var(--text-3);text-decoration:line-through;font-size:13px;margin-right:8px}
 .price .from{font-size:12px;color:var(--text-3);font-weight:600;margin-right:4px}
 .card .add{position:relative;z-index:2;width:40px;height:40px;border-radius:999px;background:var(--ink);color:var(--gold-2);display:inline-flex;align-items:center;justify-content:center;transition:.25s}
 .card .add:hover{background:var(--gold);color:#1A1409;transform:scale(1.06)}
@@ -213,7 +212,7 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 .card--dark .card-title,.card--dark .price{color:var(--text-inv)}
 .card--dark .card-sub{color:var(--text-inv-2)}
 .card--dark .card-cat{color:var(--gold)}
-.card--dark .price .was,.card--dark .price small{color:var(--text-inv-3)}
+.card--dark .price small{color:var(--text-inv-3)}
 
 /* bundle cards */
 .bundle-card{background:var(--ink-2);color:var(--text-inv);border:1px solid var(--line-inv);border-radius:var(--r-lg);overflow:hidden;display:grid;grid-template-rows:auto 1fr;transition:.35s var(--ease);position:relative}
@@ -358,8 +357,6 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 .rating{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);margin-top:12px}.rating svg{width:16px;height:16px;color:var(--gold-deep);flex:none}
 .buy-price{display:flex;align-items:baseline;gap:12px;margin:22px 0 6px}
 .buy-price .now{font-size:34px;font-weight:800;letter-spacing:-.02em}
-.buy-price .was{font-size:18px;color:var(--text-3);text-decoration:line-through}
-.buy-price .save{font-size:12px;font-weight:800;background:var(--gold-soft);color:var(--gold-deep);padding:5px 9px;border-radius:999px;letter-spacing:.08em;text-transform:uppercase}
 .vat{font-size:12.5px;color:var(--text-3)}
 .opt-group{margin-top:22px}
 .opt-group h6{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between}
@@ -539,7 +536,7 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 
 /* review fixes: mobile bundles, band, badges, filters sheet, checkout summary */
 .bundle-body .card-foot{flex-wrap:wrap}.bundle-body .card-title{overflow-wrap:anywhere}
-@media(max-width:640px){.grid-3{grid-template-columns:1fr}}
+@media(max-width:640px){.grid-3:not(#shop-grid){grid-template-columns:1fr}}
 .band>*{min-width:0}.band .h2{overflow-wrap:anywhere}
 @media(max-width:600px){.band form{flex-direction:column;border-radius:20px;padding:10px}.band form .btn{width:100%}.band input{padding:12px 8px}}
 @media(max-width:600px){.card-badges .badge:nth-child(n+2){display:none}.badge{font-size:9px;padding:4px 7px;letter-spacing:.08em}}
@@ -636,3 +633,27 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 .post-body th{background:var(--paper-2);color:var(--text);font-weight:600}
 .post-body tr:last-child td{border-bottom:0}
 @media (max-width:640px){.post-body table{display:block;overflow-x:auto;font-size:14px}}
+
+/* prices incl. VAT, mobile header and product page, withdrawal and quote forms */
+[hidden]{display:none!important}
+.footer .social a{display:inline-block;margin-right:16px}
+.footer .undo-link{display:inline-block;text-decoration:underline;text-underline-offset:3px}
+.photo-note{font-size:12.5px;color:var(--text-3);margin:0;text-align:center}
+.motorless-note{font-size:13.5px;line-height:1.6;border:1px solid var(--line);border-left:3px solid var(--gold-deep);border-radius:12px;padding:10px 14px;margin:0 0 14px;background:#fff}
+.form-err{color:#9B1C1C;font-size:14px;line-height:1.6;margin:0 0 12px}
+#wd h2:focus{outline:none}
+#cart-ship,#co-ship{text-align:right}
+.summary .row b#co-ship,.summary .row b#co-total{white-space:normal;text-align:right}
+@media(max-width:900px){.gallery-main{aspect-ratio:auto;height:min(36vh,100vw)}.gallery{gap:10px}.thumbs{display:flex;overflow-x:auto;gap:8px;padding:2px}.thumbs button{flex:0 0 46px;height:46px;padding:4px;border-radius:10px}.pdp{padding-top:10px;gap:18px}.light-crumbs{padding-top:12px;margin-bottom:4px}.buy .h1{margin:4px 0 6px}.buy-price{margin:12px 0 4px}}
+@media(max-width:600px){.buy .h1{font-size:26px;line-height:1.12}.buy .tagline{font-size:17px;line-height:1.35}.announce{font-size:10.5px;letter-spacing:.02em;padding:7px 10px}.header-in{gap:8px;height:64px}.logo{letter-spacing:.1em;font-size:14px;gap:8px}.logo .logo-img{height:36px}.logo small{letter-spacing:.2em}.icon-btn{width:38px;height:42px}.hdr-actions{gap:2px}}
+@media(max-width:385px){.header .logo{font-size:12.5px;letter-spacing:.06em;gap:6px}.header .logo .logo-img{height:32px}.icon-btn{width:36px}}
+@media(max-width:345px){.header .lang{display:none}} /* the language link sits in the bar above and in the menu */
+#co-next[hidden]+form{margin-top:18px}
+@media(max-width:480px){.ship-table th,.ship-table td{padding:9px 8px;font-size:13px}}
+#wd-step1{display:grid;gap:14px}#wd-step1 p{margin:0!important}
+@media(min-width:1041px){.announce{font-size:11.5px;letter-spacing:.04em}.announce span+span::before,.announce .lang-hint+span::before{margin:0 11px}}
+.stat b span,.trust-item b span{font:inherit;color:inherit;letter-spacing:inherit;display:inline;margin:0}
+[data-hol-off]::before{content:none!important}
+#co-pay{display:grid;gap:14px}#co-pay>*{margin:0!important}
+@media(max-width:1040px){.hdr-actions{justify-self:end}}
+@media(min-width:1041px){.announce{font-size:11px;letter-spacing:.03em}}

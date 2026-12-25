@@ -33,6 +33,42 @@
     bar.querySelector('a').addEventListener('click', () => { try { localStorage.setItem('pegasus_lang', want); } catch (e) {} });
     bar.querySelector('.x').addEventListener('click', () => { try { localStorage.setItem('pegasus_lang', cur); } catch (e) {} bar.hidden = true; });
   })();
+  /* holiday break: build.py renders both texts, the regular one comes back on 5 January (same moment as the bar on top) */
+  const HOLIDAY_END = new Date('2027-01-05T00:00:00+01:00');
+  if (new Date() >= HOLIDAY_END) { $$('[data-hol]').forEach(e => { e.hidden = true; }); $$('[data-hol-off]').forEach(e => { e.hidden = false; }); }
+  /* send a form to our own receiver without leaving the page; resolves only when the receiver confirmed it */
+  const postForm = (endpoint, data) => fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams(data) }).then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status))).then(j => { if (String(j.success) !== 'true') throw new Error('not accepted'); return j; });
+  /* undo my purchase (right of withdrawal): fill in, check, confirm, dated confirmation */
+  (function () {
+    const f = $('#wd-form'); if (!f) return;
+    const lang = document.documentElement.lang || 'en';
+    const val = (n) => f.elements[n].value.trim();
+    const step = (n) => { $('#wd-step1').hidden = n !== 1; $('#wd-step2').hidden = n !== 2; };
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!$('#wd-step2').hidden) return;
+      const ok = val('name') && val('order') && f.elements.email.checkValidity() && val('email');
+      $('#wd-err1').hidden = !!ok; if (!ok) { const bad = ['name', 'email', 'order'].map(n => f.elements[n]).find(i => !i.value.trim() || !i.checkValidity()); if (bad) bad.focus(); return; }
+      ['order', 'name', 'email'].forEach(n => { $('#wd-s-' + n).textContent = val(n); });
+      $('#wd-err2').hidden = true; step(2); $('#wd-h2').focus();
+    });
+    $('#wd-back').addEventListener('click', () => { step(1); f.elements.name.focus(); });
+    $('#wd-confirm').addEventListener('click', () => {
+      const b = $('#wd-confirm'); b.disabled = true; $('#wd-err2').hidden = true;
+      const when = new Date().toLocaleString(lang === 'nl' ? 'nl-NL' : 'en-GB', { dateStyle: 'long', timeStyle: 'medium', timeZone: 'Europe/Amsterdam' }) + (lang === 'nl' ? ' (Nederlandse tijd)' : ' (Dutch time)');
+      postForm(atob(f.dataset.endpoint), { formulier: 'HERROEPING / undo my purchase', name: val('name'), email: val('email'), order: val('order'), verklaring: $('#wd-text').textContent, tijd: when, taal: lang, _honey: f.elements._honey.value }).then(() => {
+        $('#wd-d-time').textContent = when; ['order', 'name', 'email'].forEach(n => { $('#wd-d-' + n).textContent = val(n); });
+        f.hidden = true; $('#wd-done').hidden = false; $('#wd-h3').focus();
+        try { window.umami && umami.track('herroeping'); } catch (x) {}
+      }).catch(() => { $('#wd-err2').hidden = false; }).then(() => { b.disabled = false; });
+    });
+    $('#wd-save').addEventListener('click', () => {
+      const rows = $$('#wd-done tr').map(r => r.children[0].textContent + ': ' + r.children[1].textContent);
+      const txt = ['Pegasus Depot', $('#wd-h3').textContent, '', $('#wd-text').textContent, ''].concat(rows, ['', 'pegasusdepot.com · martin@pegasusdepot.com', '']).join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + txt], { type: 'text/plain;charset=utf-8' })); a.download = 'pegasus-depot-' + (lang === 'nl' ? 'herroeping-' : 'withdrawal-') + val('order').replace(/[^\w-]+/g, '') + '.txt';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    });
+  })();
   const C = window.CATALOG;
   if (!C) return;
   const ROOT = document.documentElement.getAttribute('data-root') || '';
@@ -42,20 +78,18 @@
     'Added to your cart': 'Toegevoegd aan je winkelwagen', 'Restore previous cart': 'Vorige winkelwagen herstellen', 'Your cart is empty': 'Je winkelwagen is leeg',
     'Add a rooftop ventilator, an interior valve or an accessory to get started.': 'Voeg een dakventilator, een binnenrozet of een accessoire toe om te beginnen.', 'Browse the shop': 'Naar de shop',
     'Decrease': 'Minder', 'Increase': 'Meer', 'Remove': 'Verwijderen', 'Shipping': 'Verzending', 'Quoted': 'Op offerte', 'Free': 'Gratis',
-    'Shipping to the UK, Switzerland and Norway is quoted before you order.': 'Verzending naar het VK, Zwitserland en Noorwegen wordt vooraf per offerte bepaald.',
-    'Free EU shipping unlocked.': 'Gratis verzending in de EU behaald.', 'Orders with roof hatches carry a flat': 'Bestellingen met dakluiken krijgen een vaste toeslag van', 'oversize fee.': 'voor groot formaat.',
-    'You have unlocked free EU shipping.': 'Je hebt gratis verzending in de EU behaald.', 'Add': 'Nog', 'for free EU shipping': 'voor gratis verzending in de EU', '(plus a flat': '(plus een vaste toeslag van', 'oversize fee for roof hatches)': 'voor dakluiken)',
+        'You have unlocked free EU shipping.': 'Je hebt gratis verzending in de EU behaald.', 'Add': 'Nog', 'for free EU shipping': 'voor gratis verzending in de EU',
     'Shipping calculated for': 'Verzending berekend voor', '; change your country at checkout.': '; kies je land bij het afrekenen.', 'Your cart is empty.': 'Je winkelwagen is leeg.',
-    'Quote via contact page': 'Offerte via contactpagina', '(incl. hatch oversize)': '(incl. toeslag dakluik)', 'Request shipping quote': 'Verzendofferte aanvragen', 'Request pallet quote': 'Palletofferte aanvragen', 'Continue to secure checkout': 'Doorgaan naar veilig afrekenen', 'Order kit via proforma': 'Kit bestellen via proforma', 'Kits are not in our online checkout yet. Send your order and we reply within one working day with a proforma: kit price as shown, shipping included. You pay and we ship from stock.': 'Kits zitten nog niet in onze online kassa. Stuur je bestelling en je krijgt binnen één werkdag een proforma: kitprijs zoals getoond, verzending inbegrepen. Je betaalt en wij verzenden uit voorraad.', 'Kits are ordered via proforma. Taking you to the order form.': 'Kits bestel je via proforma. We sturen je door naar het bestelformulier.', 'Please send me a proforma for this order:': 'Stuur mij een proforma voor deze bestelling:', 'Delivery country:': 'Bezorgland:',
+    'In your quote': 'In je offerte', 'Exact amount in the next step': 'Exact bedrag in de volgende stap', 'shipping': 'verzending', 'Your shipping price comes by email before you order.': 'Je verzendprijs krijg je per mail voordat je bestelt.', 'Two hatches: you see the exact shipping cost at checkout, before you pay.': 'Twee dakluiken: je ziet de exacte verzendkosten bij het afrekenen, voordat je betaalt.', 'per order': 'per bestelling', 'Orders placed now will be delivered on 5 January.': 'Bestellingen vanaf nu worden op 5 januari geleverd.', 'after dispatch': 'na verzending', 'Next working day': 'Volgende werkdag', '2 to 3 working days': '2 tot 3 werkdagen', '3 to 5 working days': '3 tot 5 werkdagen', 'Delivery time': 'Levertijd', 'We state the delivery time in your quote.': 'De levertijd staat in je offerte.', 'Orders outside the EU go by quote, because the carrier price depends on your address.': 'Bestellingen buiten de EU gaan per offerte, omdat de prijs van de vervoerder van je adres afhangt.', 'Three or more roof hatches ship on a pallet, so we work out the shipping cost for your address.': 'Drie of meer dakluiken gaan op een pallet, daarom rekenen we de verzendkosten voor jouw adres uit.', 'One product in your cart is not in our online checkout. You order it by email at the price shown here.': 'Eén product in je winkelwagen staat niet in onze online kassa. Je bestelt het per mail voor de prijs die je hier ziet.', 'Continue to secure checkout': 'Doorgaan naar veilig afrekenen', 'Order kit via proforma': 'Kit bestellen via proforma', 'Kits are not in our online checkout yet. Send your order and we reply within one working day with a proforma: kit price as shown, shipping included. You pay and we ship from stock.': 'Kits zitten nog niet in onze online kassa. Stuur je bestelling en je krijgt binnen één werkdag een proforma: kitprijs zoals getoond, verzending inbegrepen. Je betaalt en wij verzenden uit voorraad.', 'Kits are ordered via proforma. Taking you to the order form.': 'Kits bestel je via proforma. We sturen je door naar het bestelformulier.', 'Please send me a proforma for this order:': 'Stuur mij een proforma voor deze bestelling:', 'Delivery country:': 'Bezorgland:',
     'Cart restored': 'Winkelwagen hersteld', 'See all': 'Bekijk alle', 'results': 'resultaten', 'No results. Try "Le Mans", "12V", "hatch" or an article number.': 'Geen resultaten. Probeer "Le Mans", "12V", "dakluik" of een artikelnummer.',
-    'Article no.': 'Artikelnr.', 'Quote': 'Offerte', 'Retail price': 'Adviesprijs', 'below retail price': 'onder adviesprijs', 'ex VAT': 'excl. btw', 'incl.': 'incl.', 'for': 'voor', 'sets': 'sets',
+    'Article no.': 'Artikelnr.', 'Quote': 'Offerte', 'ex VAT': 'excl. btw', 'incl. VAT': 'incl. btw', 'for': 'voor', 'sets': 'sets',
     'Not available with the current selection; selecting it switches the other option': 'Niet beschikbaar bij de huidige keuze; als je dit kiest wisselt de andere optie mee',
     'product': 'product', 'products': 'producten', 'Show': 'Toon', 'No products match these filters': 'Geen producten voldoen aan deze filters', 'Try fewer filters or search by article number.': 'Probeer minder filters of zoek op artikelnummer.',
-    'One item needs manual handling. Taking you to our contact page.': 'Eén artikel vraagt handmatige afhandeling. We brengen je naar de contactpagina.', 'Message received': 'Bericht ontvangen', 'Sending…': 'Versturen…',
+    'Message received': 'Bericht ontvangen', 'Sending…': 'Versturen…',
     'Please send me the technical datasheet and drawing for article': 'Stuur mij de technische datasheet en tekening van artikel', 'Please send me a quote for:': 'Stuur mij een offerte voor:', 'Vehicle / application:': 'Voertuig / toepassing:',
     'my country': 'mijn land', 'Please quote shipping to': 'Graag een verzendofferte naar', 'for this order:': 'voor deze bestelling:', 'Order value:': 'Orderwaarde:', 'incl. VAT.': 'incl. btw.', 'Delivery address:': 'Bezorgadres:',
     'Thank you, we will be in touch within 24 hours.': 'Bedankt, we nemen binnen 24 uur contact op.',
-    'Netherlands': 'Nederland', 'Belgium': 'België', 'Germany': 'Duitsland', 'France': 'Frankrijk', 'Austria': 'Oostenrijk', 'Denmark': 'Denemarken', 'Luxembourg': 'Luxemburg', 'Italy': 'Italië', 'Spain': 'Spanje', 'Sweden': 'Zweden', 'Ireland': 'Ierland', 'Poland': 'Polen', 'Czechia': 'Tsjechië', 'Hungary': 'Hongarije', 'Romania': 'Roemenië', 'Greece': 'Griekenland', 'Other EU': 'Ander EU-land', 'United Kingdom': 'Verenigd Koninkrijk', 'Switzerland': 'Zwitserland', 'Norway': 'Noorwegen'
+    'Netherlands': 'Nederland', 'Belgium': 'België', 'Germany': 'Duitsland', 'France': 'Frankrijk', 'Austria': 'Oostenrijk', 'Denmark': 'Denemarken', 'Luxembourg': 'Luxemburg', 'Italy': 'Italië', 'Spain': 'Spanje', 'Sweden': 'Zweden', 'Ireland': 'Ierland', 'Poland': 'Polen', 'Czechia': 'Tsjechië', 'Hungary': 'Hongarije', 'Romania': 'Roemenië', 'Greece': 'Griekenland', 'Other EU': 'Ander EU-land', 'United Kingdom': 'Verenigd Koninkrijk', 'Switzerland': 'Zwitserland', 'Norway': 'Noorwegen', 'Finland': 'Finland', 'Portugal': 'Portugal', 'Slovakia': 'Slowakije', 'Slovenia': 'Slovenië', 'Croatia': 'Kroatië', 'Bulgaria': 'Bulgarije', 'Estonia': 'Estland', 'Latvia': 'Letland', 'Lithuania': 'Litouwen', 'Malta': 'Malta', 'Cyprus': 'Cyprus', 'Iceland': 'IJsland', 'United States': 'Verenigde Staten', 'Canada': 'Canada', 'Australia': 'Australië', 'New Zealand': 'Nieuw-Zeeland', 'Another country': 'Ander land'
   } : {};
   const t = (s) => T[s] || s;
   const money = (n) => '€' + (Math.round(n * 100) / 100).toLocaleString(NL ? 'nl-NL' : 'en-IE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -63,6 +97,9 @@
   const exv = (v) => v.price_ex != null ? v.price_ex : exn(v.price);
   const byId = {}; C.products.forEach(p => byId[p.id] = p);
   const bySku = {}; C.products.forEach(p => p.variants.forEach(v => bySku[v.sku] = { p, v }));
+  // photo of a specific variant (null when we have no photo of exactly that version); keys are one option value or all values joined with '|'
+  const imgIndex = (p, v) => { const m = p.image_by_option || {}; const vals = Object.values(v.options || {}); const all = m[vals.join('|')]; if (all != null) return all; const hit = vals.find(x => m[x] != null); return hit != null ? m[hit] : null; };
+  const imgFor = (p, v) => p.images[imgIndex(p, v)] || p.images[0] || '';
   const bundleById = {}; (C.bundles || []).forEach(b => bundleById[b.id] = b);
   // kits without their own Shopify variant cannot go through the online checkout yet: route them to a proforma instead of a dead end
   const kitVariantSku = (l) => { const b = bundleById[l.id] || { items: [] }; const S0 = C.shopify; const real0 = (sku) => (S0 && S0.alias && S0.alias[sku]) || sku; const g = b.items.map((it, i) => it.choices ? (l.skus || [])[i] : null).filter(Boolean).slice(0, 3); return 'KIT-' + l.id.toUpperCase() + (g.length ? '-' + g.map(real0).join('-') : ''); };
@@ -83,15 +120,29 @@
   function setQty(i, q) { if (q <= 0) cart.splice(i, 1); else cart[i].qty = q; save(); }
   const subtotal = () => cart.reduce((s, l) => s + l.price * l.qty, 0);
   const SHIP = C.brand.shipping || { zones: [], oversize_categories: [], oversize_price: 0 };
-  const ISO = { 'Netherlands': 'NL', 'Belgium': 'BE', 'Germany': 'DE', 'France': 'FR', 'Luxembourg': 'LU', 'Austria': 'AT', 'Denmark': 'DK', 'United Kingdom': 'UK', 'Switzerland': 'CH', 'Norway': 'NO' };
-  function shipping(st, country) {
-    const zone = SHIP.zones.find(z => z.countries.includes(country)) || SHIP.zones.find(z => z.id === 'eu') || { price: 0, free_from: 0 };
-    const short = ISO[country] || 'EU';
-    if (zone.price == null) return { price: 0, quote: true, short };
-    let base = (zone.free_from != null && st >= zone.free_from) || st === 0 ? 0 : zone.price;
-    const hatches = cart.reduce((n, l) => n + ((l.type === 'product' && (byId[l.id] || {}).category && SHIP.oversize_categories.includes(byId[l.id].category)) ? l.qty : 0) + ((l.type === 'bundle' && (bundleById[l.id] || { items: [] }).items.some(it => SHIP.oversize_categories.includes((byId[it.product] || {}).category))) ? l.qty * (bundleById[l.id].items.filter(it => SHIP.oversize_categories.includes((byId[it.product] || {}).category)).reduce((a, it) => a + it.qty, 0)) : 0), 0);
-    return { price: base + (hatches ? SHIP.oversize_price : 0), quote: false, short, hatches };
+  const zoneOf = (country) => SHIP.zones.find(z => z.countries.includes(country)) || SHIP.zones.find(z => z.id === 'eu') || { price: 0 };
+  // country: the customer's own choice, else a guess from the browser time zone, else the Netherlands
+  const TZ = { Amsterdam: 'Netherlands', Brussels: 'Belgium', Berlin: 'Germany', Busingen: 'Germany', Paris: 'France', Luxembourg: 'Luxembourg', Vienna: 'Austria', Copenhagen: 'Denmark', Rome: 'Italy', Madrid: 'Spain', Lisbon: 'Portugal', Stockholm: 'Sweden', Helsinki: 'Finland', Dublin: 'Ireland', Warsaw: 'Poland', Prague: 'Czechia', Bratislava: 'Slovakia', Budapest: 'Hungary', Ljubljana: 'Slovenia', Zagreb: 'Croatia', Bucharest: 'Romania', Sofia: 'Bulgaria', Athens: 'Greece', Tallinn: 'Estonia', Riga: 'Latvia', Vilnius: 'Lithuania', Malta: 'Malta', Nicosia: 'Cyprus', London: 'United Kingdom', Zurich: 'Switzerland', Oslo: 'Norway', Reykjavik: 'Iceland' };
+  const KNOWN = SHIP.zones.flatMap(z => z.countries).filter(c => c !== 'Other EU');
+  function getCountry() {
+    let c = null; try { c = localStorage.getItem('pegasus_country'); } catch (e) {}
+    if (KNOWN.includes(c)) return c;
+    try { const g = TZ[Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()]; if (KNOWN.includes(g)) return g; } catch (e) {}
+    return 'Netherlands';
   }
+  // Same rule as the Shopify checkout: the normal rate once per order, a roof hatch EUR 29. Two hatches: only Shopify knows the exact amount. Three or more: pallet quote.
+  function shipping(st, country) {
+    const zone = zoneOf(country); const short = C.iso[country] || country;
+    const isHatch = (l) => SHIP.oversize_categories.includes((byId[l.id] || {}).category);
+    const hatches = cart.reduce((n, l) => n + (isHatch(l) ? l.qty : 0), 0);
+    if (zone.price == null) return { price: 0, quote: true, reason: 'country', short, hatches };
+    if (hatches >= 3) return { price: 0, quote: true, reason: 'pallet', short, hatches };
+    if (hatches === 2) return { price: 0, unknown: true, short, hatches };
+    return { price: (cart.some(l => !isHatch(l)) ? zone.price : 0) + (hatches ? SHIP.oversize_price : 0), short, hatches };
+  }
+  // products without a Shopify variant cannot go through the online checkout
+  const variantId = (l) => { const S = C.shopify; const sku = (l.skus || [])[0]; return S && S.variants && S.variants[(S.alias && S.alias[sku]) || sku]; };
+  const quoteReason = (sh) => sh.reason || (cart.some(l => l.type === 'product' && !variantId(l)) ? 'item' : null);
   const count = () => cart.reduce((s, l) => s + l.qty, 0);
 
   function renderCart() {
@@ -112,19 +163,15 @@
         </div>`).join('');
     }
     const st = subtotal();
-    const free = C.brand.free_shipping_from;
-    const country = localStorage.getItem('pegasus_country') || 'Netherlands';
+    const country = getCountry();
     const sh = shipping(st, country);
     const ship = sh.price || 0;
     $('#cart-sub').textContent = money(st);
     const lbl = $('#cart-ship-lbl'); if (lbl) lbl.textContent = t('Shipping') + ' (' + sh.short + ')';
-    $('#cart-ship').textContent = st === 0 ? '–' : sh.quote ? t('Quoted') : (ship ? money(ship) : t('Free'));
-    $('#cart-total').textContent = money(st + ship);
-    const bar = $('#ship-bar'); const txt = $('#ship-txt');
-    if (bar) { bar.style.width = Math.min(100, st / free * 100) + '%'; }
-    if (txt && free) { txt.innerHTML = sh.quote ? t('Shipping to the UK, Switzerland and Norway is quoted before you order.') : st >= free ? (sh.hatches ? '<b>' + t('Free EU shipping unlocked.') + '</b> ' + t('Orders with roof hatches carry a flat') + ' €' + SHIP.oversize_price + ' ' + t('oversize fee.') : '<b>' + t('You have unlocked free EU shipping.') + '</b>') : t('Add') + ' <b>' + money(free - st) + '</b> ' + t('for free EU shipping') + (sh.hatches ? ' ' + t('(plus a flat') + ' €' + SHIP.oversize_price + ' ' + t('oversize fee for roof hatches)') : ''); }
-    if (bar) bar.parentElement.style.display = (sh.quote || !free) ? 'none' : '';
-    const sbx = document.querySelector('.ship-bar'); if (sbx) sbx.style.display = (!free && !sh.quote) ? 'none' : '';
+    const shipTxt = st === 0 ? '–' : sh.quote ? t('In your quote') : sh.unknown ? t('Exact amount in the next step') : money(ship);
+    const totalTxt = money(st + ship) + (st && (sh.quote || sh.unknown) ? ' + ' + t('shipping') : '');
+    $('#cart-ship').textContent = shipTxt; $('#cart-total').textContent = totalTxt;
+    const txt = $('#ship-txt'); if (txt) { txt.textContent = !st ? '' : sh.quote ? t('Your shipping price comes by email before you order.') : sh.unknown ? t('Two hatches: you see the exact shipping cost at checkout, before you pay.') : ''; txt.parentElement.style.display = txt.textContent ? '' : 'none'; }
     const dn = $('#drawer-note'); if (dn) dn.textContent = t('Shipping calculated for') + ' ' + t(country) + t('; change your country at checkout.');
     const co = $('#checkout-btn'); if (co) co.classList.toggle('disabled', !cart.length);
     body.onclick = (e) => {
@@ -136,13 +183,29 @@
     const sum = $('#co-lines');
     if (sum) {
       sum.innerHTML = cart.length ? cart.map(l => `<div class="row"><span>${l.qty} × ${l.title}<br><small class="muted">${l.sub || ''}</small></span><b>${money(l.price * l.qty)}</b></div>`).join('') : '<p class="muted">' + t('Your cart is empty.') + '</p>';
-      $('#co-sub').textContent = money(st); $('#co-ship').textContent = sh.quote ? t('Quote via contact page') : (ship ? money(ship) + (sh.hatches ? ' ' + t('(incl. hatch oversize)') : '') : t('Free')); $('#co-total').textContent = money(st + ship);
-      const mk = manualKits(); const cbl = $('#co-btn-lbl'); if (cbl) cbl.textContent = mk ? t('Order kit via proforma') : sh.quote ? t('Request shipping quote') : (sh.hatches >= 3 ? t('Request pallet quote') : t('Continue to secure checkout'));
+      $('#co-sub').textContent = money(st); $('#co-ship').textContent = shipTxt; $('#co-total').textContent = totalTxt;
       const cob = $('#co-btn'); if (cob) cob.classList.toggle('disabled', !cart.length);
-      if (cob) { let kn = $('#co-kit-note'); if (mk && !kn) { kn = document.createElement('p'); kn.id = 'co-kit-note'; kn.className = 'muted'; kn.style.cssText = 'font-size:13px;margin-top:12px;line-height:1.5'; kn.textContent = t('Kits are not in our online checkout yet. Send your order and we reply within one working day with a proforma: kit price as shown, shipping included. You pay and we ship from stock.'); cob.insertAdjacentElement('afterend', kn); } if (kn) kn.style.display = mk ? '' : 'none'; }
+      renderQuote(st, sh, country);
       if (!cart.length) $('#co-ship').textContent = '–';
     }
   }
+  // checkout page: EU orders go to Shopify, everything the online checkout cannot price gets a short quote form in the same step
+  function renderQuote(st, sh, country) {
+    const z = zoneOf(country); const why = cart.length ? quoteReason(sh) : null;
+    const cd = $('#co-delivery');
+    if (cd) cd.textContent = z.price == null || sh.quote ? t('We state the delivery time in your quote.') : (sh.unknown ? '' : t('Shipping') + ': ' + (ship0(sh, z)) + ' ' + t('per order') + '. ') + (C.holiday && new Date() < HOLIDAY_END ? t('Orders placed now will be delivered on 5 January.') : t('Delivery time') + ': ' + t(C.days[z.id]).toLowerCase() + ' ' + t('after dispatch') + '.');
+    const q = $('#co-quote'); if (!q) return;
+    q.hidden = !why; $('#co-pay').hidden = !!why; $('#co-next').hidden = !!why;
+    if (!why) return;
+    $('#cq-why').textContent = t({ country: 'Orders outside the EU go by quote, because the carrier price depends on your address.', pallet: 'Three or more roof hatches ship on a pallet, so we work out the shipping cost for your address.', item: 'One product in your cart is not in our online checkout. You order it by email at the price shown here.' }[why]);
+    $('#cq-duties').hidden = z.price != null;
+    const f = $('#quote-form'); const other = country === 'Another country';
+    $('#cq-other').hidden = !other; f.elements.other_country.required = other;
+    f.elements.country.value = country;
+    f.elements.order.value = cart.map(l => l.qty + ' x ' + l.title + (l.sub ? ' (' + l.sub + ')' : '') + ' = ' + money(l.price * l.qty)).join('\n');
+    f.elements.order_value.value = money(st) + ' ' + t('incl. VAT');
+  }
+  const ship0 = (sh, z) => money(sh.price || z.price);
   const openCart = () => { $('#drawer')?.classList.add('open'); $('#overlay')?.classList.add('open'); document.body.style.overflow = 'hidden'; };
   const closeCart = () => { $('#drawer')?.classList.remove('open'); $('#overlay')?.classList.remove('open'); document.body.style.overflow = ''; };
   $$('[data-open-cart]').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); openCart(); }));
@@ -156,7 +219,7 @@
     e.preventDefault();
     const { p, v } = bySku[a.dataset.addSku] || {};
     if (!p || v.price == null) { location.href = PAGES + 'products/' + a.dataset.product + '.html'; return; }
-    addLine({ type: 'product', id: p.id, skus: [v.sku], title: p.name, sub: v.label + ' · ' + v.sku, price: v.price, qty: 1, image: p.images[0] });
+    addLine({ type: 'product', id: p.id, skus: [v.sku], title: p.name, sub: v.label + ' · ' + v.sku, price: v.price, qty: 1, image: imgFor(p, v) });
   });
 
   /* ---------- search ---------- */
@@ -195,20 +258,21 @@
         const vals = [...new Set(p.variants.map(v => v.options[k]))];
         box.innerHTML = vals.map(val => {
           const avail = p.variants.some(v => v.options[k] === val && optNames.every(o => o === k || v.options[o] === sel[o]));
-          const sw = /colour/i.test(k) ? `<i class="sw" style="background:${swatch(val)}"></i>` : '';
+          const sw = /colour|kleur/i.test(k) ? `<i class="sw" style="background:${swatch(val)}"></i>` : '';
           return `<button class="opt ${sel[k] === val ? 'on' : ''} ${avail ? '' : 'dim'}" data-k="${k}" data-v="${val}" ${avail ? '' : 'title="' + t('Not available with the current selection; selecting it switches the other option') + '"'}>${sw}${val}</button>`;
         }).join('');
         const lbl = $(`[data-opt-label="${k}"]`); if (lbl) lbl.textContent = sel[k];
       });
       const v = cur();
       $('#pdp-sku').textContent = t('Article no.') + ' ' + v.sku;
-      $('#pdp-price').textContent = v.price == null ? t('Quote') : money(exv(v));
-      const pin = $('#pdp-incl'); if (pin && v.price != null) pin.textContent = money(v.price);
-      const was = $('#pdp-was'); if (was) { was.textContent = v.compare_at ? t('Retail price') + ' ' + money(v.compare_at) : ''; was.style.display = v.compare_at ? '' : 'none'; }
-      const sv = $('#pdp-save'); if (sv) { if (v.compare_at && v.price) { sv.textContent = Math.round((1 - v.price / v.compare_at) * 100) + '% ' + t('below retail price'); sv.style.display = ''; } else sv.style.display = 'none'; }
-      const sp = $('#sticky-price'); if (sp) sp.innerHTML = v.price == null ? t('Quote') : money(exv(v)) + '<small> ' + t('ex VAT') + '</small>';
+      $('#pdp-price').textContent = v.price == null ? t('Quote') : money(v.price);
+      const pin = $('#pdp-ex'); if (pin && v.price != null) pin.textContent = money(exv(v));
+      const sp = $('#sticky-price'); if (sp) sp.innerHTML = v.price == null ? t('Quote') : money(v.price) + '<small> ' + t('incl. VAT') + '</small>';
       // gallery follows the chosen option when the product maps options to images
-      try { const map = JSON.parse(pdp.dataset.imgmap || '{}'); const hit = Object.keys(map).find(k => Object.values(sel).includes(k)); if (hit != null) { const th = $$('.thumbs button')[map[hit]]; if (th && !th.classList.contains('on')) th.click(); } } catch (e) {}
+      const ii = imgIndex(p, v); if (ii != null) { const th = $$('.thumbs button')[ii]; if (th && !th.classList.contains('on')) th.click(); }
+      const pn = $('#photo-note'); if (pn) pn.hidden = !(ii == null && optNames.some(k => /colour|kleur/i.test(k) && new Set(p.variants.map(x => x.options[k])).size > 1));
+      const ml = $('#motorless-note'); if (ml) ml.hidden = !v.motorless;
+      const ss = $('#seller-sku'); if (ss) ss.textContent = t('Article no.') + ' ' + v.sku;
       updateAddons();
     }
     function swatch(val) {
@@ -238,14 +302,12 @@
       const match = ap.variants.find(v => v.price != null && Object.keys(v.options || {}).every(k => !want[k] || v.options[k] === want[k]) && Object.keys(want).some(k => v.options && v.options[k] === want[k]));
       return match ? { p: ap, v: match } : bySku[i.dataset.sku];
     }
-    // picture of a specific variant when the product maps options to images, else the main photo
-    function imgFor(ap, v) { const map = ap.image_by_option || {}; const hit = Object.values(v.options || {}).find(x => map[x] != null); return hit != null && ap.images[map[hit]] ? ap.images[map[hit]] : (ap.images[0] || ''); }
     function renderPick(row, ap, v) {
       const tiles = row.querySelector('.addon-tiles'); const vars = row.querySelector('.addon-vars'); if (!tiles || !vars) return;
       $$('.tile', tiles).forEach(t => t.classList.toggle('on', t.dataset.pid === ap.id));
       const priced = ap.variants.filter(x => x.price != null);
       const key = ap.id + '|' + v.sku; if (vars.dataset.key === key) return; vars.dataset.key = key;
-      vars.innerHTML = priced.length > 1 ? priced.map(x => { const col = (x.options || {}).Colour || (x.options || {}).Kleur; const map = ap.image_by_option || {}; const hasImg = Object.values(x.options || {}).some(o => map[o] != null); return `<button type="button" class="opt vchip${x.sku === v.sku ? ' on' : ''}" data-sku="${x.sku}">${hasImg ? `<img src="${ROOT + imgFor(ap, x)}" alt="">` : col ? `<i class="sw" style="background:${swatch(col)}"></i>` : ''}${x.label} <small>${money(exv(x))}</small></button>`; }).join('') : '';
+      vars.innerHTML = priced.length > 1 ? priced.map(x => { const col = (x.options || {}).Colour || (x.options || {}).Kleur; const hasImg = imgIndex(ap, x) != null; return `<button type="button" class="opt vchip${x.sku === v.sku ? ' on' : ''}" data-sku="${x.sku}">${hasImg ? `<img src="${ROOT + imgFor(ap, x)}" alt="">` : col ? `<i class="sw" style="background:${swatch(col)}"></i>` : ''}${x.label} <small>${money(x.price)}</small></button>`; }).join('') : '';
     }
     function syncAddonRow(i) {
       const { p: ap, v } = addonVariant(i); const row = i.parentElement;
@@ -254,14 +316,14 @@
       const ttl = row.querySelector('.addon-title'); if (ttl && !grp && ttl.textContent !== ap.short_name) ttl.textContent = ap.short_name;
       const im = row.querySelector('.addon-main img'); const want = imgFor(ap, v); if (im && want && im.dataset.src !== want) { im.src = ROOT + want; im.dataset.src = want; im.dataset.pid = ap.id; }
       const sub = row.querySelector('.addon-sub'); if (sub) sub.textContent = (grp ? ap.short_name + (v.label !== ap.short_name ? ' · ' + v.label : '') : v.label) + ' · ' + v.sku;
-      const pr = row.querySelector('.p'); if (pr) pr.textContent = '+ ' + money(exv(v));
+      const pr = row.querySelector('.p'); if (pr) pr.textContent = '+ ' + money(v.price);
       renderPick(row, ap, v);
     }
     function updateAddons() {
       const v = cur(); const q = qtyI ? getQ() : 1; let total = (v.price || 0);
       $$('.addon input').forEach(syncAddonRow);
       $$('.addon input:checked').forEach(i => total += +(addonVariant(i).v.price));
-      const tt = $('#addon-total'); if (tt) tt.innerHTML = money(exn(total * q)) + ' <small>(' + money(total * q) + ' ' + t('incl.') + ')</small>' + (q > 1 ? ' ' + t('for') + ' ' + q + ' ' + t('sets') : '');
+      const tt = $('#addon-total'); if (tt) tt.innerHTML = money(total * q) + ' <small>(' + money(exn(total * q)) + ' ' + t('ex VAT') + ')</small>' + (q > 1 ? ' ' + t('for') + ' ' + q + ' ' + t('sets') : '');
       // same parts cheaper as a kit? compare the chosen set with every kit's item list
       const hint = $('#addon-kit-hint');
       if (hint) {
@@ -281,7 +343,7 @@
     const add = () => {
       const v = cur(); if (v.price == null) return;
       const q = getQ();
-      addLine({ type: 'product', id: p.id, skus: [v.sku], title: p.name, sub: v.label + ' · ' + v.sku, price: v.price, qty: q, image: p.images[0] });
+      addLine({ type: 'product', id: p.id, skus: [v.sku], title: p.name, sub: v.label + ' · ' + v.sku, price: v.price, qty: q, image: imgFor(p, v) });
       $$('.addon input:checked').forEach(i => { const { p: ap, v: av } = addonVariant(i); const aq = ap.id === 'control-unit' && p.category === 'roof-hatches' ? Math.ceil(q / 2) : q; addLine({ type: 'product', id: ap.id, skus: [av.sku], title: ap.name, sub: av.label + ' · ' + av.sku, price: av.price, qty: aq, image: imgFor(ap, av) }); i.checked = false; });
       updateAddons();
     };
@@ -388,7 +450,7 @@
   const cof = $('#checkout-form');
   if (cof) {
     const cc = $('#co-country');
-    if (cc) { cc.value = localStorage.getItem('pegasus_country') || 'Netherlands'; cc.addEventListener('change', () => { localStorage.setItem('pegasus_country', cc.value); renderCart(); }); }
+    if (cc) { cc.value = getCountry(); cc.addEventListener('change', () => { localStorage.setItem('pegasus_country', cc.value); renderCart(); }); }
     // A kit maps to one Shopify variant: KIT-<ID> plus the chosen option SKUs, in the same order the CSV import generated them
     const kitSku = (l) => {
       const b = bundleById[l.id] || { items: [] };
@@ -399,16 +461,16 @@
     cof.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!cart.length) { toast(t('Your cart is empty')); return; }
-      const country = localStorage.getItem('pegasus_country') || 'Netherlands';
+      const country = getCountry();
       if (manualKits()) { try { window.umami && umami.track('kit-proforma', { kits: cart.filter(l => l.type === 'bundle').map(l => l.id).join(',') }); } catch (x) {} toast(t('Kits are ordered via proforma. Taking you to the order form.')); setTimeout(() => { location.href = PAGES + 'contact.html?quote=1&kit=1'; }, 1200); return; }
       const shq = shipping(subtotal(), country);
-      if (shq.quote || shq.hatches >= 3) { location.href = PAGES + 'contact.html?quote=1'; return; }
+      if (quoteReason(shq)) { renderCart(); return; }
       const S = C.shopify;
       const real = (sku) => (S && S.alias && S.alias[sku]) || sku;
       const parts = [];
       for (const l of cart) {
         const id = S && S.variants && S.variants[l.type === 'bundle' ? kitSku(l) : real((l.skus || [])[0])];
-        if (!id) { toast(t('One item needs manual handling. Taking you to our contact page.')); setTimeout(() => { location.href = PAGES + 'contact.html?quote=1'; }, 1400); return; }
+        if (!id) { location.href = PAGES + 'contact.html?quote=1'; return; }
         parts.push(id + ':' + l.qty);
       }
       // hand the visible cart over to Shopify; keep a 2h backup so an abandoned checkout can be restored
@@ -417,10 +479,20 @@
       location.href = S.store + (NL ? '/nl' : '') + '/cart/' + parts.join(',');  // Dutch pages open the nl-nl checkout
     });
   }
+  const qf = $('#quote-form');
+  if (qf) qf.addEventListener('submit', (e) => {
+    e.preventDefault(); if (!cart.length) return;
+    const b = $('#cq-btn'), lbl = b.innerHTML; b.disabled = true; b.textContent = t('Sending…'); $('#cq-err').hidden = true;
+    postForm(atob(qf.dataset.fs), new FormData(qf)).then(() => {
+      try { window.umami && umami.track('offerte-land', { land: qf.elements.other_country.value || getCountry(), bedrag: Math.round(subtotal() * 100) / 100 }); } catch (x) {}
+      localStorage.setItem('pegasus_handoff', JSON.stringify({ t: Date.now(), lines: cart })); cart = []; save();
+      setTimeout(() => { location.href = PAGES + 'thank-you.html?form=1'; }, 250);
+    }).catch(() => { $('#cq-err').hidden = false; b.disabled = false; b.innerHTML = lbl; });
+  });
   const ty = $('#order-id'); if (ty) { const qp = new URLSearchParams(location.search); if (qp.get('form')) { $('#ty-order').style.display = 'none'; $('#ty-form').style.display = ''; $('#ty-eyebrow').textContent = t('Message received'); } else { ty.textContent = qp.get('o') ? ' ' + qp.get('o') : ''; } }
 
   /* ---------- forms: decode endpoint at runtime ---------- */
-  $$('form[data-fs]').forEach(f => { try { f.action = atob(f.dataset.fs); } catch (e) {} f.addEventListener('submit', () => { const b = f.querySelector('button'); if (b) { b.disabled = true; b.textContent = t('Sending…'); } }); });
+  $$('form[data-fs]:not(#quote-form)').forEach(f => { try { f.action = atob(f.dataset.fs); } catch (e) {} f.addEventListener('submit', () => { const b = f.querySelector('button'); if (b) { b.disabled = true; b.textContent = t('Sending…'); } }); });
 
   /* ---------- contact prefill ---------- */
   (function () {
@@ -429,7 +501,7 @@
     if (q.get('datasheet')) ta.value = t('Please send me the technical datasheet and drawing for article') + ' ' + q.get('datasheet') + '.';
     if (q.get('product') && byId[q.get('product')]) ta.value = t('Please send me a quote for:') + ' ' + byId[q.get('product')].name + '. ' + t('Vehicle / application:') + ' ';
     if (q.get('quote') && cart.length) {
-      const country = localStorage.getItem('pegasus_country') || t('my country');
+      const country = getCountry();
       if (q.get('kit')) { ta.value = t('Please send me a proforma for this order:') + '\n' + cart.map(l => l.qty + ' x ' + l.title + (l.sub ? ' (' + l.sub + ')' : '')).join('\n') + '\n' + t('Order value:') + ' ' + money(subtotal()) + ' ' + t('incl. VAT.') + '\n' + t('Delivery country:') + ' ' + t(country) + '\n' + t('Delivery address:') + ' '; return; }
       ta.value = t('Please quote shipping to') + ' ' + t(country) + ' ' + t('for this order:') + '\n' + cart.map(l => l.qty + ' x ' + l.title + (l.sub ? ' (' + l.sub + ')' : '')).join('\n') + '\n' + t('Order value:') + ' ' + money(subtotal()) + ' ' + t('incl. VAT.') + '\n' + t('Delivery address:') + ' ';
     }

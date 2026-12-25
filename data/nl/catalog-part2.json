@@ -24,7 +24,8 @@
    "badges": [
     "Voor Le Mans & Ronde"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Sneeuwfilter 89-5011 voor Le Mans en ronde dakventilator, 860 x 40 x 10 mm"
   },
   {
    "id": "roof-hatch-manual-small",
@@ -61,7 +62,8 @@
     "ECE 43R",
     "EG 2004/104"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Glazen dakluik 530 x 530 mm handbediend, voor camper, bestelbus en bus"
   },
   {
    "id": "roof-hatch-manual-large",
@@ -100,14 +102,15 @@
     "ECE 43R",
     "Noodhamer"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Glazen dakluik 970 x 530 mm handbediend, nooduitgang voor bus, touringcar en camper"
   },
   {
    "id": "roof-hatch-electric-small",
    "name": "Dakluik elektrisch 530 x 530",
    "short_name": "Dakluik elektrisch 530",
    "tagline": "Comfort met één druk op de knop, ECE 43R koepel",
-   "summary": "Elektrische 24V-versie van het luik van 530 x 530 mm. Donker getinte ECE 43R glazen koepel, EMC-gekeurd, gehomologeerd EG 2004/104, dakdikte 30 tot 70 mm. Te bedienen met de 30-6000 bedieningsunit (los verkrijgbaar of in onze set).",
+   "summary": "Elektrische 24V-versie van het luik van 530 x 530 mm. Donker getinte ECE 43R glazen koepel, EMC-gekeurd, gehomologeerd EG 2004/104, dakdikte 30 tot 70 mm. Te bedienen met de 30-6000 bedieningsunit (los verkrijgbaar).",
    "description": [
     "Til het comfort naar een hoger niveau met bediening per drukknop. Het elektrische kleine dakluik opent aan de voor- of achterzijde met één druk op de 30-6000 bedieningsunit, toont de stand op het display en sluit automatisch zodra je het contact uitzet.",
     "Donker getinte ECE 43R glazen koepel, EMC-gekeurd, gehomologeerd EG 2004/104, hoogwaardige afdichtingen en een voorgeboord buitenframe (640 x 640 mm). Geschikt voor dakdiktes van 30 tot 70 mm.",
@@ -137,14 +140,15 @@
     "EMC-gekeurd",
     "ECE 43R"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Glazen dakluik 530 x 530 mm elektrisch 24V voor bus, touringcar en paardenvrachtwagen"
   },
   {
    "id": "roof-hatch-electric-large",
    "name": "Dakluik elektrisch 970 x 530 nooduitgang",
    "short_name": "Dakluik elektrisch 970",
    "tagline": "Het topmodel dakluik voor bussen en touringcars",
-   "summary": "Groot elektrisch dakluik van 970 x 530 mm: nooduitgang volgens EG 2001/85, donkere ECE 43R glazen koepel, EMC-gekeurd, EG 2004/104, dakdikte 30 tot 70 mm, noodhamer inbegrepen. Bediening via de 30-6000 unit (los verkrijgbaar of in onze set).",
+   "summary": "Groot elektrisch dakluik van 970 x 530 mm: nooduitgang volgens EG 2001/85, donkere ECE 43R glazen koepel, EMC-gekeurd, EG 2004/104, dakdikte 30 tot 70 mm, noodhamer inbegrepen. Bediening via de 30-6000 unit (los verkrijgbaar).",
    "description": [
     "Ons topmodel dakluik zet een nieuwe standaard in veiligheid en comfort voor bussen, touringcars en hulpdienstvoertuigen. Het combineert een nooduitgang conform EG 2001/85 met elektrische bediening: open aan de voor- of achterzijde vanaf de 30-6000 bedieningsunit, lees de stand af op het display en laat het luik automatisch sluiten zodra het contact uitgaat.",
     "De standaard donker getinte glazen koepel is gehomologeerd volgens ECE 43R en vermindert verblinding en warmte. Het luik is EMC-gekeurd en gehomologeerd volgens EG 2004/104, past op dakdiktes van 30 tot 70 mm en wordt geleverd met hoogwaardige afdichtingen, een voorgeboord buitenframe (1080 x 640 mm) en een noodhamer.",
@@ -176,7 +180,8 @@
     "Nooduitgang",
     "ECE 43R"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Glazen dakluik 970 x 530 mm elektrisch 24V, nooduitgang voor bus en touringcar"
   },
   {
    "id": "lighting-round",
@@ -215,7 +220,8 @@
     "IP67",
     "12/24V"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "LED-plafondlamp rond 150 mm, 12V en 24V, IP67, voor bestelbus, camper en trailer"
   },
   {
    "id": "lighting-rectangle",
@@ -255,7 +261,8 @@
     "IP66 / IP67",
     "12/24V"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "LED-plafondlamp rechthoekig 350 x 140 mm, 12V en 24V, voor bestelbus, bus en ambulance"
   },
   {
    "id": "axial-ventilator",
@@ -378,7 +385,8 @@
     "Afstandsbediening inbegrepen",
     "CE"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Ceilingflow plafondventilator 600 x 600 mm voor systeemplafond, met afstandsbediening"
   },
   {
    "id": "ceilingflow-frame",
@@ -401,7 +409,8 @@
    "badges": [
     "Accessoire"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "Ceilingflow montageframe voor vast plafond, ventilator niet inbegrepen"
   },
   {
    "id": "air-purifier-small",
@@ -437,7 +446,8 @@
     "H13 HEPA",
     "CADR-gecertificeerd"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "HEPA H13 luchtreiniger voor ruimtes van 8 tot 15 m², 125 m³/h, donkergrijs"
   },
   {
    "id": "air-purifier-large",
@@ -474,7 +484,8 @@
     "CADR-gecertificeerd",
     "Afstandsbediening inbegrepen"
    ],
-   "faq": []
+   "faq": [],
+   "feed_title": "HEPA H13 luchtreiniger voor ruimtes van 42 tot 74 m², 600 m³/h, donkergrijs"
   },
   {
    "id": "switch-rocker",
@@ -503,7 +514,8 @@
    },
    "badges": [
     "Voor Winglet"
-   ]
+   ],
+   "feed_title": "Aan/uit-wipschakelaar voor Winglet dakventilator, inklikbaar, zwart"
   },
   {
    "id": "seal-foam",
@@ -531,7 +543,8 @@
    "badges": [
     "Montage-accessoire",
     "Voor oneffen daken"
-   ]
+   ],
+   "feed_title": "Super Seal schuimstrip voor dakventilator op geribbeld of ongelijk busdak"
   },
   {
    "id": "rock-light",
@@ -561,7 +574,8 @@
     "Afgedicht",
     "Laag profiel"
    ],
-   "meta": "LED rock light met negen heldere SMD-leds in een afgedichte zwarte behuizing met twee montageogen en vaste kabel, voor laadruimtes, opstapjes en wielkasten."
+   "meta": "LED rock light met negen heldere SMD-leds in een afgedichte zwarte behuizing met twee montageogen en vaste kabel, voor laadruimtes, opstapjes en wielkasten.",
+   "feed_title": "LED rock light met 9 leds voor laadruimte, opstap en onderkant, per stuk"
   },
   {
    "id": "floor-ventilator-rvs",
@@ -589,7 +603,8 @@
    "badges": [
     "RVS",
     "Afspuitbaar"
-   ]
+   ],
+   "feed_title": "RVS-vloerventilator voor paardenvrachtwagen en veetrailer"
   },
   {
    "id": "reading-light",
@@ -618,7 +633,8 @@
    "badges": [
     "Schakelaar op de lamp",
     "Opbouwmontage"
-   ]
+   ],
+   "feed_title": "LED-leeslamp met schakelaar voor camper en bestelbus, opbouw, wit"
   }
  ]
 }
