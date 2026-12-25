@@ -55,7 +55,7 @@
   },
   {
    "q": "Telt een windgedreven dakventilator mee in het totaal?",
-   "a": "Alleen voor de rijuren. De Turbo II verplaatst ongeveer 245 m³/h bij 100 km/h en de Turbo III ongeveer 120 m³/h, maar beide stoppen als het voertuig stilstaat. Als er iemand of iets in een geparkeerd voertuig wacht, baseer de berekening dan op elektrische units en zie windgedreven ventilatoren als bonus."
+   "a": "Alleen voor de rijuren. De Turbo II verplaatst ongeveer 245 m³/h bij 100 km/h en de Turbo III ongeveer 120 m³/h, maar geparkeerd draaien ze alleen bij wind. Als er iemand of iets in een geparkeerd voertuig wacht, baseer de berekening dan op elektrische units en zie windgedreven ventilatoren als bonus."
   },
   {
    "q": "Wat als mijn berekening tussen een Winglet en een volwaardige unit uitkomt?",

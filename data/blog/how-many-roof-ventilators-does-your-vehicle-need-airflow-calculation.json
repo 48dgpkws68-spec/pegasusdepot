@@ -56,7 +56,7 @@
   },
   {
    "q": "Does a wind-driven ventilator count towards the total?",
-   "a": "Only for the driving hours. The Turbo II moves around 245 m³/h at 100 km/h and the Turbo III around 120 m³/h, but both stop when the vehicle stops. If anyone or anything waits inside a parked vehicle, base the calculation on powered units and treat wind-driven vents as a bonus."
+   "a": "Only for the driving hours. The Turbo II moves around 245 m³/h at 100 km/h and the Turbo III around 120 m³/h, but when parked they only turn in a breeze. If anyone or anything waits inside a parked vehicle, base the calculation on powered units and treat wind-driven vents as a bonus."
   },
   {
    "q": "What if my calculation lands between a Winglet and a full-size unit?",

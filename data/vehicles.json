@@ -161,7 +161,7 @@
       "faq": [
         {
           "q": "Electric or wind-driven?",
-          "a": "Wind-driven (Turbo II, Turbo III, exhaust ventilator) is silent, free to run and maintenance-free, but only works while driving. Electric (Le Mans, Round, Winglet) ventilates on demand, also when parked."
+          "a": "Wind-driven (Turbo II, Turbo III, exhaust ventilator) is silent, free to run and maintenance-free, but it needs moving air: it works while you drive and in a breeze, and does very little when you are parked on a still day. Electric (Le Mans, Round, Winglet) ventilates on demand, also when parked."
         },
         {
           "q": "Do you supply fleets and bodybuilders?",
@@ -218,7 +218,7 @@
       "faq": [
         {
           "q": "Are the roof hatches approved for buses?",
-          "a": "The glass is approved under ECE 43R and the electric hatches are EMC approved. The data sheets call the 970 x 530 mm versions an emergency exit according to directive 2001/85/EC. That directive was repealed in 2014 and new buses now follow UN Regulation 107. We have no certificate for that regulation, so ask your inspection body whether the hatch counts as an emergency exit in your bus."
+          "a": "The glass is approved under ECE 43R and the electric hatches are EMC tested to the former directive 2004/104/EC, according to the data sheet. The data sheets call the 970 x 530 mm versions an emergency exit according to directive 2001/85/EC. That directive was repealed in 2014 and new buses now follow UN Regulation 107. We have no certificate for that regulation, so ask your inspection body whether the hatch counts as an emergency exit in your bus."
         },
         {
           "q": "Do the electric hatches work on 12V?",
@@ -241,7 +241,7 @@
         },
         {
           "title": "EMC",
-          "text": "All our motors are EMC approved so they never interfere with medical or radio equipment."
+          "text": "According to the data sheets our motors are EMC tested. Have the finished vehicle checked as well if it carries medical or radio equipment."
         },
         {
           "title": "Working light",

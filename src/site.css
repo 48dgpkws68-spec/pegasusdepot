@@ -834,8 +834,8 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 @media(max-width:400px){:is([lang=de],[lang=fr]) .btn{white-space:normal;text-align:center;line-height:1.25}:is([lang=de],[lang=fr]) .sticky-buy .btn{padding-left:14px;padding-right:14px}}
 @media(max-width:374px){:is([lang=de],[lang=fr]) .sticky-buy .price small{display:none}[lang=de] .h1{font-size:30px;overflow-wrap:break-word;hyphens:auto}:is([lang=de],[lang=fr]) .hcard .btn{font-size:12px;padding-left:4px;padding-right:4px}}
 :is([lang=de],[lang=fr]) :is(h1,h2,h3,.card-title,.tile span){hyphenate-limit-chars:9 4 5;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:5}
-/* German and French: longer words, so the email field and the button of the trade band go below each other at every width */
-:is([lang=de],[lang=fr]) .band form{flex-direction:column;border-radius:20px;padding:10px}:is([lang=de],[lang=fr]) .band form .btn{width:100%}
+/* trade band: the email field and the button go below each other at every width, light text on the dark band */
+.band form{flex-direction:column;border-radius:20px;padding:10px}.band form .btn{width:100%}.band .lead{color:var(--text-inv-2)}.band p.muted{color:var(--text-inv-2)}
 @media(max-width:374px){:is([lang=de],[lang=fr]) #search input{font-size:20px}}
 /* German and French: the tax and shipping note must be easy to read */
 :is([lang=de],[lang=fr]) :is(.price small,.price em,.hc-price small,.vat,.vat b,.ex-lbl,.sku){color:var(--text-2)}:is([lang=de],[lang=fr]) .card--dark .price :is(small,em),:is([lang=de],[lang=fr]) .band .lead{color:var(--text-inv-2)}

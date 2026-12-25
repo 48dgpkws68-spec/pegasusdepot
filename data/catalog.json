@@ -2048,7 +2048,7 @@
     },
     {
       "id": "control-unit",
-      "emc_report": true,
+      "emc_report": false,
       "name": "Roof Hatch Control Unit 30-6000",
       "short_name": "Control Unit",
       "category": "controls",
@@ -2534,7 +2534,7 @@
     },
     {
       "id": "roof-hatch-electric-small",
-      "emc_report": true,
+      "emc_report": false,
       "name": "Electric Glass Roof Hatch 530 x 530, 24V",
       "short_name": "Electric Roof Hatch 530",
       "category": "roof-hatches",
@@ -2630,7 +2630,7 @@
     },
     {
       "id": "roof-hatch-electric-large",
-      "emc_report": true,
+      "emc_report": false,
       "name": "Electric Glass Roof Hatch 970 x 530, 24V",
       "short_name": "Electric Roof Hatch 970",
       "category": "roof-hatches",

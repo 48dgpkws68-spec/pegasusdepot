@@ -487,7 +487,7 @@ def header(depth=0):
             xm_txt = '<b>Holiday break:</b> you can still order. Delivery in the Netherlands and Belgium on 5 January, in other EU countries a few days later.'
         xmas_bar = f'<div class="xmas-bar" style="background:#C9A96A;color:#111;text-align:center;font-size:13px;line-height:1.5;padding:7px 14px">{xm_txt}</div><script>if(new Date()>new Date("{HOLIDAY_END}")){{var x=document.currentScript.previousElementSibling;x&&x.remove()}}</script>'
     return f'''{xmas_bar}
-<div class="announce">__LANG_HINT__<span>{hol('EU shipping from €9.50, Netherlands next day', 'EU shipping from €9.50 per order')}</span><span>{hol('Ships within 24h from stock', 'From stock in the Netherlands')}</span><span>Trade &amp; fleet accounts welcome</span><span>EMC approved · Dutch engineered</span></div>
+<div class="announce">__LANG_HINT__<span>{hol('EU shipping from €9.50, Netherlands next day', 'EU shipping from €9.50 per order')}</span><span>{hol('Ships within 24h from stock', 'From stock in the Netherlands')}</span><span>Trade &amp; fleet accounts welcome</span><span>EMC tested · Dutch engineered</span></div>
 <header class="header"><div class="wrap header-in">
   <a class="logo" href="/{PREFIX}" aria-label="Pegasus Depot home">{LOGO_IMG}<span>PEGASUS<small>DEPOT</small></span></a>
   <ul class="nav">
@@ -610,7 +610,7 @@ def holiday_line():
 def trust_strip():
     return f'''<div class="trust"><div class="wrap trust-in">
   <div class="trust-item">{ICON['truck']}<div><b>{hol('Ships within 24h', 'From Dutch stock')}</b><span>From our Dutch warehouse, across the EU</span></div></div>
-  <div class="trust-item">{ICON['shield']}<div><b>EMC approved motors</b><span>No interference with vehicle electronics</span></div></div>
+  <div class="trust-item">{ICON['shield']}<div><b>EMC tested motors</b><span>Tested for interference with vehicle electronics</span></div></div>
   <div class="trust-item">{ICON['box']}<div><b>Configure on the page</b><span>Switch, valve and floor inlet added in one click</span></div></div>
   <div class="trust-item">{ICON['chat']}<div><b>Specialist advice</b><span>Real answers on cut-outs, voltage and airflow</span></div></div>
 </div></div>'''
@@ -638,7 +638,7 @@ def lemans_spot():
     return f'''<section class="section ivory" id="le-mans"><div class="wrap">
   <div class="split reveal"><div class="media"><img src="{sq(t['images'][0],1000)}" alt="{esc(t['name'])}" loading="lazy"><span class="tag">Le Mans · 850 m³/h</span></div>
   <div><div class="eyebrow">Our bestseller · 12V and 24V</div><h2 class="h2" style="margin:12px 0 16px">Serious airflow for vans, horse trucks and ambulances.</h2><p class="lead">{esc(t['summary'])}</p>
-  <ul class="checks"><li>{ICON['check']}<div><b>Suction and blowing</b>Reversible, 850 m³/h under a low cover of 64 mm.</div></li><li>{ICON['check']}<div><b>EMC approved</b>No interference with the electronics of your vehicle.</div></li><li>{ICON['check']}<div><b>Complete it on the page</b>Switch, speed control and interior valve added in one click.</div></li></ul>
+  <ul class="checks"><li>{ICON['check']}<div><b>Suction and blowing</b>Reversible, 850 m³/h under a low cover of 64 mm.</div></li><li>{ICON['check']}<div><b>EMC tested</b>Tested for interference with the electronics of your vehicle.</div></li><li>{ICON['check']}<div><b>Complete it on the page</b>Switch, speed control and interior valve added in one click.</div></li></ul>
   <div class="price" style="margin:6px 0 18px">{pr2(price_from(t), ex_from(t))}</div>
   <div class="hero-cta">{btns}<a class="link" href="products/le-mans.html" data-umami-event="home-naar-lemans">All voltages and specs {ICON['arrow']}</a></div>{bol}</div></div>
 </div></section>'''
@@ -659,13 +659,13 @@ def page_index():
                     ('turbo-ii', '~245 m³/h at 100 km/h', 'None', '0 W', 'Silent', 'Ø 128 mm', 'Suck while driving'),
                     ('turbo-iii', '~120 m³/h at 100 km/h', 'None', '0 W', 'Silent', 'Ø 80 mm', 'Suck while driving'),
                     ('exhaust-ventilator', 'Venturi', 'None', '0 W', 'Silent', 'max. Ø 140 mm', 'Suck while driving')]
-    h = head('Pegasus Depot · Vehicle Ventilation & Roof Hatches', 'Rooftop ventilators, interior valves, switches, roof hatches and LED lighting for vans, campers, horse trailers, buses and ambulances. Dutch engineered, EMC approved, shipped across Europe from Dutch stock.', 0, lm['images'][2], '', preload=scene(lm['images'][2], 2000))
+    h = head('Pegasus Depot · Vehicle Ventilation & Roof Hatches', 'Rooftop ventilators, interior valves, switches, roof hatches and LED lighting for vans, campers, horse trailers, buses and ambulances. Dutch engineered, EMC tested, shipped across Europe from Dutch stock.', 0, lm['images'][2], '', preload=scene(lm['images'][2], 2000))
     h += jsonld(ORG_LD) + jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": "Pegasus Depot", "url": SITE_URL})
     h += header(0)
     h += f'''
 <section class="hero"><div class="hero-bg" style="background-image:url('{scene(lm['images'][2],2000)}')"></div>
 <div class="wrap hero-in">
-  <div><div class="eyebrow">{hol('Dutch engineered · EMC approved · Ships in 24h', 'Dutch engineered · EMC approved · From Dutch stock')}</div>
+  <div><div class="eyebrow">{hol('Dutch engineered · EMC tested · Ships in 24h', 'Dutch engineered · EMC tested · From Dutch stock')}</div>
     <h1 class="h-display">Engineered airflow for vehicles that <em>work harder.</em></h1>
     <p class="lead">Rooftop ventilators, closable valves, roof hatches and LED lighting for vans, campers, horse trailers, coaches and ambulances. {hol('OEM-grade parts, in stock, shipped within 24h, backed by specialists who know the products.', 'OEM-grade parts, in stock in the Netherlands, backed by specialists who know the products.')}</p>
     <div class="hero-cta"><a class="btn btn-gold btn-lg" href="shop.html?cat=rooftop-ventilators">Shop rooftop ventilators {ICON['arrow']}</a><a class="btn btn-ghost btn-lg" href="#configure">How configuring works</a></div></div>
@@ -1041,7 +1041,7 @@ def page_contact():
     body = f'''
 <section class="page-hero" style="min-height:340px"><img class="bg" src="{scene('assets/media/Magazijn-1.webp',1800)}" alt=""><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <span>Contact</span></div><div class="eyebrow">Contact</div><h1 class="h1">Talk to an engineer, not a bot.</h1><p class="lead">Cut-out sizes, 12V or 24V, how many fans for a 7-metre body: ask us.</p><p class="muted">{hol('We answer within 24 hours on working days.', 'During the holiday break our answer can take longer.')}</p>{talen.answer_language()}</div></section>
 <section class="section ivory"><div class="wrap contact-grid"><div class="info-card">{form_open('Contact form')}<div class="form-row"><div class="field"><label>Name</label><input name="name" required></div><div class="field"><label>Email</label><input type="email" name="email" required></div></div><div class="form-row"><div class="field"><label>Phone</label><input name="phone"></div><div class="field"><label>Vehicle type</label><select name="vehicle">{''.join(f'<option>{esc(v["name"])}</option>' for v in VEHICLES)}<option>Other</option></select></div></div><div class="field"><label>Message</label><textarea name="message" rows="6" placeholder="Tell us about the vehicle, the products you have in mind and any article numbers."></textarea></div><button class="btn btn-gold btn-block">Send message {ICON['arrow']}</button></form></div>
-<div style="display:grid;gap:16px"><div class="info-card"><b>Email</b><span>{esc(BRAND['email'])} · Mon to Fri 08:30 to 17:00 CET</span>{('<b>Phone</b><span>' + esc(BRAND['phone']) + '</span>') if BRAND.get('phone') else ''}<b>Address</b><span>{esc(BRAND['legal']['name'])}<br>{esc(BRAND['address'])}<br>KvK {BRAND['legal']['kvk']} · VAT {BRAND['legal']['vat']}</span></div><div class="info-card"><b>Technical documents</b><span>Most product pages carry a dimensional drawing; technical datasheets and EMC test reports are sent on request within one working day.</span></div><div class="info-card"><b>Returns</b><span>Unused items in original packaging can be returned within 30 days. See <a href="shipping-returns.html" style="text-decoration:underline">shipping &amp; returns</a>.</span></div></div></div></section>'''
+<div style="display:grid;gap:16px"><div class="info-card"><b>Email</b><span>{esc(BRAND['email'])} · Mon to Fri 08:30 to 17:00 CET</span>{('<b>Phone</b><span>' + esc(BRAND['phone']) + '</span>') if BRAND.get('phone') else ''}<b>Address</b><span>{esc(BRAND['legal']['name'])}<br>{esc(BRAND['address'])}<br>KvK {BRAND['legal']['kvk']} · VAT {BRAND['legal']['vat']}</span></div><div class="info-card"><b>Technical documents</b><span>Most product pages carry a dimensional drawing; technical datasheets are sent on request within one working day. Need an EMC test report? Ask us which ones are available for your product.</span></div><div class="info-card"><b>Returns</b><span>Unused items in original packaging can be returned within 30 days. See <a href="shipping-returns.html" style="text-decoration:underline">shipping &amp; returns</a>.</span></div></div></div></section>'''
     return simple_page('contact.html', 'Contact Us: Technical Advice & Quotes', 'Contact Pegasus Depot for technical advice on roof fans, roof hatches and wiring, for quotes and trade accounts. We reply within 24 hours on working days.', body)
 
 DAYS_TXT = {'nl': 'Next working day', 'be': 'Next working day', 'eu1': '2 to 3 working days', 'eu': '3 to 5 working days'}

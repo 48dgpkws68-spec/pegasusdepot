@@ -88,7 +88,7 @@
    "faq": [
     {
      "q": "Elektrisch of windgedreven?",
-     "a": "Windgedreven (Turbo II, Turbo III, afzuigventilator) is stil, kost niets in gebruik en is onderhoudsvrij, maar werkt alleen tijdens het rijden. Elektrisch (Le Mans, Ronde dakventilator, Winglet) ventileert wanneer jij dat wilt, ook stilstaand."
+     "a": "Windgedreven (Turbo II, Turbo III, afzuigventilator) is stil, kost niets in gebruik en is onderhoudsvrij, maar heeft luchtstroom nodig: hij werkt tijdens het rijden en bij wind. Geparkeerd bij windstil weer doet hij nauwelijks iets. Elektrisch (Le Mans, Ronde dakventilator, Winglet) ventileert wanneer jij dat wilt, ook stilstaand."
     },
     {
      "q": "Leveren jullie aan wagenparken en carrosseriebouwers?",
@@ -120,7 +120,7 @@
    "faq": [
     {
      "q": "Zijn de dakluiken goedgekeurd voor bussen?",
-     "a": "Het glas is goedgekeurd volgens ECE 43R en de elektrische luiken zijn EMC-gekeurd. De productbladen noemen de uitvoeringen van 970 x 530 mm een nooduitgang volgens richtlijn 2001/85/EG. Die richtlijn is in 2014 ingetrokken, voor nieuwe bussen geldt nu VN-reglement 107. We hebben geen certificaat volgens dat reglement. Vraag je keuringsinstantie dus of het luik in jouw bus als nooduitgang telt."
+     "a": "Het glas is goedgekeurd volgens ECE 43R en de elektrische luiken zijn volgens het productblad EMC-getest naar de vroegere richtlijn 2004/104/EG. De productbladen noemen de uitvoeringen van 970 x 530 mm een nooduitgang volgens richtlijn 2001/85/EG. Die richtlijn is in 2014 ingetrokken, voor nieuwe bussen geldt nu VN-reglement 107. We hebben geen certificaat volgens dat reglement. Vraag je keuringsinstantie dus of het luik in jouw bus als nooduitgang telt."
     },
     {
      "q": "Werken de elektrische dakluiken op 12V?",
@@ -142,7 +142,7 @@
     },
     {
      "title": "EMC",
-     "text": "Al onze motoren zijn EMC-gekeurd, zodat ze nooit storen op medische of radioapparatuur."
+     "text": "Volgens de productbladen zijn onze motoren EMC-getest. Laat ook het complete voertuig nakijken als er medische of radioapparatuur in zit."
     },
     {
      "title": "Werkverlichting",
