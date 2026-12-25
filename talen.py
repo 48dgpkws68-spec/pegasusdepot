@@ -426,14 +426,29 @@ def page(html, code, canon, request=None):
 def fixed(name, code, **fill):
     """data/<lang>/paginas/<name>.html, with {{x}} filled in and blocks <!--aanvraag--> / <!--open--> for the two modes."""
     h = (ROOT / f'data/{code}/paginas/{name}.html').read_text(encoding='utf-8')
-    rm = request_mode(code); mail = bool(MARKETS.get('ontvangstmail_herroeping'))
-    for k, on in (('aanvraag', rm), ('open', not rm), ('mail', mail), ('geenmail', not mail)):
+    rm = request_mode(code); mail = bool(MARKETS.get('ontvangstmail_herroeping')); eng = code not in checkout_locales()
+    for k, on in (('aanvraag', rm), ('open', not rm), ('mail', mail), ('geenmail', not mail), ('kassaengels', eng)):
         h = re.sub(rf'<!--/?{k}-->', '', h) if on else re.sub(rf'<!--{k}-->[\s\S]*?<!--/{k}-->', '', h)
     h = re.sub(r'\{\{ferien:([\s\S]*?)\}\}(?=\n|<|$)', lambda m: G['hol']('', m.group(1)) if G['HOLIDAY'] else '', h)
     img = f'assets/legal/garantie-{code}.jpg'          # official EU notice on the legal guarantee: shown as soon as the file is there
-    base = {**_base(code), 'nummers': ''.join(f'<p class="lead" style="margin:0 0 16px">{x}</p>' for x in _ids(code)), 'adres': tr(G['BRAND']['legal']['address']), 'garantie_beeld': f'<p><img src="{img}" alt="{L[code]["winkel"].get("garantie_alt", "")}" style="max-width:100%;height:auto;border-radius:12px"></p>' if (ROOT / img).exists() else ''}
+    base = {**_base(code), **_owner(code), 'nummers': ''.join(f'<p class="lead" style="margin:0 0 16px">{x}</p>' for x in _ids(code)), 'adres': tr(G['BRAND']['legal']['address']), 'garantie_beeld': f'<p><img src="{img}" alt="{L[code]["winkel"].get("garantie_alt", "")}" style="max-width:100%;height:auto;border-radius:12px"></p>' if (ROOT / img).exists() else ''}
     h = re.sub(r'\{\{(\w+)\}\}', lambda m: str({**base, **fill}.get(m.group(1), m.group(0))), h)
     return '<!--vast-->' + h + '<!--/vast-->'
+def _owner(code):
+    """Owner, legal form, phone and mediator from data/markets.json ("bedrijf"). Empty as long as they are not filled in: nothing is made up here."""
+    d = {k: H.escape(str(v).strip()) for k, v in (MARKETS.get('bedrijf') or {}).items() if v}; o = d.get('eigenaar', ''); f = d.get('rechtsvorm', ''); n = G['BRAND']['legal']['name']
+    firm = bool(re.search(r'\bB\.?V\.?\b|\bN\.?V\.?\b', f + ' ' + n, re.I))
+    own = {'de': ('Vertreten durch: ' if firm else 'Inhaber: '), 'fr': ('Représentant légal\u00a0: ' if firm else 'Exploitant\u00a0: ')}[code]
+    return {'eigenaar_regel': (f'<br>{own}{o}' if o else '') + (f'<br>{"Rechtsform: " if code == "de" else "Forme juridique" + chr(160) + ": "}{f}' if f else ''),
+            'telefoon_regel': f'<br>{"Telefon: " if code == "de" else "Téléphone" + chr(160) + ": "}{d["telefoon"]}' if d.get('telefoon') else '', 'verantwoordelijk': o or n,
+            'mediateur': f' Si nous n’en trouvons pas, vous pouvez saisir gratuitement le médiateur de la consommation\u00a0: {d["mediateur"]}.' if d.get('mediateur') else ''}
+FERIEN = {'de': 'In der Ferienpause kann die Antwort länger dauern. Ab Montag, 4. Januar, versenden wir wieder.', 'fr': 'Pendant la pause de fin d’année, la réponse peut prendre plus longtemps. Nous expédions de nouveau dès le lundi 4 janvier.'}
+def ferien():
+    """Sentence on the thank-you page while the holiday bar is on; site.js hides it at HOLIDAY_END."""
+    c = G['LANG']
+    return f'<!--vast--><p class="muted" data-hol>{FERIEN[c]}</p><!--/vast-->' if c in NEW and G['HOLIDAY'] else ''
+ANTWOORD = {'de': 'Schreiben Sie uns gern auf Deutsch. Unsere Antwort kann auf Englisch kommen.', 'fr': 'Écrivez-nous en français. Notre réponse peut être en anglais.'}
+def answer_language(): return f'<!--vast--><p class="muted">{ANTWOORD[G["LANG"]]}</p><!--/vast-->' if G['LANG'] in NEW else ''
 def _ids(code):
     m = (MARKETS.get('countries') or {}).get(home(code)) or {}
     names = {'de': ('WEEE-Reg.-Nr.', 'Verpackungsregister LUCID'), 'fr': ('Identifiant unique équipements électriques et électroniques', 'Identifiant unique emballages')}[code]
@@ -460,4 +475,7 @@ def request_extra(code):
     return {'closed': closed(code), 'closedEl': closed_el(code), 'uiAsk': ASK[code], 'uiOpen': OPEN[code]}
 def catalog_extra(code):
     x = L[code]
-    return {'ui': x['js'], 'uiAsk': x['js_req'], 'ask': request_mode(code), 'syn': x['winkel'].get('zoekwoorden', {}), 'paths': {k: ('' if v == 'index.html' else v) for k, v in x['paden'].items()}, 'home': home(code), 'near': x['winkel']['landen_dichtbij'], 'closed': closed(code), 'closedEl': closed_el(code), 'checkout': f'/{code}' if code in checkout_locales() else ''}
+    lab = ('Add to cart', 'Your cart', 'Secure checkout', 'Checkout', 'Review your order.'); pay = next(k for k in x['ui'] if k.startswith('Visa · Mastercard'))
+    words = lambda d: {**{k: d[k] for k in lab}, 'PAY': d[pay]}
+    opn = words(x['ui']); req = {**opn, **words({**x['ui'], **x['ui_req']})}
+    return {'ui': {**opn, **x['js']}, 'uiAsk': {**req, **x['js_req']}, 'ask': request_mode(code), 'syn': x['winkel'].get('zoekwoorden', {}), 'paths': {k: ('' if v == 'index.html' else v) for k, v in x['paden'].items()}, 'home': home(code), 'near': x['winkel']['landen_dichtbij'], 'closed': closed(code), 'closedEl': closed_el(code), 'checkout': f'/{code}' if code in checkout_locales() else ''}

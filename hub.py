@@ -343,9 +343,9 @@ def parts_rows_shop(ids):
         p = b.P[pid]
         for v in p['variants']:
             if v.get('price') is None: continue
-            i = b.variant_image_index(p, v); foto = f'<img src="{b.sq(p["images"][i or 0], 200)}" alt="" loading="lazy">'; anders = ' · ' + T('photo shows another colour', 'foto toont een andere kleur') if i is None and len(b.colours(p)) > 1 else ''; nm = p['short_name'] + (f' · {v["label"]}' if v['label'] != p['short_name'] and len(p['variants']) > 1 else '')
+            i = b.variant_image_index(p, v); foto = f'<img src="{b.sq(p["images"][i or 0], 200)}" alt="" loading="lazy">'; anders = (b.talen.tr('photo shows another colour') if b.LANG in b.talen.NEW else T('photo shows another colour', 'foto toont een andere kleur')) if i is None and len(b.colours(p)) > 1 else ''; nm = p['short_name'] + (f' · {v["label"]}' if v['label'] != p['short_name'] and len(p['variants']) > 1 else '')
             act = (f'<button class="btn btn-dark btn-sm" data-add-sku="{v["sku"]}" data-product="{pid}" data-umami-event="koopknop-klik" data-umami-event-plek="onderdelen" data-umami-event-sku="{v["sku"]}">{T("Add to cart", "In winkelwagen")}</button>' if b.in_stock(v) else f'<a class="btn btn-ghost btn-sm" href="contact.html?levertijd={v["sku"]}">{T("Ask delivery time", "Vraag levertijd")}</a>')
-            out += f'<div class="prow" data-part="{b.esc((v["sku"] + " " + nm + " " + p["name"] + " " + words(pid)).lower())}">{foto}<div class="pr-n"><b><a href="products/{pid}.html{"" if v is p["variants"][0] else "?sku=" + v["sku"]}">{b.esc(nm)}</a></b><span class="pr-s">{v["sku"]}{anders}</span></div><div class="pr-p"><b>{eur(v["price"])}</b> <small>{T("incl. VAT", "incl. btw")}</small></div>{act}</div>'
+            out += f'<div class="prow" data-part="{b.esc((v["sku"] + " " + nm + " " + p["name"] + " " + words(pid)).lower())}">{foto}<div class="pr-n"><b><a href="products/{pid}.html{"" if v is p["variants"][0] else "?sku=" + v["sku"]}">{b.esc(nm)}</a></b><span class="pr-s">{v["sku"]}{anders and f"<!--vast--> · {anders}<!--/vast-->" if b.LANG in b.talen.NEW else anders and " · " + anders}</span></div><div class="pr-p"><b>{eur(v["price"])}</b> <small>{T("incl. VAT", "incl. btw")}</small></div>{act}</div>'
     return out
 def parts_rows_ask(items, extra=''):
     out = ''
