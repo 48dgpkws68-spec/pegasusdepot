@@ -94,11 +94,11 @@
     },
     {
      "q": "Maakt hij veel lawaai?",
-     "a": "Op vol vermogen meet de Le Mans 52 dB(A). Voeg de optionele toerenregelaar toe om hem stil op een fractie van het toerental te laten draaien, wat de meeste camper- en ambulancegebruikers 's nachts doen."
+     "a": "Op vol vermogen meet de Le Mans 52 dB(A). Met de optionele toerenregelaar draait hij 's nachts langzamer en stiller."
     },
     {
      "q": "Is hij waterdicht?",
-     "a": "De Le Mans is ontworpen om bij normaal gebruik zware regen te weerstaan. Voor extreme omstandigheden voeg je het sneeuwfilter toe, dat ook insecten buitenhoudt."
+     "a": "De Le Mans is ontworpen om bij normaal gebruik zware regen te weerstaan. Rijd of sta je in de sneeuw, voeg dan het sneeuwfilter toe."
     },
     {
      "q": "Welke spanning heb ik nodig?",
@@ -282,7 +282,7 @@
    "faq": [
     {
      "q": "Heeft hij een schakelaar nodig?",
-     "a": "Ja, een eenvoudige aan/uit-schakelaar of een van onze 3-standenschakelaars. De Winglet zuigt uitsluitend af, dus je gebruikt maar één stand."
+     "a": "Ja. We raden onze aan/uit-wipschakelaar PD-SW-ROCKER aan, want de Winglet zuigt alleen af."
     },
     {
      "q": "Hoe groot is het gat?",
@@ -486,7 +486,7 @@
    "tagline": "Het afsluitbare plafondventiel voor de Le Mans",
    "summary": "ABS-plafondventiel van Ø 290 mm dat de binnenkant van je Le Mans of Ronde dakventilator afwerkt. Verstelbare lamellen voorkomen tocht; open hem voor volle luchtverplaatsing, sluit hem in de winter. Handbediend of elektrisch (12/24V), in wit, grijs of donkergrijs.",
    "description": [
-    "De V12 is het binnenrozet dat de meeste klanten combineren met de Le Mans. Het dekt de dakopening van 230 mm af met een strak lamellenrooster van Ø 290 mm (slechts 20 mm hoog) dat je met de hand opent en sluit, of elektrisch vanaf je dashboard met de 12/24V-versie. Het dient bovendien als vingerbescherming voor de ventilatorbladen.",
+    "De V12 is ons afsluitbare binnenrozet voor de Le Mans. Het dekt de dakopening van 230 mm af met een strak lamellenrooster van Ø 290 mm (slechts 20 mm hoog) dat je met de hand opent en sluit, of elektrisch vanaf je dashboard met de 12/24V-versie. Het dient bovendien als vingerbescherming voor de ventilatorbladen.",
     "Gemaakt van hoogwaardig ABS is het meer een blikvanger dan zomaar een functionele afdekking. Drie kleurcombinaties laten het in elk interieur opgaan: wit, grijs of donkergrijs. Ontworpen voor voertuigen met een hemelbekleding of plafond.",
     "Tip: bestel de elektrische versie samen met een Le Mans, een 3-standenschakelaar voor de ventilator en een aparte aan/uit-schakelaar voor het ventiel en je hebt een volledig op afstand bediend ventilatiesysteem."
    ],
@@ -934,7 +934,7 @@
    "description": [
     "Gebruik de 30-6000 altijd in combinatie met onze elektrische dakluiken. Deze compacte 24V-bedieningsunit stuurt één of twee luiken aan: open of sluit de voor- en achterzijde onafhankelijk van elkaar en lees de koepelstand af op het groene LED-display.",
     "Veiligheid en comfort zijn ingebouwd. De unit sluit de luiken automatisch zodra de contactsleutel wordt omgedraaid, maar het luik kan bij stilstand nog steeds worden geopend voor ventilatie. Het display heeft een stroombesparingsfunctie en de drukknoppen zijn verlicht met oranje LED's voor bediening in het donker.",
-    "EMC-gekeurd en gehomologeerd volgens EC 2004/104. Voor 12V-voertuigen is op aanvraag een 12V-naar-24V-omvormer leverbaar."
+    "Volgens het productblad is de unit EMC-getest naar richtlijn 2004/104/EG. Die richtlijn is in 2014 ingetrokken, nu geldt VN-reglement nr. 10. Voor 12V-voertuigen is op aanvraag een 12V-naar-24V-omvormer leverbaar."
    ],
    "features": [
     "Bedient 1 of 2 elektrische dakluiken",
@@ -943,19 +943,18 @@
     "Sluit automatisch als het contact wordt uitgeschakeld",
     "Ventilatiestand beschikbaar met contact uit",
     "Drukknoppen verlicht met oranje LED's",
-    "EMC-gekeurd, gehomologeerd EC 2004/104",
+    "EMC-getest volgens het productblad",
     "96 x 49 x 28 mm, 24V"
    ],
    "specs": {
     "Spanning": "24V (12V via omvormer, op aanvraag)",
     "Bedient": "1 of 2 elektrische dakluiken",
     "Afmetingen": "96 x 49 x 28 mm",
-    "Keuringen": "EMC-gekeurd, EC 2004/104",
+    "Keuringen": "EMC-getest naar de vroegere richtlijn 2004/104/EG",
     "Display": "Groene LED's (stand), oranje LED's (knoppen)"
    },
    "badges": [
-    "EMC-gekeurd",
-    "EC 2004/104"
+    "EMC-gekeurd"
    ],
    "faq": [
     {

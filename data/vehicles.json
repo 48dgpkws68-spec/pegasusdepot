@@ -45,7 +45,7 @@
       "faq": [
         {
           "q": "Will a roof fan drain my leisure battery?",
-          "a": "The Winglet draws 3 W. The Round and Le Mans draw 80 W at full speed, but with the Speedcontrol you typically run them at 10 to 20 W overnight."
+          "a": "The Winglet draws 3 W. The Round and Le Mans draw 80 W at full speed, but with the Speedcontrol they run slower at night and use less power."
         },
         {
           "q": "Can I still use my roof rack or solar panels?",
@@ -105,7 +105,7 @@
         },
         {
           "q": "Can I close the vent in winter?",
-          "a": "Yes, with the V12 or Flower Power interior valve. The snow filter keeps snow and insects out of the intake."
+          "a": "Yes, with the V12 or Flower Power interior valve. The snow filter keeps drifting snow out of the intake."
         }
       ]
     },
@@ -120,7 +120,7 @@
       "pains": [
         {
           "title": "Heat build-up in the cargo area",
-          "text": "Parked vans hit 60 °C inside. The Le Mans or a wind-driven Turbo II keeps temperatures and condensation down."
+          "text": "Parked vans hit 60 °C inside. The electric Le Mans moves air while the van stands still. The wind-driven Turbo II takes over on the road and needs no power."
         },
         {
           "title": "Gas bottles & solvents",
@@ -269,7 +269,7 @@
       "faq": [
         {
           "q": "Can the fan run continuously?",
-          "a": "Yes. The Le Mans is designed for continuous duty; with the Speedcontrol it runs quietly at reduced speed for hours."
+          "a": "You can leave it on for hours. With the Speedcontrol it runs slower, quieter and uses less power. The data sheet gives no rating for running day and night, so ask us first if you need that."
         }
       ]
     },
@@ -321,7 +321,7 @@
       "nav": "Marine",
       "eyebrow": "On the water",
       "headline": "Dry cabins, fresh lockers, no mould.",
-      "intro": "Salt, humidity and confined cabins make ventilation essential on board. Compact wind-driven vents for lockers and engine rooms, electric extractors for galleys and heads, and polished metal valves for the interior.",
+      "intro": "Salt, humidity and confined cabins make ventilation essential on board. Compact wind-driven vents for lockers and engine rooms, electric extractors for galleys and heads, and closable interior valves.",
       "hero": "assets/media/SANY0043.jpg",
       "pains": [
         {

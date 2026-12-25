@@ -68,6 +68,7 @@ _ui_pat = [(re.compile('^' + re.sub(r'\\\{(\w+)\\\}', r'(?P<\1>.+?)', re.escape(
 UNTRANSLATED = {}
 def tr(s):
     """Translate one UI string (already unescaped). Returns the input when no translation exists."""
+    if LANG in talen.NEW: return talen.tr(s)
     if LANG != 'nl': return s
     t = s.strip()
     if not t or not re.search(r'[A-Za-z]{2}', t): return s
@@ -135,23 +136,16 @@ def apply_nl():
     BLOG.sort(key=lambda a: a['date'], reverse=True)
 
 # pages whose file name differs per language
-import hub
+import hub, talen
 hub.setup(globals())
 PAGE_NL = {'withdraw.html': 'herroepen.html', **hub.PAGES_NL}
 PAGE_EN = {v: k for k, v in PAGE_NL.items()}
 def withdraw_page(): return 'herroepen.html' if LANG == 'nl' else 'withdraw.html'
 
-def alt_url(path):
-    """Absolute URL of the same page in the other language (path relative to the site root, without prefix)."""
-    if path.startswith('blog/') and path != 'blog/':
-        slug = path[5:-5]
-        slug = (SLUG_NL if LANG == 'en' else SLUG_EN).get(slug, slug); path = f'blog/{slug}.html'
-    if path == 'index.html': path = ''
-    path = (PAGE_NL if LANG == 'en' else PAGE_EN).get(path, path)
-    return f'{SITE_URL}/nl/{path}' if LANG == 'en' else f'{SITE_URL}/{path}'
 NL_MONTHS = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
 def fmt_date(iso):
     d = _dt2.date.fromisoformat(iso)
+    if LANG in talen.NEW: return talen.date(d, LANG)
     return f'{d.day} {NL_MONTHS[d.month - 1]} {d.year}' if LANG == 'nl' else d.strftime('%-d %B %Y')
 SITE_URL = 'https://' + BRAND['domain']
 IMG_OUT = ROOT / 'assets/img'
@@ -160,7 +154,7 @@ IMG_OUT.mkdir(parents=True, exist_ok=True)
 (ROOT / 'assets/js').mkdir(parents=True, exist_ok=True)
 for d in ['products', 'bundles', 'vehicles']:
     (ROOT / d).mkdir(exist_ok=True)
-VERSION = '20'
+VERSION = '22'
 import datetime as _dt
 BUILD_DATE = _dt.date.today().isoformat()
 PAYMENT_METHODS = 'Visa · Mastercard · American Express · Bancontact · Klarna · PayPal · Apple Pay · Google Pay'
@@ -294,6 +288,7 @@ def pr2(incl, ex=None, cls='pr'):
 
 def money(n):
     if n is None: return 'Offerte' if LANG == 'nl' else 'Quote'
+    if LANG in talen.NEW: return talen.money(n, LANG)
     s = f'{n:,.2f}'
     if s.endswith('.00'): s = s[:-3]
     if LANG == 'nl': s = s.replace(',', '\x00').replace('.', ',').replace('\x00', '.')
@@ -343,10 +338,13 @@ def voltages(p):
 def colours(p):
     cols = []
     for v in p['variants']:
-        c = (v.get('options') or {}).get('Colour') or (v.get('options') or {}).get('Kleur')
+        c = colour_of(v.get('options') or {})
         if c and c not in cols: cols.append(c)
     return cols
-SWATCH = {'white': '#FFFFFF', 'black': '#111111', 'grey': '#9A9A9A', 'light grey': '#CFCFCF', 'dark grey': '#55585C', 'light grey / dark grey': 'linear-gradient(90deg,#CFCFCF 50%,#55585C 50%)', 'wit': '#FFFFFF', 'zwart': '#111111', 'grijs': '#9A9A9A', 'lichtgrijs': '#CFCFCF', 'donkergrijs': '#55585C'}
+def colour_of(opts): return next((opts[k] for k in ('Colour', 'Kleur', 'Farbe', 'Couleur') if opts.get(k)), None)
+SWATCH = {'white': '#FFFFFF', 'black': '#111111', 'grey': '#9A9A9A', 'light grey': '#CFCFCF', 'dark grey': '#55585C', 'light grey / dark grey': 'linear-gradient(90deg,#CFCFCF 50%,#55585C 50%)', 'wit': '#FFFFFF', 'zwart': '#111111', 'grijs': '#9A9A9A', 'lichtgrijs': '#CFCFCF', 'donkergrijs': '#55585C',
+          'weiß': '#FFFFFF', 'schwarz': '#111111', 'grau': '#9A9A9A', 'hellgrau': '#CFCFCF', 'dunkelgrau': '#55585C', 'hellgrau / dunkelgrau': 'linear-gradient(90deg,#CFCFCF 50%,#55585C 50%)',
+          'blanc': '#FFFFFF', 'noir': '#111111', 'gris': '#9A9A9A', 'gris clair': '#CFCFCF', 'gris foncé': '#55585C', 'gris clair / gris foncé': 'linear-gradient(90deg,#CFCFCF 50%,#55585C 50%)'}
 
 ICON = {
  'arrow': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
@@ -378,7 +376,7 @@ def rel(depth):
     return '../' * depth
 
 PRIVATE = json.load(open(ROOT / 'data/private.json')) if (ROOT / 'data/private.json').exists() else {}
-ANALYTICS_HTML = PRIVATE.get('analytics_html', '')
+ANALYTICS_HTML = PRIVATE.get('analytics_html', '')   # not on the German and French pages: those use only our own counter without cookies
 # site verification tags (Search Console, Bing) live in data/private.json: {"gsc_meta": "...", "bing_meta": "..."}
 VERIFY_HTML = (f'<meta name="google-site-verification" content="{PRIVATE["gsc_meta"]}">' if PRIVATE.get('gsc_meta') else '') + (f'<meta name="msvalidate.01" content="{PRIVATE["bing_meta"]}">' if PRIVATE.get('bing_meta') else '')
 # sinds 15 dec 2026 eigen ontvanger (opslag, push, mail); via FormSubmit kwam nooit iemand op thank-you.html
@@ -387,6 +385,7 @@ def form_open(subject, depth=0, cls='form', extra=''):
     r = rel(depth)
     return (f'<form class="{cls}" action="#" method="POST" data-fs="{FORM_ENDPOINT_B64}" {extra}>'
             f'<input type="hidden" name="formulier" value="{esc(subject)}"><input type="hidden" name="_subject" value="{esc(subject)}"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">'
+            + (f'<input type="hidden" name="taal" value="{LANG}">' if LANG in talen.NEW else '') +
             f'<input type="hidden" name="_next" value="{SITE_URL}/{PREFIX}thank-you.html?form=1"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">')
 
 def jsonld(obj):
@@ -398,15 +397,18 @@ def in_stock(v):
 def avail(vs): return 'https://schema.org/' + ('InStock' if any(in_stock(v) for v in vs) else 'OutOfStock')
 def buyable(v):
     """True when the checkout can hand this variant to Shopify (otherwise the cart sends the customer to the contact page)."""
+    if talen.request_mode(LANG): return False  # this shop takes requests for its home country: no offers in structured data, no product feed
     if not SHOPIFY: return True
     sku = SKU_ALIAS.get(v['sku'], v['sku'])
     return sku in SHOPIFY.get('variants', {})
 UNBUYABLE = set()
 def variant_url(p, v, base):
     """Link that opens the product page on this variant, so the visible price matches the feed. The canonical stays without sku."""
-    return f"{base}products/{p['id']}.html" + ('' if v is p['variants'][0] else '?sku=' + v['sku'])
+    page = f"products/{p['id']}.html"
+    if LANG in talen.NEW and base.endswith('/' + PREFIX): base, page = base[:-len(PREFIX)], talen.path_of(LANG, page)  # feeds: own address per language
+    return base + page + ('' if v is p['variants'][0] else '?sku=' + v['sku'])
 def product_ld(p):
-    UNBUYABLE.update(v['sku'] for v in p['variants'] if v.get('price') is not None and not buyable(v))
+    if not talen.request_mode(LANG): UNBUYABLE.update(v['sku'] for v in p['variants'] if v.get('price') is not None and not buyable(v))
     offers = [{"@type": "Offer", "sku": v['sku'], "name": v['label'], "price": f"{v['price']:.2f}", "priceCurrency": "EUR", "availability": avail([v]), "itemCondition": "https://schema.org/NewCondition", "url": variant_url(p, v, SITE_URL + '/'), "shippingDetails": {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "NL"}}, **({"gtin13": v['gtin']} if v.get('gtin') else {})} for v in p['variants'] if v.get('price') is not None and buyable(v)]
     d = {"@context": "https://schema.org", "@type": "Product", "name": p['name'], "sku": p['variants'][0]['sku'], "description": p['summary'], "brand": {"@type": "Brand", "name": p.get("brand") or "Pegasus Depot"}, "image": [f"{SITE_URL}/{sq(p['images'][0], 1400)}"], "category": CAT[p['category']]['name'], "url": f"{SITE_URL}/products/{p['id']}.html"}
     for o in offers:
@@ -424,6 +426,13 @@ SOCIAL = [('Instagram', 'https://www.instagram.com/pegasusdepot/'), ('LinkedIn',
 ORG_LD = {"@context": "https://schema.org", "@type": "OnlineStore", "name": "Pegasus Depot", "url": SITE_URL, "logo": SITE_URL + "/icon-512.png", "email": BRAND['email'], "sameAs": [u for _, u in SOCIAL], "legalName": BRAND['legal']['name'], "vatID": BRAND['legal']['vat'], "identifier": "KvK " + BRAND['legal']['kvk'], "address": {"@type": "PostalAddress", "streetAddress": "Kazemat 7", "postalCode": "3905 NR", "addressLocality": "Veenendaal", "addressCountry": "NL"}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": BRAND['email'], "availableLanguage": ["English", "Dutch"]}, "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "NL", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 30}, "areaServed": "EU", "description": "Premium vehicle ventilation, roof hatches and interior LED lighting for vans, campers, horse trailers, buses and ambulances."}
 
 # ---------------------------------------------------------------- layout
+def fonts(r):
+    """German and French pages load the fonts from our own server: no request to Google before the visitor agrees."""
+    if LANG in talen.NEW:
+        return f'<link rel="preload" href="{r}assets/fonts/manrope-latin.woff" as="font" type="font/woff" crossorigin>\n<link rel="stylesheet" href="{r}assets/css/letters.css?v={VERSION}">'
+    return '''<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">'''
+
 def head(title, desc, depth=0, og_image=None, canonical=None, noindex=False, preload=None, og_type='website', extra_meta=''):
     r = rel(depth)
     if len(title) > 60 and title.endswith(' · Pegasus Depot'): title = title[:-len(' · Pegasus Depot')]
@@ -443,10 +452,9 @@ def head(title, desc, depth=0, og_image=None, canonical=None, noindex=False, pre
 <link rel="canonical" href="{SITE_URL}/{PREFIX}{canonical or ''}">__HREFLANG__
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="{og_type}"><meta property="og:url" content="{SITE_URL}/{PREFIX}{canonical or ''}"><meta property="og:image" content="{SITE_URL}/{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:image" content="{SITE_URL}/{og}"><meta property="og:site_name" content="Pegasus Depot"><meta name="twitter:card" content="summary_large_image">{extra}{extra_meta}
 <meta name="theme-color" content="#0B0C0E">
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">{VERIFY_HTML}{ANALYTICS_HTML}
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">{VERIFY_HTML}{"" if LANG in talen.NEW else ANALYTICS_HTML}
 <script defer src="https://stats.1v1battles.com/nv.js" data-website-id="60d32155-afb8-4ccb-9e4f-1d437df92088"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap">
+{fonts(r)}
 <link rel="stylesheet" href="{r}assets/css/site.css?v={VERSION}">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -479,7 +487,7 @@ def header(depth=0):
             xm_txt = '<b>Holiday break:</b> you can still order. Delivery in the Netherlands and Belgium on 5 January, in other EU countries a few days later.'
         xmas_bar = f'<div class="xmas-bar" style="background:#C9A96A;color:#111;text-align:center;font-size:13px;line-height:1.5;padding:7px 14px">{xm_txt}</div><script>if(new Date()>new Date("{HOLIDAY_END}")){{var x=document.currentScript.previousElementSibling;x&&x.remove()}}</script>'
     return f'''{xmas_bar}
-<div class="announce"><a class="lang-hint" href="__ALT_URL__" hreflang="{'nl' if LANG == 'en' else 'en'}" lang="{'nl' if LANG == 'en' else 'en'}">{'Nederlands? Bekijk deze site in het Nederlands' if LANG == 'en' else 'English? View this site in English'}</a><span>{hol('EU shipping from €9.50, Netherlands next day', 'EU shipping from €9.50 per order')}</span><span>{hol('Ships within 24h from stock', 'From stock in the Netherlands')}</span><span>Trade &amp; fleet accounts welcome</span><span>EMC approved · Dutch engineered</span></div>
+<div class="announce">__LANG_HINT__<span>{hol('EU shipping from €9.50, Netherlands next day', 'EU shipping from €9.50 per order')}</span><span>{hol('Ships within 24h from stock', 'From stock in the Netherlands')}</span><span>Trade &amp; fleet accounts welcome</span><span>EMC approved · Dutch engineered</span></div>
 <header class="header"><div class="wrap header-in">
   <a class="logo" href="/{PREFIX}" aria-label="Pegasus Depot home">{LOGO_IMG}<span>PEGASUS<small>DEPOT</small></span></a>
   <ul class="nav">
@@ -498,7 +506,7 @@ def header(depth=0):
     <li><a href="{r}about.html">About</a></li>
   </ul>
   <div class="hdr-actions">
-    <div class="lang" role="group" aria-label="Language / Taal" title="{'Switch to Dutch' if LANG == 'en' else 'Overschakelen naar Engels'}">{'<span class="on" lang="en">EN</span><a href="__ALT_URL__" hreflang="nl" lang="nl" data-lang="nl">NL</a>' if LANG == 'en' else '<a href="__ALT_URL__" hreflang="en" lang="en" data-lang="en">EN</a><span class="on" lang="nl">NL</span>'}</div>
+    __LANG_MENU__
     <a href="#" class="icon-btn" data-open-search aria-label="Search">{ICON['search']}</a>
     <a href="#" class="icon-btn" data-open-cart aria-label="Cart">{ICON['bag']}<span class="cart-count"></span></a>
     <button class="icon-btn burger" id="burger" aria-label="Menu">{ICON['menu']}</button>
@@ -506,7 +514,7 @@ def header(depth=0):
 </div></header>
 <nav class="mnav" id="mnav" aria-label="Mobile">
   <div class="top"><a class="logo" href="/{PREFIX}">{LOGO_IMG}<span>PEGASUS<small>DEPOT</small></span></a><button class="icon-btn" id="mnav-close" aria-label="Close">{ICON['close']}</button></div>
-  <a class="row lang-row" href="__ALT_URL__" hreflang="{'nl' if LANG == 'en' else 'en'}" lang="{'nl' if LANG == 'en' else 'en'}">{'Nederlands: bekijk de site in het Nederlands' if LANG == 'en' else 'English: view the site in English'}</a>
+  __LANG_ROWS__
   <a class="row" href="{r}shop.html">Shop all products</a>
   <h5>Categories</h5>{''.join(f'<a class="row" href="{r}shop.html?cat={c["id"]}">{esc(c["name"])}</a>' for c in CATS)}
   <a class="row" href="{r}{hub.url(hub.PARTS)}">Spare parts by article number</a>
@@ -515,7 +523,7 @@ def header(depth=0):
 </nav>
 <div class="search" id="search"><button class="icon-btn search-close" id="search-close" aria-label="Close">{ICON['close']}</button><div class="search-in"><input id="search-input" type="search" aria-label="Search products" placeholder="Search products or article numbers…" autocomplete="off"><div class="search-res" id="search-res"></div></div></div>
 <div class="overlay" id="overlay"></div>
-<div class="lang-bar" id="lang-bar" hidden data-alt="__ALT_URL__"></div>
+<div class="lang-bar" id="lang-bar" hidden data-alts="__ALTS__"></div>
 <aside class="drawer" id="drawer" aria-label="Cart">
   <div class="drawer-head"><b>Your cart</b><button class="icon-btn" data-close-cart aria-label="Close" style="color:var(--text)">{ICON['close']}</button></div>
   <div class="ship-bar" style="display:none"><span id="ship-txt"></span></div>
@@ -533,10 +541,10 @@ def footer(depth=0):
   <div class="footer-grid">
     <div><a class="logo" href="/{PREFIX}">{LOGO_IMG}<span>PEGASUS<small>DEPOT</small></span></a>
       <p style="margin-top:16px;max-width:34ch">Dutch online store for premium ventilation, roof hatches and interior lighting for vehicles that work harder. Shipped across Europe from our stock in the Netherlands.</p>
-      <p style="margin-top:14px;color:var(--text-inv)">{esc(BRAND['email'])}<br>{(esc(BRAND['phone']) + '<br>') if BRAND.get('phone') else ''}{esc(BRAND['address'])}</p><p style="margin-top:10px;font-size:12px;color:var(--text-inv)">{esc(BRAND['legal']['name'])} · {esc(BRAND['legal']['address'])}<br>KvK {BRAND['legal']['kvk']} · VAT {BRAND['legal']['vat']}</p><p style="margin-top:16px"><a class="undo-link" href="{r}{withdraw_page()}">Undo my purchase</a></p></div>
+      <p style="margin-top:14px;color:var(--text-inv)">{esc(BRAND['email'])}<br>{(esc(BRAND['phone']) + '<br>') if BRAND.get('phone') else ''}{esc(BRAND['address'])}</p><p style="margin-top:10px;font-size:12px;color:var(--text-inv)">{esc(BRAND['legal']['name'])} · {esc(BRAND['legal']['address'])}<br>KvK {BRAND['legal']['kvk']} · VAT {BRAND['legal']['vat']}{talen.footer_ids()}</p><p style="margin-top:16px"><a class="undo-link" href="{r}{withdraw_page()}">Undo my purchase</a></p></div>
     <div><h5>Shop</h5>{''.join(f'<a href="{r}shop.html?cat={c["id"]}">{esc(c["name"])}</a>' for c in CATS)}<a href="{r}{hub.url(hub.VAN)}">Roof hatch for van and camper</a><a href="{r}{hub.url(hub.BUS)}">Roof hatch for bus and coach</a><a href="{r}{hub.url(hub.PARTS)}">Spare parts by article number</a></div>
     <div><h5>By vehicle</h5>{''.join(f'<a href="{r}vehicles/{v["id"]}.html">{esc(v["nav"])}</a>' for v in VEHICLES)}</div>
-    <div><h5>Company</h5><a href="{r}about.html">About us</a><a href="{r}blog.html">Guides &amp; advice</a><a href="{r}trade.html">Trade &amp; fleet accounts</a><a href="{r}contact.html">Contact</a><a href="{r}shipping-returns.html">Shipping &amp; returns</a><a href="{r}terms.html">Terms &amp; warranty</a><a href="{r}privacy.html">Privacy</a></div>
+    <div><h5>Company</h5><a href="{r}about.html">About us</a><a href="{r}blog.html">Guides &amp; advice</a><a href="{r}trade.html">Trade &amp; fleet accounts</a><a href="{r}contact.html">Contact</a><a href="{r}shipping-returns.html">Shipping &amp; returns</a><a href="{r}terms.html">Terms &amp; warranty</a><a href="{r}privacy.html">Privacy</a>{talen.footer_link(r)}</div>
     <div><h5>Why Pegasus Depot</h5><p>✓ OEM-grade products<br>✓ EMC tested motors<br>{hol('✓ Ships within 24h from NL', '✓ From stock in NL')}<br>✓ 2-year warranty<br>✓ Trade pricing for fleets and bodybuilders</p>
       <div class="pay" style="margin-top:16px"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>BANCONTACT</span><span>KLARNA</span><span>PAYPAL</span></div>
       <p class="social" style="margin-top:16px">{''.join(f'<a href="{u}" rel="noopener" target="_blank">{n}</a>' for n, u in SOCIAL)}</p></div>
@@ -551,7 +559,7 @@ def footer(depth=0):
 def card(p, depth=0, dark=False):
     r = rel(depth)
     pf = price_from(p)
-    badges = ''.join(f'<span class="badge {"gold" if b in ("Bestseller","Most popular","New","Populairst","Nieuw") else ""}">{esc(b)}</span>' for b in p.get('badges', [])[:2])
+    badges = ''.join(f'<span class="badge {"gold" if b in ("Bestseller","Most popular","New","Populairst","Nieuw","Neu","Meilleure vente","Nouveau") else ""}">{esc(b)}</span>' for b in p.get('badges', [])[:2])
     cols = colours(p)
     sw = ''.join(f'<i class="swatch" style="background:{SWATCH.get(c.lower(),"#ddd")}" title="{esc(c)}"></i>' for c in cols[:4])
     first = next((v for v in p['variants'] if v.get('price') is not None), p['variants'][0])
@@ -611,7 +619,7 @@ def trust_strip():
 def turbo_spot():
     """Uitgelicht op home: Turbo III (sinds 1 nov 2026, de enige die nu echt verkoopt via bol). Directe kleurknoppen in de eigen winkelwagen."""
     t = P['turbo-iii']
-    COL_EN = {'Wit': 'White', 'Zwart': 'Black'}  # NL-overlay vertaalt het label al; de knoptekst gaat via nl.json
+    COL_EN = {'Wit': 'White', 'Zwart': 'Black', 'Weiß': 'White', 'Schwarz': 'Black', 'Blanc': 'White', 'Noir': 'Black'}  # NL-overlay vertaalt het label al; de knoptekst gaat via nl.json
     btns = ''.join(f'<button class="btn {"btn-dark" if i == 0 else "btn-ghost"}" data-add-sku="{v["sku"]}" data-product="turbo-iii">Add {COL_EN.get(v["label"], v["label"]).lower()} to cart</button>' for i, v in enumerate(t['variants']))
     return f'''<section class="section ivory-2" id="turbo-iii"><div class="wrap">
   <div class="split reveal"><div class="media"><img src="{sq(t['images'][0],1000)}" alt="{esc(t['name'])}" loading="lazy"><span class="tag">Turbo III · Ø 80 mm</span></div>
@@ -734,6 +742,12 @@ def page_index():
     h += footer(0)
     return h
 
+def light_guide():
+    """Link to the guide about ceiling lights; German and French have it only when that guide is translated."""
+    s = '12v-24v-led-ceiling-light-for-campers-buses-and-ambulances'
+    if LANG in talen.NEW and not talen.exists(LANG, f'blog/{s}.html'): return ''
+    return f' <a href="blog/{"12v-24v-led-plafondlamp-voor-camper-bus-en-ambulance" if LANG == "nl" else s}.html" data-umami-event="verlichting-klik" data-umami-event-plek="gids" style="color:var(--gold);text-decoration:underline">Which ceiling light fits?</a>'
+
 def page_shop():
     h = head('Shop all vehicle ventilation products · Pegasus Depot', 'All rooftop ventilators, interior valves, switches, roof hatches, floor vents and LED lighting. Filter by category, vehicle type and voltage.', 0, P['le-mans']['images'][2], 'shop.html')
     h += header(0)
@@ -747,12 +761,12 @@ def page_shop():
     <div><h5>Search</h5><input id="shop-q" type="search" aria-label="Filter products" placeholder="Name or article number" style="width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff"></div>
     <div><h5>Category</h5>{cat_f}</div>
     <div><h5>Vehicle</h5>{veh_f}</div>
-    <div><h5>Power</h5>{volt_f}</div>
+    <div><h5>{'Power supply' if LANG in talen.NEW else 'Power'}</h5>{volt_f}</div>
     <div class="filter-actions"><button class="btn btn-ghost btn-sm" id="clear-f">Clear filters</button><button class="btn btn-dark btn-sm mob-filter" id="apply-f">Show results</button></div>
   </aside>
   <div>
     <div class="shop-top"><div><span id="shop-count" style="font-weight:700"></span> <span class="muted">· prices incl. 21% VAT, ex VAT shown underneath</span></div><div style="display:flex;gap:10px"><button class="btn btn-ghost btn-sm mob-filter" id="mob-filter">Filters</button><select id="sort" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name">Name A to Z</option></select></div></div>
-    <p class="light-line" style="font-size:14px;color:var(--text-2);margin:0 2px 16px;line-height:1.6"><b>Also lighting for your vehicle</b> <a href="?cat=lighting" data-umami-event="verlichting-klik" data-umami-event-plek="shop" style="color:var(--gold);text-decoration:underline">LED dome lights, reading lights and rock lights, 12V and 24V</a>. <a href="blog/{'12v-24v-led-plafondlamp-voor-camper-bus-en-ambulance' if PREFIX else '12v-24v-led-ceiling-light-for-campers-buses-and-ambulances'}.html" data-umami-event="verlichting-klik" data-umami-event-plek="gids" style="color:var(--gold);text-decoration:underline">Which ceiling light fits?</a></p>
+    <p class="light-line" style="font-size:14px;color:var(--text-2);margin:0 2px 16px;line-height:1.6"><b>Also lighting for your vehicle</b> <a href="?cat=lighting" data-umami-event="verlichting-klik" data-umami-event-plek="shop" style="color:var(--gold);text-decoration:underline">LED dome lights, reading lights and rock lights, 12V and 24V</a>.{light_guide()}</p>
     {hub.shop_line()}
     <div class="grid grid-3" id="shop-grid">{''.join(card(p) for p in sorted(PRODUCTS, key=lambda p: {'turbo-iii': 0, 'le-mans': 1}.get(p['id'], 2)))}</div>
   </div>
@@ -790,7 +804,7 @@ def page_product(p):
     g0 = variant_image_index(p, p['variants'][0]) or 0  # start on the photo of the preselected variant
     thumbs = ''.join(f'<button class="{"on" if i==g0 else ""}" data-src="{r}{src}" {"data-scene=1" if sc else ""} aria-label="Image {i+1}"><img src="{r}{small}" alt="{esc(p["name"])} {i+1}" class="{"scene" if sc else ""}" loading="lazy"></button>' for i, (src, sc, small) in enumerate(gal))
     gal = [(src, sc) for src, sc, _ in gal]
-    badges = ''.join(f'<span class="badge {"gold" if b in ("Bestseller","New","Nieuw") else ""}">{esc(b)}</span>' for b in p.get('badges', []))
+    badges = ''.join(f'<span class="badge {"gold" if b in ("Bestseller","New","Nieuw","Neu","Meilleure vente","Nouveau") else ""}">{esc(b)}</span>' for b in p.get('badges', []))
     opts_html = ''
     for k in opt_names:
         opts_html += f'<div class="opt-group"><h6>{esc(k)} <span data-opt-label="{esc(k)}"></span></h6><div class="opts" data-opt="{esc(k)}"></div></div>'
@@ -878,7 +892,7 @@ def page_product(p):
     _pf0 = price_from(p)
     vat_txt = ('<b id="pdp-ex">' + money(ex_from(p)) + '</b> ex VAT · ' if _pf0 is not None else '') + ('shipping ' + money(BRAND['shipping']['oversize_price']) + ' for one hatch, to every EU country' if oversize else 'shipping from €9.50 · ex-VAT invoicing for trade accounts')
     rating_txt = ('EMC test report available · ' if p.get('emc_report') else ('Dimensional drawing on this page · ' if p.get('drawing') else '')) + '2-year warranty · 30-day returns'
-    if 'New' in p.get('badges', []) or 'Nieuw' in p.get('badges', []): rating_txt = 'New in the range · 2-year warranty · 30-day returns'
+    if {'New', 'Nieuw', 'Neu', 'Nouveau'} & set(p.get('badges', [])): rating_txt = 'New in the range · 2-year warranty · 30-day returns'
     elif p['category'] == 'indoor-climate': rating_txt = 'Indoor climate · 2-year warranty · 30-day returns'
     _pv = [v for v in p['variants'] if v.get('price') is not None]
     _pm = (f'<meta property="product:price:amount" content="{_pv[0]["price"]:.2f}"><meta property="product:price:currency" content="EUR">' if _pv else '') + f'<meta property="og:image:alt" content="{esc(p["name"])}">'
@@ -902,7 +916,7 @@ def page_product(p):
     {unit_html}
     <div class="buy-row">{qty_html}{buy_btn}</div>
     {'' if quote else out_html}
-    {'' if quote else ship_line + hub.product_line(p, r)}
+    {talen.market_note(p, r)}{'' if quote else ship_line + hub.product_line(p, r)}
     {'' if quote else biz_line + bol_line + parts_line}
     {upsell}
     {addons_html}
@@ -977,16 +991,16 @@ def page_bundle(b):
 
 def page_vehicle(v):
     depth = 1; r = rel(depth)
-    prods = [P[i] for i in v['products'] if i in P]
+    prods = [P[i] for i in v['products'] if i in P]; nav_l = v.get('nav_in_zin') or v['nav'].lower()  # German nouns keep their capital
     bundles = [B[i] for i in v['bundles'] if i in B]
-    faq_html = ('<section class="section white"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">FAQ</div><h2 class="h2">Questions about ' + esc(v['nav'].lower()) + '.</h2></div></div>' + faq_block(v['faq']) + '</div></section>') if v.get('faq') else ''
+    faq_html = ('<section class="section white"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">FAQ</div><h2 class="h2">Questions about ' + esc(nav_l) + '.</h2></div></div>' + faq_block(v['faq']) + '</div></section>') if v.get('faq') else ''
     h = head(f'Ventilation for {v["name"]} · Pegasus Depot', v['intro'], depth, v['hero'], f'vehicles/{v["id"]}.html')
     h += header(depth)
     h += f'''
-<section class="page-hero"><img class="bg" src="{r}{scene(v['hero'],1800)}" alt="{esc(v['name'])}"><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <span>Shop by vehicle</span> / <span>{esc(v['name'])}</span></div><div class="eyebrow">{esc(v['eyebrow'])}</div><h1 class="h1">{nb(esc(v['headline']))}</h1><p class="lead">{esc(v['intro'])}</p><div class="hero-cta"><a class="btn btn-gold" href="#products">Recommended products {ICON['arrow']}</a><a class="btn btn-ghost" href="#products">All products for {esc(v['nav'].lower())}</a></div></div></section>
+<section class="page-hero"><img class="bg" src="{r}{scene(v['hero'],1800)}" alt="{esc(v['name'])}"><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <span>Shop by vehicle</span> / <span>{esc(v['name'])}</span></div><div class="eyebrow">{esc(v['eyebrow'])}</div><h1 class="h1">{nb(esc(v['headline']))}</h1><p class="lead">{esc(v['intro'])}</p><div class="hero-cta"><a class="btn btn-gold" href="#products">Recommended products {ICON['arrow']}</a><a class="btn btn-ghost" href="#products">All products for {esc(nav_l)}</a></div></div></section>
 <section class="section ivory"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">The challenge</div><h2 class="h2">What goes wrong without proper airflow.</h2></div></div>
 <div class="pain-grid">{''.join(f'<div class="pain"><div class="num">0{i+1}</div><b>{esc(x["title"])}</b><p>{esc(x["text"])}</p></div>' for i,x in enumerate(v['pains']))}</div></div></section>
-<section class="section ivory" id="products"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Products</div><h2 class="h2">Everything we recommend for {esc(v['nav'].lower())}.</h2></div><a class="link" href="{r}shop.html?veh={v['id']}">Filter the shop {ICON['arrow']}</a></div><div class="grid">{''.join(card(p, depth) for p in prods)}</div>{('<div style="margin-top:34px">' + hub.hatch_band('voertuig-' + v['id'], r) + '</div>') if 'roof-hatch-manual-large' in v['products'] or v['id'] == 'ambulance-emergency' else ''}</div></section>
+<section class="section ivory" id="products"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Products</div><h2 class="h2">Everything we recommend for {esc(nav_l)}.</h2></div><a class="link" href="{r}shop.html?veh={v['id']}">Filter the shop {ICON['arrow']}</a></div><div class="grid">{''.join(card(p, depth) for p in prods)}</div>{('<div style="margin-top:34px">' + hub.hatch_band('voertuig-' + v['id'], r) + '</div>') if 'roof-hatch-manual-large' in v['products'] or v['id'] == 'ambulance-emergency' else ''}</div></section>
 {faq_html}
 <section class="section ivory-2"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Other vehicles</div><h2 class="h2">Also built for.</h2></div></div><div class="veh-grid">{''.join(vehicle_tile(x, depth) for x in VEHICLES if x['id']!=v['id'])}</div></div></section>
 {newsletter(depth)}'''
@@ -1100,7 +1114,7 @@ def page_checkout():
 <section class="section ivory"><div class="wrap checkout"><div><div class="eyebrow">Checkout</div><h1 class="h1" style="margin:12px 0 8px">Review your order.</h1><p class="muted" style="margin-bottom:26px" id="co-next">Next: delivery address and payment on our secure checkout.</p>
 <form class="form" id="checkout-form"><h2 class="h4">Delivery country</h2><div class="field"><label>Country</label><select id="co-country"><optgroup label="European Union: order online">{eu_opts}</optgroup><optgroup label="Outside the EU: quote first">{out_opts}</optgroup></select></div><p class="muted" id="co-delivery" style="font-size:13px;margin:-4px 2px 14px;line-height:1.6" aria-live="polite"></p>
 <div id="co-pay"><h2 class="h4" style="margin-top:10px">Payment</h2><div class="pill-row"><span class="pill">Visa / Mastercard</span><span class="pill">American Express</span><span class="pill">Bancontact</span><span class="pill">Klarna</span><span class="pill">PayPal</span><span class="pill">Apple Pay / Google Pay</span></div>
-<button class="btn btn-gold btn-lg btn-block" id="co-btn" style="margin-top:18px"><span id="co-btn-lbl">Continue to secure checkout</span> {ICON['arrow']}</button><p class="muted" style="font-size:12.5px;text-align:center;margin-top:10px">{hol('Secured by Shopify · Ships within 24h · 30-day returns', 'Secured by Shopify · We ship from 4 January · 30-day returns')}</p><p class="note">You will be taken to our secure checkout to enter your delivery address and payment. All prices include VAT. Delivery outside the EU? Choose your country above and you receive a price by email first.</p></div></form>
+<button class="btn btn-gold btn-lg btn-block" id="co-btn" style="margin-top:18px"><span id="co-btn-lbl">Continue to secure checkout</span> {ICON['arrow']}</button><p class="muted" style="font-size:12.5px;text-align:center;margin-top:10px">{hol('Secured by Shopify · Ships within 24h · 30-day returns', 'Secured by Shopify · We ship from 4 January · 30-day returns')}</p><p class="note">You will be taken to our secure checkout to enter your delivery address and payment. All prices include VAT. Delivery outside the EU? Choose your country above and you receive a price by email first.</p>{'<p class="note" style="margin-top:10px">The checkout page itself is in English for now.</p>' if LANG in talen.NEW and LANG not in talen.checkout_locales() else ''}</div></form>
 <div id="co-quote" hidden><h2 class="h4" id="cq-title" style="margin-bottom:8px">Request a price with shipping</h2><p class="muted" style="font-size:14px;line-height:1.65;margin-bottom:16px"><span id="cq-why"></span> <span>Leave your details and you receive a price by email including shipping, within one working day.</span> {hol('', 'During the holiday break our answer can take longer.')} <span>The request commits you to nothing.</span></p>
 {form_open('Shipping quote', 0, 'form', 'id="quote-form"')}<input type="hidden" name="country"><input type="hidden" name="order"><input type="hidden" name="order_value"><div class="field" id="cq-other" hidden><label>Which country?</label><input name="other_country" autocomplete="country-name" maxlength="80"></div><div class="form-row"><div class="field"><label>Name</label><input name="name" autocomplete="name" required maxlength="120"></div><div class="field"><label>Email</label><input type="email" name="email" autocomplete="email" required maxlength="180"></div></div><div class="form-row"><div class="field" id="cq-postcode"><label>Postcode</label><input name="postcode" autocomplete="postal-code" required maxlength="20"></div><div class="field"><label>City</label><input name="city" autocomplete="address-level2" required maxlength="80"></div></div><div class="field"><label>Company (optional)</label><input name="company" autocomplete="organization" maxlength="120"></div><p class="form-err" id="cq-err" role="alert" hidden>Your request could not be sent. Try again, or email your order to {esc(BRAND['email'])}.</p><button class="btn btn-gold btn-lg btn-block" id="cq-btn">Request my price {ICON['arrow']}</button></form><p class="note" id="cq-duties" style="margin-top:14px">Import duties, local taxes and customs handling are not included in our price. The carrier or customs in your country charges them to you. The prices on this site include 21% Dutch VAT; your quote states whether Dutch VAT applies to your order.</p></div></div>
 <aside class="summary"><h2 class="h4" style="margin-bottom:14px">Order summary</h2><div id="co-lines"></div><div class="hr" style="margin:16px 0"></div><div class="row"><span>Subtotal</span><b id="co-sub">€0</b></div><div class="row"><span>Shipping</span><b id="co-ship">–</b></div><div class="row total"><span>Total incl. VAT</span><b id="co-total">€0</b></div><p class="muted" style="font-size:12.5px;margin-top:14px">{hol('Ships within 24h · 30-day returns · 2-year warranty', 'From stock · 30-day returns · 2-year warranty')}</p></aside></div></section>'''
@@ -1153,15 +1167,15 @@ def page_post(a):
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/" + PREFIX}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE_URL + "/blog.html"}, {"@type": "ListItem", "position": 3, "name": a['title'], "item": f"{SITE_URL}/blog/{a['slug']}.html"}]}]
     if a.get('faq'):
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q['q'], "acceptedAnswer": {"@type": "Answer", "text": q['a']}} for q in a['faq']]})
-    body = f'''<section class="page-hero" style="min-height:380px"><img class="bg" src="{r}{scene(blog_image(a),1800)}" alt=""><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <a href="{r}blog.html">Guides</a> / <span>{esc(a["title"][:40])}</span></div><div class="eyebrow">{esc(VEH[vid]["name"]) if vid else "Guide"} · {date_txt} · {a.get("read_min", 5)} min read</div><h1 class="h1" style="max-width:22ch">{esc(a["title"])}</h1><p class="lead">{esc(a["excerpt"])}</p><p class="byline" style="margin-top:14px;font-size:14px;opacity:.85">{f"By {AUTHOR} · Updated {fmt_date(a['modified'])}" if a.get('modified') and a['modified'] != a['date'] else f"By {AUTHOR}"}</p></div></section>
+    body = f'''<section class="page-hero" style="min-height:380px"><img class="bg" src="{r}{scene(blog_image(a),1800)}" alt=""><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <a href="{r}blog.html">Guides</a> / <span>{esc(a["title"] if LANG in talen.NEW else a["title"][:40])}</span></div><div class="eyebrow">{esc(VEH[vid]["name"]) if vid else "Guide"} · {date_txt} · {a.get("read_min", 5)} min read</div><h1 class="h1" style="max-width:22ch">{esc(a["title"])}</h1><p class="lead">{esc(a["excerpt"])}</p><p class="byline" style="margin-top:14px;font-size:14px;opacity:.85">{f"By {AUTHOR} · Updated {fmt_date(a['modified'])}" if a.get('modified') and a['modified'] != a['date'] else f"By {AUTHOR}"}</p></div></section>
 <section class="section ivory"><div class="wrap"><div class="post-grid"><article class="post">{short}{secs}{hatch}{faq_html}{cta}</article><aside class="post-aside"><div class="info-card"><h6 class="eyebrow" style="margin-bottom:10px">Talk to a specialist</h6><p class="muted" style="font-size:14px">Cut-out sizes, voltages, how many fans for your body length: ask us before you drill.</p><a class="btn btn-gold btn-sm btn-block" style="margin-top:12px" href="{r}contact.html">Ask a question</a></div><div class="info-card" style="margin-top:14px"><h6 class="eyebrow" style="margin-bottom:10px">Popular</h6><a class="row" href="{r}products/le-mans.html">{esc(P['le-mans']['name'])}</a><a class="row" href="{r}products/le-mans-ll.html">{esc(P['le-mans-ll']['name'])}</a><a class="row" href="{r}products/roof-hatch-electric-large.html">{esc(P['roof-hatch-electric-large']['name'])}</a><a class="row" href="{r}products/floor-ventilator-129.html">{esc(P['floor-ventilator-129']['name'])}</a></div></aside></div></div></section>
 <section class="section ivory-2"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Keep reading</div><h2 class="h2">More guides.</h2></div><a class="link" href="{r}blog.html">All guides {ICON['arrow']}</a></div><div class="grid grid-3">{more}</div></div></section>'''
     h = head(f'{a.get("meta_title") or a["title"]} · Pegasus Depot', a.get('meta') or a['excerpt'], depth, blog_image(a), f'blog/{a["slug"]}.html', og_type='article', extra_meta=f'<meta property="article:published_time" content="{a["date"]}"><meta property="article:modified_time" content="{a.get("modified") or a["date"]}"><meta name="author" content="{AUTHOR}">')
     return h + header(depth) + ''.join(jsonld(x) for x in ld) + body + footer(depth)
 
+# While the German and French shops are off (data/markets.json) this is the only German page. When they are on, data/de makes the page at this address.
 def de_money(n):
     return f'{n:,.2f}'.replace(',', '\x00').replace('.', ',').replace('\x00', '.') + ' €'
-
 def page_de_lemans():
     """Duitse landingspagina voor de bestseller (directeur 29 nov 2026, #19a). Alleen feiten uit catalog.json; prijzen en verzendtarief worden uitgelezen, niet overgetypt."""
     t = P['le-mans']; r = '../'; slug = 'de/dachluefter-le-mans.html'
@@ -1216,11 +1230,19 @@ def page_de_lemans():
     html = html.replace('<b>Holiday break:</b> you can still order. Delivery in the Netherlands and Belgium on 5 January, in other EU countries a few days later.', '<b>Feiertage:</b> Sie können weiterhin bestellen. Wir versenden wieder ab dem 4. Januar, die Lieferung nach Deutschland und Österreich dauert dann 2 bis 3 Werktage.')
     assert 'Holiday break' not in html, 'Duitse pagina: Engelse feestdagentekst'
     en_u, nl_u = f'{SITE_URL}/products/le-mans.html', f'{SITE_URL}/nl/products/le-mans.html'
-    html = html.replace('<html lang="en"', '<html lang="de"', 1).replace('__ALT_URL__', nl_u)
-    return html.replace('__HREFLANG__', f'<link rel="alternate" hreflang="de" href="{url}"><link rel="alternate" hreflang="en" href="{en_u}"><link rel="alternate" hreflang="nl" href="{nl_u}"><link rel="alternate" hreflang="x-default" href="{en_u}">')
+    html = html.replace('<html lang="en"', '<html lang="de"', 1)
+    return talen.links_two(html, 'en', {'de': url, 'en': en_u, 'nl': nl_u})
 
 def page_404():
-    body = f'''<section class="section ivory"><div class="wrap center" style="max-width:680px"><div class="eyebrow">404</div><h1 class="h1" style="margin:12px 0 14px">That page drove off.</h1><p class="lead" style="margin:0 auto 24px">The page you are looking for does not exist or has moved. Try the shop or search for an article number.</p><div class="hero-cta" style="justify-content:center"><a class="btn btn-gold" href="shop.html">Go to the shop</a><a class="btn btn-ghost" href="/{PREFIX}">Home</a></div></div></section>'''
+    if not talen.NEW:
+        body = f'''<section class="section ivory"><div class="wrap center" style="max-width:680px"><div class="eyebrow">404</div><h1 class="h1" style="margin:12px 0 14px">That page drove off.</h1><p class="lead" style="margin:0 auto 24px">The page you are looking for does not exist or has moved. Try the shop or search for an article number.</p><div class="hero-cta" style="justify-content:center"><a class="btn btn-gold" href="shop.html">Go to the shop</a><a class="btn btn-ghost" href="/{PREFIX}">Home</a></div></div></section>'''
+        return simple_page('404.html', 'Page not found', 'Page not found.', body, noindex=True)
+    # GitHub Pages has one 404 page for the whole domain: show the text in the language of the address that was asked for
+    TXT = {'nl': ('Deze pagina is weggereden.', 'De pagina die je zoekt bestaat niet of is verhuisd. Kijk in de shop of zoek op artikelnummer.', 'Naar de shop', 'shop.html', 'Home'),
+           'de': ('Diese Seite ist weggefahren.', 'Die gesuchte Seite gibt es nicht oder sie ist umgezogen. Sehen Sie im Shop nach oder suchen Sie nach der Artikelnummer.', 'Zum Shop', 'shop.html', 'Startseite'),
+           'fr': ('Cette page a pris la route.', 'La page demandée n’existe pas ou a été déplacée. Passez par la boutique ou cherchez une référence.', 'Voir la boutique', 'boutique.html', 'Accueil')}
+    block = lambda c, h, p, shop, u1, home, hide: f'<div class="wrap center" style="max-width:680px" data-404="{c}"{" hidden" if hide else ""} lang="{c}"><div class="eyebrow">404</div><h1 class="h1" style="margin:12px 0 14px">{h}</h1><p class="lead" style="margin:0 auto 24px">{p}</p><div class="hero-cta" style="justify-content:center"><a class="btn btn-gold" href="{u1}">{shop}</a><a class="btn btn-ghost" href="/{"" if c == "en" else c + "/"}">{home}</a></div></div>'
+    body = '<section class="section ivory">' + block('en', 'That page drove off.', 'The page you are looking for does not exist or has moved. Try the shop or search for an article number.', 'Go to the shop', 'shop.html', 'Home', False) + ''.join(block(c, h, p, s, f'/{c}/{u}', hm, True) for c, (h, p, s, u, hm) in TXT.items()) + '''</section><script>(function(){var c=(location.pathname.match(/^\\/(nl|de|fr)(?:\\/|$)/)||[])[1];if(!c)return;document.querySelectorAll('[data-404]').forEach(function(e){e.hidden=e.getAttribute('data-404')!==c})})()</script>'''
     return simple_page('404.html', 'Page not found', 'Page not found.', body, noindex=True)
 
 # ---------------------------------------------------------------- catalog.js + csv + sitemap
@@ -1231,7 +1253,15 @@ def write_catalog_js():
         'bundles': [{**{k: b[k] for k in ['id', 'name', 'tagline', 'summary', 'discount', 'items']}, 'images': [sq(b['images'][0], 400)]} for b in BUNDLES],
         'shopify': ({**SHOPIFY, 'variants': {**SHOPIFY['variants'], **{new: SHOPIFY['variants'][old] for new, old in SKU_ALIAS.items() if old in SHOPIFY['variants']}}, 'alias': SKU_ALIAS} if SHOPIFY else None),
     }
-    (ROOT / ('assets/js/catalog-nl.js' if LANG == 'nl' else 'assets/js/catalog.js')).write_text('window.CATALOG=' + json.dumps(slim, ensure_ascii=False) + ';')
+    if LANG not in talen.NEW and (talen.closed(LANG) or talen.closed_el(LANG)):  # English and Dutch follow the same rule per country
+        slim.update(talen.request_extra(LANG))
+    if LANG in talen.NEW:
+        slim.update(talen.catalog_extra(LANG))
+    if slim.get('closedEl'):
+        for p in slim['products']:
+            for v in p['variants']:
+                if talen.electric(p['id'], v['sku']): v['el'] = True
+    (ROOT / ('assets/js/catalog.js' if LANG == 'en' else f'assets/js/catalog-{LANG}.js')).write_text('window.CATALOG=' + json.dumps(slim, ensure_ascii=False) + ';')
 
 # Shopify-productcategorie (standaardtaxonomie) per catalogus-categorie, 7 dec 2026: nodig voor de Shopify Catalogus
 # waarmee Agentic Storefronts producten aan ChatGPT, Copilot en Meta AI geven. Per product te overschrijven in TAXONOMY_PRODUCT.
@@ -1323,7 +1353,7 @@ GCAT_PRODUCT = {'speedcontrol': 2805, 'seal-foam': 505300, 'ceilingflow-frame': 
 FEED_OPT = {'en': {'No LED': 'without LED', 'Without': 'without speed control', 'Integrated': 'with speed control', 'No': 'without light', '12/24V light': 'with 12/24V light', 'LED 12V': 'with 12V LED', 'LED 24V': 'with 24V LED'},
             'nl': {'Zonder LED': 'zonder LED', 'Zonder': 'zonder toerenregeling', 'Ingebouwd': 'met toerenregeling', 'Nee': 'zonder verlichting', '12/24V verlichting': 'met 12/24V verlichting', 'LED 12V': 'met LED 12V', 'LED 24V': 'met LED 24V', 'Wit': 'wit', 'Zwart': 'zwart', 'Grijs': 'grijs', 'Lichtgrijs': 'lichtgrijs', 'Donkergrijs': 'donkergrijs', 'Handbediend': 'handbediend', 'Elektrisch 12/24V': 'elektrisch 12/24V'}}
 NO_PHOTO = set()
-_MOTOR_RX = re.compile(r'\bkg\b|m³/h|motor|rpm|tpm|dB|EMC|\bW\b|12V|24V|speed|toeren|switch|schakel', re.I)
+_MOTOR_RX = re.compile(r'\bkg\b|m³/h|motor|rpm|tpm|dB|EMC|\bW\b|12V|24V|speed|toeren|switch|schakel|EMV|U/min|drehzahl|moteur|tr/min|\bCEM\b|vitesse|interrupteur', re.I)
 def feed_title(p, v):
     """Product title for Google: product and size first, then only the option values that are not in it yet, at most 150 characters."""
     if v.get('feed_title'): return v['feed_title_nl'] if LANG == 'nl' else v['feed_title']
@@ -1336,6 +1366,7 @@ def feed_title(p, v):
 def feed_desc(p, v):
     if not v.get('motorless'): return ' '.join(p['description'])
     # a fan cover without motor must never carry the airflow figures of the electric version
+    if LANG in talen.NEW: return p['feed_desc_motorless']
     en = {'le-mans': 'Le Mans roof vent cover without motor. There is no fan and no electrical connection in it: air moves passively through the 230 mm roof opening. The cover is the same low shape as the electric Le Mans, 385 x 312 mm and 64 mm above the roof, and can be upgraded to the electric version later. Choose the 12V or 24V version if you want powered extraction.',
           'rooftop-round': 'Round roof vent cover without motor. There is no fan and no electrical connection in it: air moves passively through the 230 mm roof opening. The round cover measures 320 mm across, is 62 mm high and can be motorised later. Choose the 12V or 24V version if you want powered extraction.',
           'winglet': 'Winglet mini roof vent without motor. There is no fan and no electrical connection in it: air moves passively through an 80 mm hole in the roof. The low cover measures 230 x 196 mm and is 52 mm high. Choose the 12V version if you want powered extraction.'}
@@ -1355,29 +1386,38 @@ def write_merchant_feed():
         ship = ''.join(f"<g:shipping><g:country>{ISO[c]}</g:country><g:price>{(BRAND['shipping']['oversize_price'] if oversize else z['price']):.2f} EUR</g:price></g:shipping>" for z in _zones for c in z['countries'] if c in ISO)
         mapped = set((p.get('image_by_option') or {}).values())
         fits = [P[f]['name'] for f in p.get('fits', []) if f in P]
-        compat = ((' Compatibel met: ' if LANG == 'nl' else ' Compatible with: ') + ', '.join(fits) + '.') if fits else ''
+        compat = ({'en': ' Compatible with: ', 'nl': ' Compatibel met: ', 'de': ' Passend für: ', 'fr': ' Compatible avec : '}[LANG] + ', '.join(fits) + '.') if fits else ''
         for v in p['variants']:
             if v.get('price') is None or not buyable(v): continue  # only what the online checkout can really sell
             vi = variant_image_index(p, v); mi = vi if vi is not None else 0
             if vi is None and len(colours(p)) > 1: NO_PHOTO.add(v['sku']); continue  # Google wants the photo of this colour, not of another one
             more = [photo(f) for i, f in enumerate(p['images']) if i != mi and i not in mapped] + ([SITE_URL + '/' + opt(p['drawing'], 1400)] if p.get('drawing') else [])
             opts = v.get('options') or {}; sp = p.get('specs') or {}
-            col = opts.get('Colour') or opts.get('Kleur') or re.sub(r' RAL \d+', '', sp.get('Colour') or sp.get('Kleur') or '')
+            col = colour_of(opts) or re.sub(r' RAL \d+', '', colour_of(sp) or '')
             hl = [f for f in p['features'] if len(f) <= 150 and not (v.get('motorless') and _MOTOR_RX.search(f))][:5]
             wt = None if v.get('motorless') else (v.get('weight_kg') or p.get('weight_kg'))
             cat = GCAT_PRODUCT.get(p['id'], GCAT[p['category']])
             items.append(f"<item><g:id>{X.escape(v['sku'])}</g:id><g:item_group_id>{p['id']}</g:item_group_id><g:title>{X.escape(feed_title(p, v))}</g:title><g:description>{X.escape((feed_desc(p, v) + compat)[:4900])}</g:description><g:link>{variant_url(p, v, SITE_URL + '/' + PREFIX)}</g:link><g:image_link>{photo(p['images'][mi])}</g:image_link>" + ''.join(f'<g:additional_image_link>{u}</g:additional_image_link>' for u in more[:10]) + f"<g:availability>{'in_stock' if in_stock(v) else 'out_of_stock'}</g:availability><g:price>{v['price']:.2f} EUR</g:price><g:brand>{X.escape(p.get('brand') or 'Pegasus Depot')}</g:brand><g:mpn>{X.escape(v['sku'])}</g:mpn>" + (f"<g:gtin>{v['gtin']}</g:gtin>" if v.get('gtin') else "<g:identifier_exists>no</g:identifier_exists>") + f"<g:condition>new</g:condition><g:google_product_category>{cat}</g:google_product_category><g:product_type>{X.escape(CAT[p['category']]['name'])}</g:product_type>" + (f'<g:color>{X.escape(col)}</g:color>' if col else '') + (f'<g:product_weight>{wt:g} kg</g:product_weight>' if wt else '') + ship + (''.join(f'<g:product_highlight>{X.escape(x)}</g:product_highlight>' for x in hl) if len(hl) > 1 else '') + ''.join(f"<g:product_detail><g:attribute_name>{X.escape(k)}</g:attribute_name><g:attribute_value>{X.escape(str(val))}</g:attribute_value></g:product_detail>" for k, val in opts.items()) + "</item>")
     (ROOT / 'feeds').mkdir(exist_ok=True)
-    (ROOT / f'feeds/google-merchant-{LANG}.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Pegasus Depot</title><link>' + SITE_URL + '/' + PREFIX + '</link><description>Vehicle ventilation, roof hatches and LED lighting</description>' + ''.join(items) + '</channel></rss>\n', encoding='utf-8')
+    if not items:  # nothing can be ordered online in this language yet: no feed
+        (ROOT / f'feeds/google-merchant-{LANG}.xml').unlink(missing_ok=True); return
+    (ROOT / f'feeds/google-merchant-{LANG}.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Pegasus Depot</title><link>' + SITE_URL + '/' + PREFIX + '</link><description>' + X.escape(tr('Vehicle ventilation, roof hatches and LED lighting') if LANG in talen.NEW else 'Vehicle ventilation, roof hatches and LED lighting') + '</description>' + ''.join(items) + '</channel></rss>\n', encoding='utf-8')
 
+_LASTMOD = {}
 def lastmod(u):
+    """Date of the last commit that changed this page; today for a page that changed in this build. Two git calls for the whole site."""
     import subprocess
-    try:
-        if subprocess.run(['git', 'status', '--porcelain', '--', u], cwd=ROOT, capture_output=True, text=True).stdout.strip(): return BUILD_DATE
-        d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', u], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-        return d or BUILD_DATE
-    except Exception:
-        return BUILD_DATE
+    if not _LASTMOD:
+        git = lambda *a: subprocess.run(['git', '-c', 'core.quotepath=off', *a], cwd=ROOT, capture_output=True, text=True).stdout
+        try:
+            day = ''
+            for x in git('log', '--format=@%cs', '--name-only', '--', '*.html').splitlines():
+                if x.startswith('@'): day = x[1:]
+                elif x: _LASTMOD.setdefault(x, day)
+            for x in git('status', '--porcelain', '--untracked-files=all', '--', '*.html').splitlines(): _LASTMOD[x[3:].strip('"')] = BUILD_DATE
+        except Exception: pass
+        _LASTMOD.setdefault('', BUILD_DATE)
+    return _LASTMOD.get(u, BUILD_DATE)
 
 def write_sitemap(urls):
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE_URL}/{u[:-len("index.html")] if u.endswith("index.html") else u}</loc><lastmod>{lastmod(u)}</lastmod></url>\n' for u in urls) + '</urlset>\n')
@@ -1385,6 +1425,34 @@ def write_sitemap(urls):
     (ROOT / 'CNAME').write_text(BRAND['domain'] + '\n')
 
 _lid = [0]
+def write_llms():
+    """German and French part of llms.txt, between two markers, so it follows the pages and the request mode."""
+    f = ROOT / 'llms.txt'
+    if not f.exists(): return
+    if not talen.NEW:
+        s = f.read_text(encoding='utf-8')
+        if '<!-- de-fr: build.py -->' in s: f.write_text(re.sub(r'\n*<!-- de-fr: build\.py -->[\s\S]*?<!-- /de-fr -->\n*', '\n', s), encoding='utf-8')
+        return
+    kop = {'de': ('## Deutsch', 'Deutscher Shop: Dachlüfter, Dachluken aus Glas, Innenventile und Zubehör für Wohnmobil, Kastenwagen, Pferdeanhänger, Bus und Rettungswagen. Preise inkl. 21 % niederländischer MwSt.',
+                  'Lieferung nach Deutschland und Österreich zurzeit auf Anfrage, Antwort innerhalb eines Werktags per E-Mail.', 'Versand nach Deutschland und Österreich {z} pro Bestellung, eine Dachluke {l}, 2 bis 3 Werktage nach Versand.'),
+           'fr': ('## Français', 'Boutique en français : ventilateurs de toit, trappes de toit vitrées, bouches intérieures et accessoires pour camping-car, fourgon, van à chevaux, autocar et ambulance. Prix TTC avec 21 % de TVA néerlandaise.',
+                  'Livraison en France pour l’instant sur demande, réponse sous un jour ouvré par e-mail.', 'Livraison en France {z} par commande, une trappe de toit {l}, 2 à 3 jours ouvrés après expédition.')}
+    out = []
+    for c in talen.NEW:
+        x = talen.L[c]; b = talen._base(c); k = kop[c]
+        out += [k[0], '', k[1] + ' ' + (k[2] if talen.home(c) in talen.closed(c) else k[3].format(z=b['zone_eu1'], l=b['luik'])), '']
+        pages = ['index.html', 'shop.html'] + [f'products/{i}.html' for i in ('le-mans', 'le-mans-ll', 'winglet', 'turbo-ii', 'roof-hatch-manual-large', 'roof-hatch-electric-large')] + ['glass-roof-hatch-van-camper-970x530.html', 'bus-coach-roof-hatch-970x530.html', 'spare-parts.html'] + [f"vehicles/{v['id']}.html" for v in VEHICLES] + [f"blog/{Path(a['_file']).stem}.html" for a in talen.SNAP['BLOG']] + ['shipping-returns.html', 'contact.html']
+        for q in pages:
+            if q not in x['paden']: continue
+            h = (ROOT / talen.path_of(c, q)); h = h / 'index.html' if h.is_dir() else h
+            if not h.exists(): continue
+            t = h.read_text(encoding='utf-8'); ti = H.unescape(re.search(r'<title>(.*?)</title>', t)[1]); d = H.unescape(re.search(r'<meta name="description" content="([^"]*)', t)[1])
+            out.append(f"- [{ti}]({SITE_URL}/{talen.path_of(c, q)}): {d}")
+        out.append('')
+    s = f.read_text(encoding='utf-8'); part = '<!-- de-fr: build.py -->\n' + '\n'.join(out) + '<!-- /de-fr -->'
+    if '<!-- de-fr: build.py -->' in s: s = re.sub(r'<!-- de-fr: build\.py -->[\s\S]*?<!-- /de-fr -->', lambda m: part, s)
+    else: s = s.rstrip() + '\n\n' + part + '\n'
+    f.write_text(s, encoding='utf-8')
 def label_ids(html):
     def f(m):
         tag = m.group(3)
@@ -1397,15 +1465,32 @@ def label_ids(html):
     return re.sub(r'<label>([^<]+)</label><(input|select|textarea)\b([^>]*)', f, html)
 
 # ---------------------------------------------------------------- main
-SEO_WARN = []; SEO_TITLES = {}
+SEO_WARN = []; SEO_TITLES = {}; SHOP_ALL = list(PRODUCTS)
+def fixed_page(name, slug, **fill):
+    """German and French: a page that is written in full in data/<lang>/paginas/ (title and description from meta.json)."""
+    return simple_page(slug, 'x', 'x' * 120, talen.fixed(name, LANG, **fill))
+def in_between(html, start, end):
+    a = html.index(start); return '<!--/vast-->' + html[a:html.index(end, a)] + '<!--vast-->'
 def main():
-    shutil.copy(ROOT / 'src/site.css', ROOT / 'assets/css/site.css')
+    talen.setup(globals())
+    # site.css has a part for two languages /*{twee}*/ and a part for four /*{vier}*/: only the right one goes out
+    _css = re.sub(r'/\*\{%s\}\*/[\s\S]*?/\*\{/%s\}\*/\n?' % (('twee', 'twee') if talen.NEW else ('vier', 'vier')), '', (ROOT / 'src/site.css').read_text(encoding='utf-8'))
+    (ROOT / 'assets/css/site.css').write_text(re.sub(r'/\*\{/?(?:twee|vier)\}\*/\n?', '', _css), encoding='utf-8')
+    if talen.NEW: shutil.copy(ROOT / 'src/letters.css', ROOT / 'assets/css/letters.css')
+    else:
+        for f in ('assets/css/letters.css', 'assets/js/catalog-de.js', 'assets/js/catalog-fr.js', 'feeds/google-merchant-de.xml', 'feeds/google-merchant-fr.xml'): (ROOT / f).unlink(missing_ok=True)
     shutil.copy(ROOT / 'src/site.js', ROOT / 'assets/js/site.js')
     og = scene(P['le-mans']['images'][2], 1200)
     shutil.copy(ROOT / og, IMG_OUT / 'og-default.webp')
     urls = []
-    def w(path, html):
+    skip_map = set()  # pages of the new languages that do not belong in the sitemap
+    def w(path, html, request=None):
         html = label_ids(html)
+        if LANG in talen.NEW:
+            canon = path[len(PREFIX):]; html = talen.page(html, LANG, canon, request); path = talen.path_of(LANG, canon)
+            if path.endswith('/'): path += 'index.html'
+            if canon in ('checkout.html', 'thank-you.html'): skip_map.add(path)
+        else: canon = talen.canon_of(path, LANG)
         if LANG == 'nl':
             html = translate_html(html)
             # nl/ pages share the root assets; page links stay relative inside nl/
@@ -1414,11 +1499,7 @@ def main():
             html = html.replace('/assets/js/catalog.js?', '/assets/js/catalog-nl.js?')
             html = re.sub(re.escape(SITE_URL) + r'/(?!nl/|assets/|icon-|favicon|apple-touch|site\.webmanifest|sitemap)', SITE_URL + '/nl/', html)
         html = re.sub(r'<!--/?raw-->', '', html)
-        alt = alt_url(path[len(PREFIX):] if path.startswith(PREFIX) else path)
-        here = f'{SITE_URL}/{PREFIX}{"" if path.endswith("index.html") else path[len(PREFIX):]}'
-        en, nl = (here, alt) if LANG == 'en' else (alt, here)
-        html = html.replace('__HREFLANG__', '' if path == '404.html' else f'<link rel="alternate" hreflang="en" href="{en}"><link rel="alternate" hreflang="nl" href="{nl}"><link rel="alternate" hreflang="x-default" href="{en}">').replace('__ALT_URL__', alt)
-        if path.endswith('products/le-mans.html'): html = html.replace('<link rel="alternate" hreflang="x-default"', f'<link rel="alternate" hreflang="de" href="{SITE_URL}/de/dachluefter-le-mans.html"><link rel="alternate" hreflang="x-default"', 1)
+        html = talen.links(html, canon, LANG)
         html = add_img_dims(html, path)
         if 'name="robots" content="noindex' not in html and path != '404.html':
             _t = H.unescape((re.search(r'<title>(.*?)</title>', html) or [None, ''])[1])
@@ -1428,6 +1509,7 @@ def main():
             if not 110 <= len(_d) <= 160: SEO_WARN.append(f'description {len(_d)} outside 110-160: {path}')
             _vis = H.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>', '', html)))
             if '\u2014' in _vis or '\u2014' in _t + _d: SEO_WARN.append(f'em-dash (house rule): {path}')
+            if LANG in talen.NEW and '\u2013' in _vis and '\u2013' in H.unescape(re.sub(r'<[^>]+>|<script\b[\s\S]*?</script>', ' ', html.replace('>\u2013<', '><'))): SEO_WARN.append(f'en-dash: {path}')
             if LANG == 'nl' and ', en ' in _vis: SEO_WARN.append(f'", en" in Dutch text (house rule): {path}')
         if path == '404.html':
             html = re.sub(r'(href|src)="(?!https?:|mailto:|tel:|data:|#|/)', r'\1="/', html).replace('data-root=""', 'data-root="/"').replace('data-pages=""', 'data-pages="/"')
@@ -1442,34 +1524,49 @@ def main():
         (ROOT / 'exports').mkdir(exist_ok=True)
         json.dump(dict(sorted(UNTRANSLATED.items(), key=lambda x: -x[1])), open(ROOT / 'exports/untranslated-nl.json', 'w'), indent=1, ensure_ascii=False)
         print(f'NL: {len(UNTRANSLATED)} untranslated strings, see exports/untranslated-nl.json')
-    nl_urls = list(urls)
+    nl_urls = list(urls); new_urls = []
+    for code in talen.NEW:
+        talen.apply(code); urls.clear()
+        build_pages(w); write_catalog_js(); write_merchant_feed(); new_urls += urls
+    write_llms()
+    (ROOT / 'exports').mkdir(exist_ok=True)
+    if talen.NEW: json.dump({'zonder vertaling': talen.MISS, 'links zonder pagina': talen.LOST}, open(ROOT / 'exports/untranslated-de-fr.json', 'w'), indent=1, ensure_ascii=False)
+    for code in talen.NEW:
+        if talen.MISS[code]: print(f'{code.upper()}: {len(talen.MISS[code])} texts without a translation, see exports/untranslated-de-fr.json')
     # stale pages (renamed blog slugs) must not linger in the published tree
-    for d in ('blog', 'nl/blog'):
+    all_urls = en_urls + nl_urls + new_urls
+    for d in ('blog', 'nl/blog', 'de', 'de/ratgeber', 'fr', 'fr/guides'):
         for f in (ROOT / d).glob('*.html'):
-            if str(f.relative_to(ROOT)) not in en_urls + nl_urls: f.unlink()
-    write_sitemap([u for u in en_urls + nl_urls if not u.endswith(('checkout.html', 'thank-you.html', '404.html'))])
+            if str(f.relative_to(ROOT)) not in all_urls: f.unlink()
+    write_sitemap([u for u in all_urls if not u.endswith(('checkout.html', 'thank-you.html', '404.html')) and u not in skip_map])
     SEO_WARN.extend(f'duplicate title "{t}": {", ".join(v)}' for t, v in SEO_TITLES.items() if len(v) > 1)
     for x in SEO_WARN: print('SEO', x)
     if UNBUYABLE: print('SHOPIFY: no variant id in data/shopify-map.json, left out of the Product offers (cart goes to contact):', ', '.join(sorted(UNBUYABLE)))
-    print(f'Built {len(en_urls)} + {len(nl_urls)} pages, {len(PRODUCTS)} products, {len(VEHICLES)} vehicle pages.')
+    print(f'German and French shop: {"ON, " + talen.VERKOOP if talen.NEW else "off (talen_aan in data/markets.json)"}')
+    print(f'Built {len(en_urls)} + {len(nl_urls)} + {len(new_urls)} pages (English, Dutch, German and French), {len(SHOP_ALL)} products, {len(VEHICLES)} vehicle pages.')
 
 def build_pages(w):
     urls = []
     w(PREFIX + 'index.html', page_index())
     w(PREFIX + 'shop.html', page_shop())
-    for p in PRODUCTS: w(f'{PREFIX}products/{p["id"]}.html', page_product(p))
+    for p in PRODUCTS: w(f'{PREFIX}products/{p["id"]}.html', page_product(p), talen.request_mode(LANG, p) if LANG in talen.NEW else None)
     for v in VEHICLES: w(f'{PREFIX}vehicles/{v["id"]}.html', page_vehicle(v))
     w(PREFIX + hub.url(hub.VAN), hub.page_van()); w(PREFIX + hub.url(hub.BUS), hub.page_bus()); w(PREFIX + hub.url(hub.PARTS), hub.page_parts())
     w(PREFIX + 'about.html', page_about()); w(PREFIX + 'trade.html', page_trade()); w(PREFIX + 'contact.html', page_contact())
     if BLOG:
         w(PREFIX + 'blog.html', page_blog())
         for a in BLOG: w(f'{PREFIX}blog/{a["slug"]}.html', page_post(a))
-    w(PREFIX + 'shipping-returns.html', page_shipping()); w(PREFIX + 'terms.html', page_terms()); w(PREFIX + 'privacy.html', page_privacy())
-    w(PREFIX + withdraw_page(), page_withdraw())
+    if LANG in talen.NEW:  # terms, privacy, withdrawal and shipping follow the rules of the country, so they are not translations
+        w(PREFIX + 'shipping-returns.html', fixed_page('versand', 'shipping-returns.html', landen=in_between(page_shipping(), '<div class="table-wrap">', '<ul class="post-list"')))
+        w(PREFIX + 'terms.html', fixed_page('agb', 'terms.html')); w(PREFIX + 'privacy.html', fixed_page('datenschutz', 'privacy.html')); w(PREFIX + 'legal-notice.html', fixed_page('impressum', 'legal-notice.html'))
+        w(PREFIX + 'withdraw.html', fixed_page('widerruf', 'withdraw.html', formulier=in_between(page_withdraw(), '<div class="info-card" id="wd">', '<h2 class="h3" style="margin:36px 0 10px">What happens next')))
+    else:
+        w(PREFIX + 'shipping-returns.html', page_shipping()); w(PREFIX + 'terms.html', page_terms()); w(PREFIX + 'privacy.html', page_privacy())
+        w(PREFIX + withdraw_page(), page_withdraw())
     w(PREFIX + 'checkout.html', page_checkout()); w(PREFIX + 'thank-you.html', page_thanks())
     if LANG != 'en': return
     w('404.html', page_404())
-    w('de/dachluefter-le-mans.html', page_de_lemans())
+    if not talen.NEW: w('de/dachluefter-le-mans.html', page_de_lemans())
     # retired product URLs keep a noindex stub that forwards to the nearest live page
     (ROOT / 'bundles').mkdir(exist_ok=True)
     for old, target in list(RETIRED.items()) + [('bundles/' + k, t) for k, t in KIT_REDIRECTS.items()]:

@@ -4,14 +4,14 @@
    "id": "snowfilter",
    "name": "Sneeuwfilter 89-5011",
    "short_name": "Sneeuwfilter",
-   "tagline": "Houdt sneeuw, insecten en de laatste regendruppels buiten",
-   "summary": "Grofmazige carbon filterstrip (860 x 40 x 10 mm) die in de Le Mans en Ronde dakventilatoren past. Houdt sneeuwvlokken, insecten en restregen tegen zonder de luchtverplaatsing te smoren.",
+   "tagline": "Houdt stuifsneeuw uit de dakventilator",
+   "summary": "Grofmazige carbon filterstrip (860 x 40 x 10 mm) die in de Le Mans en Ronde dakventilatoren past. Houdt sneeuwvlokken tegen bij de luchtinlaat. Het grove gaas laat de lucht door.",
    "description": [
-    "Onze dakventilatoren zijn zo gebouwd dat er vrijwel geen regenwater het voertuig binnenkomt, maar bij sneeuw, zwaar weer of in het insectenseizoen is een filter de laatste bescherming. Het sneeuwfilter is een middelgroot, grofmazig net van carbonverrijkt polymeer dat de inlaat afschermt en de luchtverplaatsing vrijwel ongemoeid laat.",
+    "Onze dakventilatoren zijn zo gebouwd dat er vrijwel geen regenwater het voertuig binnenkomt, maar fijne, droge sneeuw kan met de lucht naar binnen worden gezogen. Het sneeuwfilter is een middelgroot, grofmazig net van carbonverrijkt polymeer dat de inlaat afschermt en de luchtverplaatsing vrijwel ongemoeid laat.",
     "De 89-5011 past in de 02-0200/0300 Ronde en 02-2200/2300 Le Mans dakventilatoren. Aanbevolen voor voertuigen die rijden in gebieden waar sneeuw in de luchtinlaat gezogen kan worden."
    ],
    "features": [
-    "Houdt sneeuw, insecten en restregen tegen",
+    "Houdt stuifsneeuw uit de luchtinlaat",
     "Grove mazen, minimaal verlies van luchtverplaatsing",
     "860 x 40 x 10 mm",
     "Voor Le Mans 02-2200/2300 en Ronde 02-0200/0300, niet voor de Le Mans LL"
@@ -31,7 +31,7 @@
     },
     {
      "q": "Heb ik het nodig tegen regen?",
-     "a": "Nee. De ventilatoren zijn zo gebouwd dat er vrijwel geen regen binnenkomt. Het filter is voor sneeuw, zwaar weer en insecten."
+     "a": "Nee. De ventilatoren zijn zo gebouwd dat er vrijwel geen regen binnenkomt. Het filter is gemaakt voor sneeuw."
     },
     {
      "q": "Hoeveel lucht verlies ik?",
@@ -40,7 +40,7 @@
    ],
    "feed_title": "Sneeuwfilter 89-5011 voor Le Mans en ronde dakventilator, 860 x 40 x 10 mm",
    "meta_title": "Sneeuwfilter 89-5011 voor dakventilator",
-   "meta": "Sneeuwfilter 89-5011 voor de Le Mans en ronde dakventilator. Filterstrook van 860 x 40 x 10 mm die stuifsneeuw en insecten buiten houdt en lucht doorlaat."
+   "meta": "Sneeuwfilter 89-5011 voor de Le Mans en ronde dakventilator. Filterstrook van 860 x 40 x 10 mm die stuifsneeuw buiten houdt en de lucht doorlaat."
   },
   {
    "id": "roof-hatch-manual-small",
@@ -190,7 +190,7 @@
     "Donker veiligheidsglas, goedgekeurd volgens ECE 43R",
     "Voor licht en lucht, geen nooduitgang",
     "Elektrisch 24V, bedieningsunit 30-6000 nodig",
-    "EMC-gekeurd, EG 2004/104"
+    "EMC-getest volgens het productblad"
    ],
    "specs": {
     "Opening in het dak": "530 x 530 mm, R80",
@@ -199,7 +199,7 @@
     "Dakdikte": "30 tot 70 mm",
     "Glas": "Donker, uv 6% / warmte 16% / licht 17%, ECE 43R",
     "Bediening": "Elektrisch 24V",
-    "Keuringen": "Glas ECE 43R, EMC, EG 2004/104",
+    "Keuringen": "Glas ECE 43R, EMC-getest naar de vroegere richtlijn 2004/104/EG",
     "Inbegrepen": "Glas, buitenframe, binnenframe, afdichtingen",
     "Benodigd": "Bedieningsunit 30-6000",
     "Kleur": "Grijs"
@@ -258,7 +258,7 @@
     "Glas komt ongeveer 44 mm omhoog",
     "Noodhamer inbegrepen",
     "Elektrisch 24V, bedieningsunit 30-6000 nodig",
-    "EMC-gekeurd, EG 2004/104"
+    "EMC-getest volgens het productblad"
    ],
    "specs": {
     "Opening in het dak": "970 x 530 mm, R80",
@@ -267,7 +267,7 @@
     "Dakdikte": "30 tot 70 mm",
     "Glas": "Donker, uv 6% / warmte 16% / licht 17%, ECE 43R",
     "Bediening": "Elektrisch 24V",
-    "Keuringen": "Glas ECE 43R, EMC, EG 2004/104",
+    "Keuringen": "Glas ECE 43R, EMC-getest naar de vroegere richtlijn 2004/104/EG",
     "Inbegrepen": "Glas, buitenframe, binnenframe, afdichtingen, noodhamer",
     "Benodigd": "Bedieningsunit 30-6000",
     "Kleur": "Grijs"
@@ -710,11 +710,11 @@
    "id": "switch-rocker",
    "name": "Aan/uit wipschakelaar voor de Winglet",
    "short_name": "Wipschakelaar",
-   "tagline": "De enige schakelaar die op de Winglet mini-ventilator past",
+   "tagline": "De aan/uit-schakelaar voor de Winglet mini-ventilator",
    "summary": "Compacte zwarte wipschakelaar met 0 / I-markering, de aan/uit-bediening voor de Winglet mini-dakventilator. Kliksysteem voor paneelmontage, belastbaar met 6 A bij 250 V AC en 10 A bij 125 V AC, CE-gemarkeerd.",
    "description": [
     "De Winglet verbruikt maar een paar watt en heeft dus geen 3-standenschakelaar of toerenregelaar nodig. Deze compacte wipschakelaar is de bijpassende aan/uit-bediening: klik hem in een paneeluitsparing, sluit de twee vlakstekkers aan en de ventilator is klaar voor gebruik.",
-    "Dit is de enige schakelaar die op het Winglet-systeem past; de 3-standenschakelaars in ons assortiment zijn gemaakt voor de Le Mans en Ronde dakventilatoren."
+    "We raden deze schakelaar aan voor de Winglet, want die zuigt alleen af. De 3-standenschakelaars in ons assortiment zijn gemaakt voor ventilatoren die ook inblazen, zoals de Le Mans en de Ronde."
    ],
    "features": [
     "Aan/uit wipschakelaar met 0 / I-markering",

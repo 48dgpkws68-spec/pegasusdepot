@@ -293,11 +293,11 @@
         },
         {
           "q": "Is it loud?",
-          "a": "At full speed the Le Mans measures 52 dB(A). Add the optional speed controller to run it quietly at a fraction of the speed, which most camper and ambulance users do at night."
+          "a": "At full speed the Le Mans measures 52 dB(A). With the optional speed controller it runs slower and quieter at night."
         },
         {
           "q": "Is it waterproof?",
-          "a": "The Le Mans is designed to shrug off heavy rain in normal use. For extreme conditions, add the snow filter, which also keeps out insects."
+          "a": "The Le Mans is designed to shrug off heavy rain in normal use. If you drive or park in snow, add the snow filter."
         },
         {
           "q": "Which voltage do I need?",
@@ -730,7 +730,7 @@
       "faq": [
         {
           "q": "Does it need a switch?",
-          "a": "Yes, a simple on/off or one of our 3-way switches. The Winglet extracts only, so you will use just one position."
+          "a": "Yes. We recommend our on/off rocker switch PD-SW-ROCKER, because the Winglet only extracts."
         },
         {
           "q": "What size is the hole?",
@@ -1094,7 +1094,7 @@
       ],
       "summary": "Ø 290 mm ABS ceiling valve that finishes the inside of your Le Mans or Round rooftop ventilator. Adjustable louvres prevent draughts; open it for full airflow, close it in winter. Manual or electric (12/24V), in white, grey or dark grey.",
       "description": [
-        "The V12 is the interior valve most customers pair with the Le Mans. It covers the 230 mm roof opening with a clean Ø 290 mm louvre (only 20 mm high) that you can open and close by hand, or electrically from your dashboard with the 12/24V version. It also acts as a finger guard for the fan blades.",
+        "The V12 is our closable interior valve for the Le Mans. It covers the 230 mm roof opening with a clean Ø 290 mm louvre (only 20 mm high) that you can open and close by hand, or electrically from your dashboard with the 12/24V version. It also acts as a finger guard for the fan blades.",
         "Made from high-quality ABS, it is a statement piece rather than just a functional cover. Three colour combinations let it blend into any interior: white, grey or dark grey. Designed for vehicles with a headliner or ceiling.",
         "Tip: order the electric version together with a Le Mans, a 3-way switch for the fan and a separate on/off switch for the valve, and you have a fully remote-controlled ventilation system."
       ],
@@ -2054,14 +2054,13 @@
       "category": "controls",
       "tagline": "Controls one or two electric roof hatches",
       "badges": [
-        "EMC approved",
-        "EC 2004/104"
+        "EMC approved"
       ],
       "summary": "The 24V control panel for our electric roof hatches. Opens and closes the front and rear of one or two hatches, shows dome position on green LEDs, auto-closes when the ignition goes off, and still allows ventilation when parked.",
       "description": [
         "Always use the 30-6000 with our electric roof hatches. This compact 24V control unit manages one or two hatches: open or close the front and rear side independently, and read the dome position on the green LED display.",
         "Safety and comfort are built in. The unit closes the hatches automatically when the ignition key is turned off, but the hatch can still be opened for ventilation while parked. The display has a current-save function and the push buttons are illuminated with orange LEDs for operation in the dark.",
-        "EMC approved and homologated according to EC 2004/104. For 12V vehicles a 12V to 24V converter is available on request."
+        "According to the data sheet the unit is EMC tested to directive 2004/104/EC. That directive was repealed in 2014 and UN Regulation No. 10 applies today. For 12V vehicles a 12V to 24V converter is available on request."
       ],
       "features": [
         "Controls 1 or 2 electric roof hatches",
@@ -2070,14 +2069,14 @@
         "Auto-close when ignition is switched off",
         "Ventilation position available with ignition off",
         "Orange LED illuminated push buttons",
-        "EMC approved, homologated EC 2004/104",
+        "EMC tested according to the data sheet",
         "96 x 49 x 28 mm, 24V"
       ],
       "specs": {
         "Voltage": "24V (12V via converter, on request)",
         "Controls": "1 or 2 electric roof hatches",
         "Dimensions": "96 x 49 x 28 mm",
-        "Approvals": "EMC approved, EC 2004/104",
+        "Approvals": "EMC tested to the former directive 2004/104/EC",
         "Display": "Green LEDs (position), orange LEDs (buttons)"
       },
       "variants": [
@@ -2283,17 +2282,17 @@
       "name": "Snow Filter 89-5011",
       "short_name": "Snow Filter",
       "category": "floor-ventilation",
-      "tagline": "Keeps snow, insects and the last raindrops out",
+      "tagline": "Keeps drifting snow out of the roof fan",
       "badges": [
         "For Le Mans & Round"
       ],
-      "summary": "Coarse-mesh carbon filter strip (860 x 40 x 10 mm) that fits inside the Le Mans and Round rooftop ventilators. Blocks snowflakes, insects and residual rain without choking the airflow.",
+      "summary": "Coarse-mesh carbon filter strip (860 x 40 x 10 mm) that fits inside the Le Mans and Round rooftop ventilators. Stops snowflakes at the air intake. The coarse mesh lets the air through.",
       "description": [
-        "Our roof ventilators are built so that virtually no rainwater enters the vehicle, but in snow, heavy weather or insect season a filter is the final safeguard. The snow filter is a medium, coarse-mesh net of carbon-infused polymer that shields the intake while leaving the airflow almost untouched.",
+        "Our roof ventilators are built so that virtually no rainwater enters the vehicle, but fine, dry snow can be drawn in with the air. The snow filter is a medium, coarse-mesh net of carbon-infused polymer that shields the intake while leaving the airflow almost untouched.",
         "The 89-5011 fits the 02-0200/0300 Round and 02-2200/2300 Le Mans ventilators. Recommended for vehicles operating in regions where snow can be drawn into the air intake."
       ],
       "features": [
-        "Blocks snow, insects and residual rain",
+        "Keeps drifting snow out of the air intake",
         "Coarse mesh, minimal airflow loss",
         "860 x 40 x 10 mm",
         "For Le Mans 02-2200/2300 and Round 02-0200/0300, not for the Le Mans LL"
@@ -2334,7 +2333,7 @@
         },
         {
           "q": "Do I need it against rain?",
-          "a": "No. The fans are built so that virtually no rain gets in. The filter is for snow, heavy weather and insects."
+          "a": "No. The fans are built so that virtually no rain gets in. The filter is made for snow."
         },
         {
           "q": "How much air do I lose?",
@@ -2344,7 +2343,7 @@
       "bol_url": "https://www.bol.com/nl/nl/p/pegasus-depot-sneeuwfilter-voor-le-mans-en-ronde-dakventilator-houdt-sneeuw-regen-en-insecten-buiten/9300000401948645/",
       "feed_title": "Snow Filter 89-5011 for Le Mans and Round Roof Fan, 860 x 40 x 10 mm",
       "meta_title": "Snow Filter 89-5011 for Roof Fan",
-      "meta": "Snow filter 89-5011 for the Le Mans and Round roof fans. Coarse mesh strip of 860 x 40 x 10 mm that keeps out drifting snow and insects while air passes."
+      "meta": "Snow filter 89-5011 for the Le Mans and Round roof fans. Coarse mesh strip of 860 x 40 x 10 mm that keeps out drifting snow while the air passes."
     },
     {
       "id": "roof-hatch-manual-small",
@@ -2558,7 +2557,7 @@
         "Dark safety glass, approved under ECE 43R",
         "For light and air, not an emergency exit",
         "Electric 24V, control unit 30-6000 required",
-        "EMC approved, EC 2004/104"
+        "EMC tested according to the data sheet"
       ],
       "specs": {
         "Opening in the roof": "530 x 530 mm, R80",
@@ -2567,7 +2566,7 @@
         "Roof thickness": "30 to 70 mm",
         "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
         "Operation": "Electric 24V",
-        "Approvals": "Glass ECE 43R, EMC, EC 2004/104",
+        "Approvals": "Glass ECE 43R, EMC tested to the former directive 2004/104/EC",
         "Included": "Glass, outer frame, inner frame, gaskets",
         "Required": "Control unit 30-6000",
         "Colour": "Grey"
@@ -2655,7 +2654,7 @@
         "Glass comes up about 44 mm",
         "Break-glass hammer included",
         "Electric 24V, control unit 30-6000 required",
-        "EMC approved, EC 2004/104"
+        "EMC tested according to the data sheet"
       ],
       "specs": {
         "Opening in the roof": "970 x 530 mm, R80",
@@ -2664,7 +2663,7 @@
         "Roof thickness": "30 to 70 mm",
         "Glass": "Dark, UV 6% / Heat 16% / Light 17%, ECE 43R",
         "Operation": "Electric 24V",
-        "Approvals": "Glass ECE 43R, EMC, EC 2004/104",
+        "Approvals": "Glass ECE 43R, EMC tested to the former directive 2004/104/EC",
         "Included": "Glass, outer frame, inner frame, gaskets, break-glass hammer",
         "Required": "Control unit 30-6000",
         "Colour": "Grey"
@@ -3428,11 +3427,11 @@
       "name": "On/Off Rocker Switch for the Winglet",
       "short_name": "Rocker Switch",
       "category": "controls",
-      "tagline": "The one switch that fits the Winglet mini fan",
+      "tagline": "The on/off switch for the Winglet mini fan",
       "summary": "Compact black rocker switch with 0 / I marking, the on/off control for the Winglet mini roof fan. Snap-in panel mount, rated 6 A at 250 V AC and 10 A at 125 V AC, CE marked.",
       "description": [
         "The Winglet draws only a few watts, so it does not need a 3-way switch or a speed controller. This compact rocker switch is the matching on/off control: snap it into a panel cut-out, connect the two spade terminals and the fan is ready.",
-        "The switch is the only switch that fits the Winglet system; the 3-way switches in our range are made for the Le Mans and Round ventilators."
+        "We recommend this switch for the Winglet, because that fan only extracts. The 3-way switches in our range are made for reversible fans such as the Le Mans and Round."
       ],
       "features": [
         "On/off rocker with 0 / I marking",

@@ -24,7 +24,7 @@
    "faq": [
     {
      "q": "Trekt een dakventilator mijn huishoudaccu leeg?",
-     "a": "De Winglet verbruikt 3 W. De Ronde dakventilator en de Le Mans verbruiken 80 W op vol vermogen, maar met de Speedcontrol draai je ze 's nachts meestal op 10 tot 20 W."
+     "a": "De Winglet verbruikt 3 W. De Ronde dakventilator en de Le Mans verbruiken 80 W op vol vermogen, maar met de Speedcontrol draaien ze 's nachts langzamer en gebruiken ze minder stroom."
     },
     {
      "q": "Kan ik mijn dakdragers of zonnepanelen blijven gebruiken?",
@@ -60,7 +60,7 @@
     },
     {
      "q": "Kan ik de ventilatie in de winter dichtzetten?",
-     "a": "Ja, met het V12- of Flower Power-binnenrozet. Het sneeuwfilter houdt sneeuw en insecten uit de inlaat."
+     "a": "Ja, met het V12- of Flower Power-binnenrozet. Het sneeuwfilter houdt stuifsneeuw uit de inlaat."
     }
    ]
   },
@@ -74,7 +74,7 @@
    "pains": [
     {
      "title": "Hitte in de laadruimte",
-     "text": "Een geparkeerde bestelwagen loopt binnen op tot 60 °C. De Le Mans of een windgedreven Turbo II houdt temperatuur en condens laag."
+     "text": "Een geparkeerde bestelwagen loopt binnen op tot 60 °C. De elektrische Le Mans ververst de lucht terwijl de bus stilstaat. De windgedreven Turbo II doet dat onderweg, zonder stroom."
     },
     {
      "title": "Gasflessen & oplosmiddelen",
@@ -152,7 +152,7 @@
    "faq": [
     {
      "q": "Kan de ventilator continu draaien?",
-     "a": "Ja. De Le Mans is ontworpen voor continubedrijf; met de Speedcontrol draait hij urenlang stil op een lager toerental."
+     "a": "Je kunt hem uren aan laten staan. Met de Speedcontrol draait hij langzamer, stiller en zuiniger. Het productblad geeft geen waarde voor dag en nacht draaien, dus vraag het ons eerst als je dat nodig hebt."
     }
    ]
   },
@@ -185,7 +185,7 @@
    "nav": "Scheepvaart",
    "eyebrow": "Op het water",
    "headline": "Droge kajuiten, frisse bakskisten, geen schimmel.",
-   "intro": "Zout, vocht en krappe kajuiten maken ventilatie aan boord onmisbaar. Compacte windgedreven ventilators voor bakskisten en motorruimtes, elektrische afzuigers voor kombuis en toilet en gepolijste metalen ventielen voor het interieur.",
+   "intro": "Zout, vocht en krappe kajuiten maken ventilatie aan boord onmisbaar. Compacte windgedreven ventilators voor bakskisten en motorruimtes, elektrische afzuigers voor kombuis en toilet en afsluitbare ventielen voor het interieur.",
    "pains": [
     {
      "title": "Vocht in de kajuit",

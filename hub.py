@@ -25,6 +25,7 @@ SIZE = {'large': (970, 10, 530, 5, 1080, 640), 'small': (530, 5, 530, 5, 640, 64
 
 def tpl(size):
     L, _, B = SIZE[size][:3]
+    if b.LANG in b.talen.NEW: return 'assets/templates/' + b.talen.L[b.LANG]['winkel']['mal'].format(L=L, B=B)
     return 'assets/templates/' + T(f'roof-hatch-cut-out-template-{L}x{B}.pdf', f'zaagmal-dakluik-{L}x{B}.pdf')
 
 def buy(pid, place, label=None, cls='btn-gold', r=''):
@@ -212,7 +213,7 @@ def page_van():
                 'Dat hangt af van je land en van hoe je voertuig geregistreerd staat. Vraag het na bij de keuringsinstantie voordat je zaagt. Het glas is goedgekeurd als veiligheidsglas voor voertuigen volgens ECE 43R.')},
         ship_q()]
     top = f'''<section class="section--tight ivory"><div class="wrap"><div class="crumbs light-crumbs" style="padding:0 0 18px"><a href="/{b.PREFIX}">Home</a> / <a href="shop.html?cat=roof-hatches">{T("Roof hatches", "Dakluiken")}</a> / <span>970 x 530 {T("van and camper", "camper en bestelbus")}</span></div>
-<div class="split hub-top"><div class="hub-pics"><img class="hub-main" src="{b.sq(p["images"][0], 1100)}" alt="{T("Glass roof hatch 970 x 530 mm, seen from inside", "Glazen dakluik 970 x 530 mm, van binnenuit gezien")}" fetchpriority="high"><img src="assets/img/roof-hatch-living-area-640.webp" alt="{T("Roof hatches fitted in the ceiling of a vehicle with living area", "Dakluiken ingebouwd in het plafond van een voertuig met woongedeelte")}" loading="lazy"><img src="{b.sq("assets/media/90-5000-DG-LUS-foto2.jpg", 700)}" class="hub-con" alt="{T("Glass panel raised above the frame", "Glasplaat omhoog boven het frame")}" loading="lazy"></div>
+<div class="split hub-top"><div class="hub-pics"><img class="hub-main" src="{b.sq(p["images"][0], 1100)}" alt="{T("Glass roof hatch 970 x 530 mm, seen from inside", "Glazen dakluik 970 x 530 mm, van binnenuit gezien")}" fetchpriority="high"><img src="assets/img/roof-hatch-living-area-640.webp" alt="{T("Roof hatches fitted in the ceiling of a vehicle with living area", "Dakluiken ingebouwd in het plafond van een voertuig met woongedeelte")}" loading="lazy"><img src="{b.sq("assets/media/90-6000-DG-LUS-foto2.jpg", 700)}" alt="{T("Corner of the inner frame, seen up close", "Hoek van het binnenframe van dichtbij")}" loading="lazy"></div>
 <div><div class="eyebrow">{T("For a 97 x 53 cm opening", "Voor een gat van 97 x 53 cm")}</div><h1 class="h1" style="margin:12px 0 14px">{T("Glass roof hatch 970 x 530 mm for your van or camper", "Glazen dakluik 970 x 530 mm voor je camper of bestelbus")}</h1>
 <div class="hub-price"><b>{eur(pr)}</b><span>{T("incl. VAT", "incl. btw")} · {eur(b.ex_from(p))} {T("ex VAT", "excl. btw")}</span></div>
 <p class="hub-ship">{T(f"Plus {eur(over())} shipping to every EU country: <b>{eur(pr + over())} delivered</b>.", f"Plus {eur(over())} verzending naar elk EU-land: <b>{eur(pr + over())} thuisbezorgd</b>.")} {delivery()}</p>
@@ -326,27 +327,32 @@ ASK_HATCH = [
 # extra words for the search box, on top of number and name
 SEARCH = {'lemans': 'roof fan rooftop ventilator dakventilator ventilator', 'mini': 'mini roof fan dakventilator ventilator', 'hatch': 'roof hatch skylight dakluik dakraam luik'}
 SEAL = ' seal gasket rubber afdichting afdichtrubber foam schuim'
+# extra search words for the parts page, per new language
+MORE = {'de': {'lemans': ' dachlüfter dachluefter lüfter luefter', 'mini': ' mini dachlüfter dachluefter lüfter', 'hatch': ' dachluke dachfenster dachhaube luke', 'seal': ' dichtung dichtband dichtungsband schaum gummi', 'switch': ' schalter umschalter lüfterschalter'},
+        'fr': {'lemans': ' ventilateur de toit aérateur aerateur', 'mini': ' mini ventilateur de toit aérateur aerateur', 'hatch': ' trappe de toit lanterneau vitre', 'seal': ' joint étanchéité etancheite mousse caoutchouc', 'switch': ' interrupteur bouton commutateur'}}
+def more(k): return MORE.get(b.LANG, {}).get(k, '')
 def words(pid):
-    if pid == 'control-unit': return SEARCH['hatch'] + ' 90-6000-e 90-5000-e'
-    p = b.P[pid]; w = SEARCH['mini'] if pid in ('switch-rocker', 'grill-small') else SEARCH['lemans']
+    if pid == 'control-unit': return SEARCH['hatch'] + more('hatch') + ' 90-6000-e 90-5000-e'
+    p = b.P[pid]; w = SEARCH['mini'] + more('mini') if pid in ('switch-rocker', 'grill-small') else SEARCH['lemans'] + more('lemans')
     fits = [x['name'] + ' ' + x['short_name'] for x in b.PRODUCTS if pid in x.get('accessories', []) or pid in x.get('addons', []) or x['id'] in p.get('fits', [])]
     if pid in SHOP_LM: fits += ['Le Mans Round 02-2200 02-2300 02-0200 02-0300']
-    return w + ' ' + ' '.join(fits) + (SEAL if pid == 'seal-foam' else '') + (' switch schakelaar' if pid.startswith('switch') else '')
+    return w + ' ' + ' '.join(fits) + (SEAL + more('seal') if pid == 'seal-foam' else '') + (' switch schakelaar' + more('switch') if pid.startswith('switch') else '')
 def parts_rows_shop(ids):
     out = ''
     for pid in ids:
         p = b.P[pid]
         for v in p['variants']:
             if v.get('price') is None: continue
-            i = b.variant_image_index(p, v); foto = '<span class="pr-x"></span>' if i is None and len(b.colours(p)) > 1 else f'<img src="{b.sq(p["images"][i or 0], 200)}" alt="" loading="lazy">'; nm = p['short_name'] + (f' · {v["label"]}' if v['label'] != p['short_name'] and len(p['variants']) > 1 else '')
+            i = b.variant_image_index(p, v); foto = f'<img src="{b.sq(p["images"][i or 0], 200)}" alt="" loading="lazy">'; anders = ' · ' + T('photo shows another colour', 'foto toont een andere kleur') if i is None and len(b.colours(p)) > 1 else ''; nm = p['short_name'] + (f' · {v["label"]}' if v['label'] != p['short_name'] and len(p['variants']) > 1 else '')
             act = (f'<button class="btn btn-dark btn-sm" data-add-sku="{v["sku"]}" data-product="{pid}" data-umami-event="koopknop-klik" data-umami-event-plek="onderdelen" data-umami-event-sku="{v["sku"]}">{T("Add to cart", "In winkelwagen")}</button>' if b.in_stock(v) else f'<a class="btn btn-ghost btn-sm" href="contact.html?levertijd={v["sku"]}">{T("Ask delivery time", "Vraag levertijd")}</a>')
-            out += f'<div class="prow" data-part="{b.esc((v["sku"] + " " + nm + " " + p["name"] + " " + words(pid)).lower())}">{foto}<div class="pr-n"><b><a href="products/{pid}.html{"" if v is p["variants"][0] else "?sku=" + v["sku"]}">{b.esc(nm)}</a></b><span class="pr-s">{v["sku"]}</span></div><div class="pr-p"><b>{eur(v["price"])}</b> <small>{T("incl. VAT", "incl. btw")}</small></div>{act}</div>'
+            out += f'<div class="prow" data-part="{b.esc((v["sku"] + " " + nm + " " + p["name"] + " " + words(pid)).lower())}">{foto}<div class="pr-n"><b><a href="products/{pid}.html{"" if v is p["variants"][0] else "?sku=" + v["sku"]}">{b.esc(nm)}</a></b><span class="pr-s">{v["sku"]}{anders}</span></div><div class="pr-p"><b>{eur(v["price"])}</b> <small>{T("incl. VAT", "incl. btw")}</small></div>{act}</div>'
     return out
 def parts_rows_ask(items, extra=''):
     out = ''
     for sku, en, nl, fen, fnl in items:
-        nm, fits = T(en, nl), T(fen, fnl); key = sku or T('break-glass hammer', 'noodhamer')
-        out += f'<div class="prow ask" data-part="{b.esc((sku + " " + nm + " " + fits + " " + extra + (SEAL if "Gasket" in en or "gasket" in en else "")).lower())}"><div class="pr-n"><b>{b.esc(nm)}</b><span class="pr-s">{sku}{" · " if sku else ""}{T("fits", "past op")}: {b.esc(fits)}</span></div><a class="btn btn-ghost btn-sm" href="contact.html?onderdeel={b.esc(key.replace(" ", "%20"))}" data-umami-event="onderdeel-aanvraag" data-umami-event-onderdeel="{b.esc(key)}">{T("Ask price and delivery time", "Vraag prijs en levertijd")}</a></div>'
+        nm, fits = T(en, nl), T(fen, fnl); key = sku or T('break-glass hammer', 'noodhamer'); own = ''
+        if b.LANG in b.talen.NEW: own = ' ' + b.talen.tr(nm, True) + ' ' + b.talen.tr(fits, True); key = sku or b.talen.tr('break-glass hammer')  # search words in the language of the page
+        out += f'<div class="prow ask" data-part="{b.esc((sku + " " + nm + " " + fits + " " + extra + (SEAL + more("seal") if "Gasket" in en or "gasket" in en else "") + own).lower())}"><div class="pr-n"><b>{b.esc(nm)}</b><span class="pr-s">{sku}{" · " if sku else ""}{T("fits", "past op")}: {b.esc(fits)}</span></div><a class="btn btn-ghost btn-sm" href="contact.html?onderdeel={b.esc(key.replace(" ", "%20"))}" data-umami-event="onderdeel-aanvraag" data-umami-event-onderdeel="{b.esc(key)}">{T("Ask price and delivery time", "Vraag prijs en levertijd")}</a></div>'
     return out
 def page_parts():
     title = T('Spare Parts for Roof Fans and Roof Hatches', 'Onderdelen voor dakventilator en dakluik')
@@ -360,7 +366,7 @@ def page_parts():
     def grp(sid, h, intro, shop, ask, ref):
         return (f'<section class="pgroup" id="{sid}"><h2 class="h3">{h}</h2><p class="muted">{intro} {ref}</p>'
                 + (f'<h3 class="ph">{T("Order now", "Direct te bestellen")}</h3><div class="plist">{parts_rows_shop(shop)}</div>' if shop else '')
-                + (f'<h3 class="ph">{T("On request", "Op aanvraag")}</h3><div class="plist">{parts_rows_ask(ask, SEARCH[sid])}</div>' if ask else '') + '</section>')
+                + (f'<h3 class="ph">{T("On request", "Op aanvraag")}</h3><div class="plist">{parts_rows_ask(ask, SEARCH[sid] + more(sid))}</div>' if ask else '') + '</section>')
     lk = lambda i, t: f'<a href="products/{i}.html">{t}</a>'
     body = f'''<section class="section--tight dark"><div class="wrap"><div class="crumbs" style="padding:0 0 14px"><a href="/{b.PREFIX}">Home</a> / <span>{T("Spare parts", "Onderdelen")}</span></div><h1 class="h1">{T("Spare parts by article number", "Onderdelen op artikelnummer")}</h1><p class="lead" style="max-width:62ch;margin:14px 0 22px">{T("One part broken? Then you do not need a whole new fan or hatch. Search by number or name.", "Eén onderdeel stuk? Dan hoef je niet de hele ventilator of het hele luik te vervangen. Zoek op nummer of naam.")}</p>
 <div class="psearch"><input id="part-q" type="search" aria-label="{T("Search parts", "Zoek onderdelen")}" placeholder="{T("For example 35-2400 or motor", "Bijvoorbeeld 35-2400 of motor")}" autocomplete="off"></div><div class="pjump"><a href="#lemans">Le Mans {T("and", "en")} Round</a><a href="#mini">Winglet, Turbo III, {T("exhaust", "afzuigventilator")}</a><a href="#hatch">{T("Roof hatches", "Dakluiken")}</a></div></div></section>
