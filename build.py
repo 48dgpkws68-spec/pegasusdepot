@@ -162,8 +162,12 @@ BUILD_DATE = _dt.date.today().isoformat()
 PAYMENT_METHODS = 'Visa · Mastercard · American Express · Bancontact · Klarna · PayPal · Apple Pay · Google Pay'
 SKU_ALIAS = {}  # public code -> Shopify code; empty since the Shopify SKUs were renamed too
 ISO = {'Netherlands': 'NL', 'Belgium': 'BE', 'Germany': 'DE', 'France': 'FR', 'Luxembourg': 'LU', 'Austria': 'AT', 'Denmark': 'DK', 'Italy': 'IT', 'Spain': 'ES', 'Sweden': 'SE', 'Ireland': 'IE', 'Poland': 'PL', 'Portugal': 'PT', 'Finland': 'FI', 'Czechia': 'CZ', 'Hungary': 'HU', 'Romania': 'RO', 'Greece': 'GR', 'Slovakia': 'SK', 'Slovenia': 'SI', 'Croatia': 'HR', 'Bulgaria': 'BG', 'Estonia': 'EE', 'Latvia': 'LV', 'Lithuania': 'LT', 'Malta': 'MT', 'Cyprus': 'CY'}
+def _handling_max():
+    """Largest number of days before dispatch, for Google. During the holiday break that is the wait until 4 January 2027."""
+    left = (_dt.date(2027, 1, 4) - _dt.date.today()).days
+    return max(1, left) if 0 <= left <= 14 else 1
 def _ship_ld(rate, countries, dmin, dmax):
-    return {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": f"{rate:.2f}", "currency": "EUR"}, "shippingDestination": [{"@type": "DefinedRegion", "addressCountry": ISO[x]} for x in countries if x in ISO], "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": dmin, "maxValue": dmax, "unitCode": "DAY"}}}
+    return {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": f"{rate:.2f}", "currency": "EUR"}, "shippingDestination": [{"@type": "DefinedRegion", "addressCountry": ISO[x]} for x in countries if x in ISO], "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": _handling_max(), "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": dmin, "maxValue": dmax, "unitCode": "DAY"}}}
 _zones = [z for z in BRAND['shipping']['zones'] if z.get('price') is not None]
 _days = {'nl': (1, 2), 'be': (1, 2), 'eu1': (2, 3), 'eu': (3, 5)}
 SHIPPING_LD = [_ship_ld(z['price'], z['countries'], *_days.get(z['id'], (3, 5))) for z in _zones]
@@ -174,6 +178,12 @@ RETIRED = {'__bundles__': 'shop.html', 'rotary-valve': 'shop.html?cat=interior-v
 
 # ---------------------------------------------------------------- images
 _img_cache = {}
+# photos recoloured with a generative model (docs/bol-kleurfotos/LEESMIJ.md): Google Merchant requires the IPTC DigitalSourceType mark in the file
+AI_IMAGES = ('pd-turbo-ii-white', 'pd-turbo-iii-white', 'pd-round-black', 'pd-winglet-black', 'pd-ceilingflow-frame-black')
+AI_XMP = ('<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+          '<rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"/>'
+          '</rdf:RDF></x:xmpmeta><?xpacket end="w"?>').encode('utf-8')
+def ai_xmp(path): return {'xmp': AI_XMP} if Path(path).stem.startswith(AI_IMAGES) else {}
 def opt(path, maxpx=1100, quality=82):
     """Resize + convert to webp into assets/img/. Returns site-relative path."""
     if not path:
@@ -202,7 +212,7 @@ def opt(path, maxpx=1100, quality=82):
             im.thumbnail((maxpx, maxpx), Image.LANCZOS)
             if im.mode == 'RGBA':
                 bg = Image.new('RGB', im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[3]); im = bg
-            im.save(dst, 'WEBP', quality=quality, method=6)
+            im.save(dst, 'WEBP', quality=quality, method=6, **ai_xmp(path))
         except Exception as e:
             print('IMG ERR', path, e); return path
     _img_cache[key] = rel
@@ -233,7 +243,7 @@ def og_jpg(path):
         else:
             canvas = Image.new('RGB', (W, H), (246, 244, 239)); s = min((W - 160) / im.width, (H - 120) / im.height)
             im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS); canvas.paste(im, ((W - im.width) // 2, (H - im.height) // 2)); im = canvas
-        im.save(dst, 'JPEG', quality=86, optimize=True, progressive=True)
+        im.save(dst, 'JPEG', quality=86, optimize=True, progressive=True, **ai_xmp(path))
     _og_cache[path] = rel; return rel
 
 _dim_cache = {}
@@ -378,22 +388,29 @@ def form_open(subject, depth=0, cls='form', extra=''):
 def jsonld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
+def in_stock(v):
+    """`"leverbaar": false` on a variant in data/catalog.json switches button, text, feed and structured data to 'temporarily unavailable'."""
+    return v.get('leverbaar', True) not in (False, 'nee', 'no')
+def avail(vs): return 'https://schema.org/' + ('InStock' if any(in_stock(v) for v in vs) else 'OutOfStock')
 def buyable(v):
     """True when the checkout can hand this variant to Shopify (otherwise the cart sends the customer to the contact page)."""
     if not SHOPIFY: return True
     sku = SKU_ALIAS.get(v['sku'], v['sku'])
     return sku in SHOPIFY.get('variants', {})
 UNBUYABLE = set()
+def variant_url(p, v, base):
+    """Link that opens the product page on this variant, so the visible price matches the feed. The canonical stays without sku."""
+    return f"{base}products/{p['id']}.html" + ('' if v is p['variants'][0] else '?sku=' + v['sku'])
 def product_ld(p):
     UNBUYABLE.update(v['sku'] for v in p['variants'] if v.get('price') is not None and not buyable(v))
-    offers = [{"@type": "Offer", "sku": v['sku'], "name": v['label'], "price": f"{v['price']:.2f}", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": f"{SITE_URL}/products/{p['id']}.html", "shippingDetails": {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "NL"}}, **({"gtin13": v['gtin']} if v.get('gtin') else {})} for v in p['variants'] if v.get('price') is not None and buyable(v)]
-    d = {"@context": "https://schema.org", "@type": "Product", "name": p['name'], "sku": p['variants'][0]['sku'], "description": p['summary'], "brand": {"@type": "Brand", "name": "Pegasus Depot"}, "image": [f"{SITE_URL}/{sq(p['images'][0], 1400)}"], "category": CAT[p['category']]['name'], "url": f"{SITE_URL}/products/{p['id']}.html"}
+    offers = [{"@type": "Offer", "sku": v['sku'], "name": v['label'], "price": f"{v['price']:.2f}", "priceCurrency": "EUR", "availability": avail([v]), "itemCondition": "https://schema.org/NewCondition", "url": variant_url(p, v, SITE_URL + '/'), "shippingDetails": {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "NL"}}, **({"gtin13": v['gtin']} if v.get('gtin') else {})} for v in p['variants'] if v.get('price') is not None and buyable(v)]
+    d = {"@context": "https://schema.org", "@type": "Product", "name": p['name'], "sku": p['variants'][0]['sku'], "description": p['summary'], "brand": {"@type": "Brand", "name": p.get("brand") or "Pegasus Depot"}, "image": [f"{SITE_URL}/{sq(p['images'][0], 1400)}"], "category": CAT[p['category']]['name'], "url": f"{SITE_URL}/products/{p['id']}.html"}
     for o in offers:
         o['shippingDetails'] = OVERSIZE_LD if p['category'] in BRAND['shipping'].get('oversize_categories', []) else SHIPPING_LD
         o['hasMerchantReturnPolicy'] = RETURN_LD
     if offers:
         prices = [float(o['price']) for o in offers]
-        d["offers"] = {"@type": "AggregateOffer", "lowPrice": f"{min(prices):.2f}", "highPrice": f"{max(prices):.2f}", "priceCurrency": "EUR", "offerCount": len(offers), "offers": offers, "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": f"{SITE_URL}/products/{p['id']}.html", "shippingDetails": offers[0]['shippingDetails'], "hasMerchantReturnPolicy": RETURN_LD}
+        d["offers"] = {"@type": "AggregateOffer", "lowPrice": f"{min(prices):.2f}", "highPrice": f"{max(prices):.2f}", "priceCurrency": "EUR", "offerCount": len(offers), "offers": offers, "availability": avail([v for v in p['variants'] if v.get('price') is not None and buyable(v)]), "itemCondition": "https://schema.org/NewCondition", "url": f"{SITE_URL}/products/{p['id']}.html", "shippingDetails": offers[0]['shippingDetails'], "hasMerchantReturnPolicy": RETURN_LD}
     ld = ([d] if offers else []) + [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL + "/" + PREFIX}, {"@type": "ListItem", "position": 2, "name": "Shop", "item": SITE_URL + "/shop.html"}, {"@type": "ListItem", "position": 3, "name": CAT[p['category']]['name'], "item": f"{SITE_URL}/shop.html?cat={p['category']}"}, {"@type": "ListItem", "position": 4, "name": p['name']}]}]
     if p.get('faq'):
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q['q'], "acceptedAnswer": {"@type": "Answer", "text": q['a']}} for q in p['faq']]})
@@ -406,7 +423,7 @@ ORG_LD = {"@context": "https://schema.org", "@type": "OnlineStore", "name": "Peg
 def head(title, desc, depth=0, og_image=None, canonical=None, noindex=False, preload=None, og_type='website', extra_meta=''):
     r = rel(depth)
     if len(title) > 60 and title.endswith(' · Pegasus Depot'): title = title[:-len(' · Pegasus Depot')]
-    if len(desc) < 80: desc = desc.rstrip() + ' ' + tr('In stock in the Netherlands, shipped within 24h across Europe.')
+    if len(desc) < 80: desc = desc.rstrip() + ' ' + tr('In stock in the Netherlands, shipped across Europe.')
     if len(desc) > 158:
         cut = desc[:155]; k = max(cut.rfind('. '), cut.rfind('.'))
         desc = cut[:k + 1] if k > 110 else cut.rsplit(' ', 1)[0] + '…'
@@ -432,10 +449,13 @@ def head(title, desc, depth=0, og_image=None, canonical=None, noindex=False, pre
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3C990"/><stop offset=".55" stop-color="#C9A96A"/><stop offset="1" stop-color="#9C7B3E"/></linearGradient></defs></svg>'''
 
-XMAS_END = _dt.date(2027, 1, 5)
+# Holiday break: first parcels leave on Monday 4 January 2027 and reach the Netherlands and Belgium on 5 January.
+# From 4 January 15:00 (last order that still arrives on the 5th) the regular texts come back, in site.js without a new build.
+XMAS_END = _dt.date(2027, 1, 4)
+HOLIDAY_END = '2027-01-04T15:00:00+01:00'
 HOLIDAY = _dt.date.today() <= XMAS_END
 def hol(regular, holiday):
-    """During the holiday break (same date as the bar on top) show the holiday text; site.js swaps back on 5 January even without a new build."""
+    """During the holiday break (same date as the bar on top) show the holiday text; site.js swaps back at HOLIDAY_END even without a new build."""
     return f'<span data-hol>{holiday}</span><span data-hol-off hidden>{regular}</span>' if HOLIDAY else regular
 
 def header(depth=0):
@@ -450,10 +470,10 @@ def header(depth=0):
     xmas_bar = ''
     if HOLIDAY:
         if LANG == 'nl':
-            xm_txt = '<b>Feestdagen:</b> je kunt gewoon bestellen. Bestellingen vanaf nu worden op 5 januari geleverd.'
+            xm_txt = '<b>Feestdagen:</b> je kunt gewoon bestellen. Levering in Nederland en België op 5 januari, in andere EU-landen een paar dagen later.'
         else:
-            xm_txt = '<b>Holiday break:</b> you can still order. Orders placed now will be delivered on 5 January.'
-        xmas_bar = f'<div class="xmas-bar" style="background:#C9A96A;color:#111;text-align:center;font-size:13px;line-height:1.5;padding:7px 14px">{xm_txt}</div><script>if(new Date()>new Date("2027-01-05T00:00:00+01:00")){{var x=document.currentScript.previousElementSibling;x&&x.remove()}}</script>'
+            xm_txt = '<b>Holiday break:</b> you can still order. Delivery in the Netherlands and Belgium on 5 January, in other EU countries a few days later.'
+        xmas_bar = f'<div class="xmas-bar" style="background:#C9A96A;color:#111;text-align:center;font-size:13px;line-height:1.5;padding:7px 14px">{xm_txt}</div><script>if(new Date()>new Date("{HOLIDAY_END}")){{var x=document.currentScript.previousElementSibling;x&&x.remove()}}</script>'
     return f'''{xmas_bar}
 <div class="announce"><a class="lang-hint" href="__ALT_URL__" hreflang="{'nl' if LANG == 'en' else 'en'}" lang="{'nl' if LANG == 'en' else 'en'}">{'Nederlands? Bekijk deze site in het Nederlands' if LANG == 'en' else 'English? View this site in English'}</a><span>{hol('EU shipping from €9.50, Netherlands next day', 'EU shipping from €9.50 per order')}</span><span>{hol('Ships within 24h from stock', 'From stock in the Netherlands')}</span><span>Trade &amp; fleet accounts welcome</span><span>EMC approved · Dutch engineered</span></div>
 <header class="header"><div class="wrap header-in">
@@ -463,7 +483,7 @@ def header(depth=0):
       <div class="mega mega--wide">
         <div><h5>By category</h5>{cat_items}</div>
         <div><h5>Bestsellers</h5>{best_items}</div>
-        <a class="m-feature" href="{r}products/le-mans.html" style="background-image:url('{r}{scene(P['le-mans']['images'][2],900)}')"><b>Le Mans 850 m³/h</b><span>The roof fan Europe's bodybuilders specify. From {money(price_from(P['le-mans']))} incl. VAT.</span></a>
+        <a class="m-feature" href="{r}products/le-mans.html" style="background-image:url('{r}{scene(P['le-mans']['images'][2],900)}')"><b>Le Mans 850 m³/h</b><span>Suction and blowing, 12V or 24V, 64 mm above the roof. From {money(price_from(P['le-mans']))} incl. VAT.</span></a>
       </div></li>
     <li><a href="{r}vehicles/commercial-vans.html">Shop by vehicle {ICON['chev']}</a>
       <div class="mega mega--cols"><div>{veh_items}</div>
@@ -533,7 +553,7 @@ def card(p, depth=0, dark=False):
     prices = sorted(set(v['price'] for v in p['variants'] if v.get('price') is not None))
     multi = len([v for v in p['variants'] if v.get('price') is not None]) > 1
     pr = (pr2(pf, ex_from(p)) if pf is not None else 'On request') + (f'<small>{len(p["variants"])} options</small>' if multi else '')
-    add = (f'<a class="add" href="{r}products/{p["id"]}.html" aria-label="Choose options">{ICON["arrow"]}</a>' if multi or p.get('quote_only')
+    add = (f'<a class="add" href="{r}products/{p["id"]}.html" aria-label="Choose options">{ICON["arrow"]}</a>' if multi or p.get('quote_only') or not in_stock(first)
            else f'<button class="add" data-add-sku="{first["sku"]}" data-product="{p["id"]}" aria-label="Add to cart">{ICON["plus"]}</button>')
     return f'''<article class="card {'card--dark' if dark else ''}" data-card data-cat="{p['category']}" data-veh="{','.join(p.get('applications',[]))}" data-volt="{','.join(voltages(p))}" data-price="{pf or 99999}" data-name="{esc(p['name'])}" data-order="{PRODUCTS.index(p)}" data-txt="{esc((p['name']+' '+p['tagline']+' '+' '.join(v['sku'] for v in p['variants'])).lower())}">
   <div class="card-media"><div class="card-badges">{badges}</div><img src="{r}{sq(p['images'][0])}" alt="{esc(p['name'])}" loading="lazy"></div>
@@ -570,8 +590,8 @@ def newsletter(depth=0):
 
 def holiday_line():
     """Feestdagen-regel op home (directeur 19 nov 2026): alleen levertijden die al op shipping-returns.html staan, geen korting, geen deadline of timer."""
-    if HOLIDAY:
-        return ''  # feestdagenstop: balk bovenaan meldt levering 5 januari
+    if _dt.date.today() > _dt.date(2026, 12, 20):
+        return ''  # voorbij: de regel "In time for the holidays" mag na de feestdagen niet terugkomen
     return '<div class="wrap" style="padding-top:18px;padding-bottom:4px"><p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--text-2)"><b>In time for the holidays.</b> Order before 15:00 Monday to Wednesday or before 12:00 on Thursday and it ships the same day (orders after Thursday 12:00 ship on Monday): Netherlands and Belgium next working day, Germany, France, Austria or Denmark in 2 to 3 working days, the rest of the EU in 3 to 5. Unused items can go back within 30 days. <a class="link" href="shipping-returns.html" data-umami-event="feestdagen-verzending">Shipping &amp; returns</a></p></div>'
 
 def trust_strip():
@@ -579,7 +599,7 @@ def trust_strip():
   <div class="trust-item">{ICON['truck']}<div><b>{hol('Ships within 24h', 'From Dutch stock')}</b><span>From our Dutch warehouse, across the EU</span></div></div>
   <div class="trust-item">{ICON['shield']}<div><b>EMC approved motors</b><span>No interference with vehicle electronics</span></div></div>
   <div class="trust-item">{ICON['box']}<div><b>Configure on the page</b><span>Switch, valve and floor inlet added in one click</span></div></div>
-  <div class="trust-item">{ICON['chat']}<div><b>Specialist advice</b><span>Real answers on cut-outs, voltage and airflow, within 24h</span></div></div>
+  <div class="trust-item">{ICON['chat']}<div><b>Specialist advice</b><span>Real answers on cut-outs, voltage and airflow</span></div></div>
 </div></div>'''
 
 # ---------------------------------------------------------------- pages
@@ -615,9 +635,9 @@ def page_index():
     best_ids = ['le-mans', 'v12-valve', 'turbo-ii', 'winglet', 'speedcontrol', 'switch-fan', 'floor-ventilator-129', 'roof-hatch-electric-large']
     hero_bundles = [b for b in BUNDLES if b.get('hero')]
     reviews = [
-        ('Same-day dispatch from real stock, so the vehicle leaves the workshop on the day you promised.', 'Stock and speed'),
+        ('Parts from real stock in the Netherlands, so you can plan the job around them.', 'Stock and speed'),
         ('Everything that fits, added on the product page: switch, valve and floor inlet, matched to the same cut-out.', 'Nothing missing on installation day'),
-        ('Specialists who answer technical questions with drawings and EMC reports, not with a chatbot.', 'Real technical support'),
+        ('Specialists who answer technical questions with drawings and data sheets, not with a chatbot.', 'Real technical support'),
     ]
     compare_rows = [('le-mans', '850 m³/h', '12V / 24V', '80 W', '52 dB(A)', 'Ø 230 mm', 'Blow &amp; suck'),
                     ('le-mans-ll', '515 to 565 m³/h', '12V / 24V', '34 W', '65 dB(A)', 'Ø 230 mm', 'Suck, brushless'),
@@ -626,7 +646,7 @@ def page_index():
                     ('turbo-ii', '~245 m³/h at 100 km/h', 'None', '0 W', 'Silent', 'Ø 128 mm', 'Suck while driving'),
                     ('turbo-iii', '~120 m³/h at 100 km/h', 'None', '0 W', 'Silent', 'Ø 80 mm', 'Suck while driving'),
                     ('exhaust-ventilator', 'Venturi', 'None', '0 W', 'Silent', 'max. Ø 140 mm', 'Suck while driving')]
-    h = head('Pegasus Depot · Vehicle Ventilation & Roof Hatches', 'Rooftop ventilators, interior valves, switches, roof hatches and LED lighting for vans, campers, horse trailers, buses and ambulances. Dutch engineered, EMC approved, shipped within 24h across Europe.', 0, lm['images'][2], '', preload=scene(lm['images'][2], 2000))
+    h = head('Pegasus Depot · Vehicle Ventilation & Roof Hatches', 'Rooftop ventilators, interior valves, switches, roof hatches and LED lighting for vans, campers, horse trailers, buses and ambulances. Dutch engineered, EMC approved, shipped across Europe from Dutch stock.', 0, lm['images'][2], '', preload=scene(lm['images'][2], 2000))
     h += jsonld(ORG_LD) + jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": "Pegasus Depot", "url": SITE_URL})
     h += header(0)
     h += f'''
@@ -636,7 +656,7 @@ def page_index():
     <h1 class="h-display">Engineered airflow for vehicles that <em>work harder.</em></h1>
     <p class="lead">Rooftop ventilators, closable valves, roof hatches and LED lighting for vans, campers, horse trailers, coaches and ambulances. {hol('OEM-grade parts, in stock, shipped within 24h, backed by specialists who know the products.', 'OEM-grade parts, in stock in the Netherlands, backed by specialists who know the products.')}</p>
     <div class="hero-cta"><a class="btn btn-gold btn-lg" href="shop.html?cat=rooftop-ventilators">Shop rooftop ventilators {ICON['arrow']}</a><a class="btn btn-ghost btn-lg" href="#configure">How configuring works</a></div></div>
-  <div class="hero-stats"><div class="stat"><b>850</b><span>m³/h airflow from the Le Mans, our bestseller</span></div><div class="stat"><b>{hol('24h','27')}</b><span>{hol('dispatch from stock in the Netherlands','EU countries where you can order online')}</span></div><div class="stat"><b>3</b><span>add-on groups on every fan page: switch, valve, floor inlet</span></div><div class="stat"><b>{sum(1 for p in PRODUCTS for v in p['variants'] if v.get('price') is not None)}</b><span>article numbers, all EMC approved where it matters</span></div></div>
+  <div class="hero-stats"><div class="stat"><b>850</b><span>m³/h airflow from the Le Mans, our bestseller</span></div><div class="stat"><b>{hol('24h','27')}</b><span>{hol('dispatch from stock in the Netherlands','EU countries where you can order online')}</span></div><div class="stat"><b>3</b><span>add-on groups on every fan page: switch, valve, floor inlet</span></div><div class="stat"><b>{sum(1 for p in PRODUCTS for v in p['variants'] if v.get('price') is not None)}</b><span>article numbers, from roof fan to light</span></div></div>
 </div></section>
 {trust_strip()}
 {holiday_line()}
@@ -649,18 +669,18 @@ def page_index():
 </div></section>
 
 <section class="section ivory"><div class="wrap">
-  <div class="sec-head reveal"><div><div class="eyebrow">Bestsellers</div><h2 class="h2">What Europe's bodybuilders order every week.</h2></div><a class="link" href="shop.html">Shop all {ICON['arrow']}</a></div>
+  <div class="sec-head reveal"><div><div class="eyebrow">Bestsellers</div><h2 class="h2">Our most popular parts for vans, campers and buses.</h2></div><a class="link" href="shop.html">Shop all {ICON['arrow']}</a></div>
   <div class="grid reveal">{''.join(card(P[i]) for i in best_ids)}</div>
 </div></section>
 
 <section class="section dark-2" id="configure"><div class="wrap">
   <div class="sec-head reveal"><div><div class="eyebrow">How it works</div><h2 class="h2">One product page. Everything that goes with it.</h2><p class="lead" style="margin-top:12px">No bundles to compare: pick your ventilator, then add the switch, the interior valve and the floor inlet right under the Add to cart button, each with a photo and its price.</p></div><a class="link" href="products/le-mans.html">Try it on the Le Mans {ICON['arrow']}</a></div>
-  <div class="pain-grid reveal"><div class="pain"><div class="num">01</div><b>Choose the fan</b><p>Voltage and colour on the product page; the price updates as you go.</p></div><div class="pain"><div class="num">02</div><b>Add what goes with it</b><p>Frequently added shows only parts that fit: switch, interior valve or grille, floor inlet, each with a picture.</p></div><div class="pain"><div class="num">03</div><b>Pick colour or version</b><p>Tap a tile, choose the colour or version, done. Everything lands in one order and ships from stock within 24h.</p></div></div>
+  <div class="pain-grid reveal"><div class="pain"><div class="num">01</div><b>Choose the fan</b><p>Voltage and colour on the product page; the price updates as you go.</p></div><div class="pain"><div class="num">02</div><b>Add what goes with it</b><p>Frequently added shows only parts that fit: switch, interior valve or grille, floor inlet, each with a picture.</p></div><div class="pain"><div class="num">03</div><b>Pick colour or version</b><p>Tap a tile, choose the colour or version, done. Everything lands in one order and ships from stock in the Netherlands.</p></div></div>
 </div></section>
 
 <section class="section ivory-2"><div class="wrap">
   <div class="split reveal"><div class="media"><img src="{scene(P['le-mans']['images'][3],1400)}" alt="Le Mans rooftop ventilator installed on a van roof" loading="lazy"><span class="tag">Le Mans · 850 m³/h</span></div>
-  <div><div class="eyebrow">The Le Mans system</div><h2 class="h2" style="margin:12px 0 16px">The roof fan that became the standard.</h2><p class="lead">Ambulance converters, horsebox builders and bus manufacturers specify the Le Mans for one reason: it moves 850 m³/h in either direction, year after year, without drama. Build it into a complete system in four steps.</p>
+  <div><div class="eyebrow">The Le Mans system</div><h2 class="h2" style="margin:12px 0 16px">One roof fan that extracts and blows.</h2><p class="lead">The Le Mans moves 850 m³/h in either direction and rises only 64 mm above the roof. Build it into a complete system in four steps.</p>
   <ul class="checks"><li>{ICON['check']}<div><b>1. Choose your fan</b>12V or 24V, white or black, or motorless.</div></li><li>{ICON['check']}<div><b>2. Add a switch</b>Round, square or illuminated with ventilation symbol: blow / off / suck.</div></li><li>{ICON['check']}<div><b>3. Finish the ceiling</b>V12 closable valve (manual or electric), Flower Power LED valve or honeycomb grille.</div></li><li>{ICON['check']}<div><b>4. Control and protect</b>Speedcontrol for silent nights, snow filter and a floor vent for a full airflow loop.</div></li></ul>
   <div class="hero-cta"><a class="btn btn-dark" href="products/le-mans.html">Configure your Le Mans {ICON['arrow']}</a><a class="btn btn-ghost" href="shop.html?cat=rooftop-ventilators">All rooftop ventilators</a></div></div></div>
 </div></section>
@@ -680,8 +700,8 @@ def page_index():
 <section class="section dark"><div class="wrap">
   <div class="sec-head reveal"><div><div class="eyebrow">Why buy from Pegasus Depot</div><h2 class="h2">OEM-grade quality. Webshop convenience.</h2></div></div>
   <div class="usp-grid reveal">
-    <div class="usp">{ICON['bolt']}<b>EMC tested motors</b><p>Our electric ventilators are EMC tested so they are designed not to interfere with radios, telematics or medical equipment. Test reports available on request.</p></div>
-    <div class="usp">{ICON['box']}<b>From stock, within 24h</b><p>The range is in stock in the Netherlands. Order before 15:00 CET on a working day and it usually ships the same day.</p></div>
+    <div class="usp">{ICON['bolt']}<b>EMC tested motors</b><p>Our electric ventilators are EMC tested so they are designed not to interfere with radios, telematics or medical equipment. Reports for our electric roof hatches, control unit and dome lights are available on request.</p></div>
+    <div class="usp">{ICON['box']}<b>From Dutch stock</b><p>The range is in stock in the Netherlands. {hol('Order Monday to Wednesday before 15:00 CET, or Thursday before 12:00, and it ships the same day.', 'You can order now, we ship again from Monday 4 January.')}</p></div>
     <div class="usp">{ICON['ruler']}<b>Made to fit</b><p>Standard 230 mm, 128 mm and 80 mm cut-outs, roof thickness ranges up to 70 mm, and dimensional drawings for the main products.</p></div>
     <div class="usp">{ICON['euro']}<b>Configure it your way</b><p>Add the switch, interior valve and floor inlet on the product page, with photos and prices alongside. Trade accounts get volume pricing and ex-VAT invoicing. No hidden surcharges.</p></div>
   </div>
@@ -699,7 +719,7 @@ def page_index():
     {"q":"12V or 24V?","a":"Cars, vans, campers and trailers towed by them are 12V. Trucks, coaches, buses and most horse trucks on a truck chassis are 24V. Roof hatches and the control unit are 24V; for 12V vehicles we supply a converter."},
     {"q":"Do I need a switch and a speed controller?","a":"Electric roof fans need a 3-way switch to select blow / off / suck. The Speedcontrol is optional but recommended: it lets the fan run quietly at reduced speed and draws no current at zero."},
     {"q":"Can I close the vent in winter?","a":"Yes. Choose a closable interior valve: V12 (manual or electric), Flower Power or the rotating valve. The honeycomb grille is fixed and cannot be closed."},
-    {"q":"How fast do you ship?","a":"Orders placed before 15:00 CET Monday to Wednesday, or before 12:00 on Thursday, ship the same day from our warehouse in the Netherlands. Orders after Thursday 12:00 ship on Monday. Shipping starts at €9.50 in the Netherlands. One roof hatch ships for a flat €29 to every EU country."},
+    {"q":"How fast do you ship?","a":("During the holiday break we ship again from Monday 4 January, so orders in the Netherlands and Belgium arrive on 5 January. Outside the holidays: orders" if HOLIDAY else "Orders") + " placed before 15:00 CET Monday to Wednesday, or before 12:00 on Thursday, ship the same day from our warehouse in the Netherlands. Orders after Thursday 12:00 ship on Monday. Shipping starts at €9.50 in the Netherlands. One roof hatch ships for a flat €29 to every EU country."},
     {"q":"Do you offer trade pricing?","a":"Yes. Bodybuilders, converters, fleets and dealers can request a trade account for volume pricing and ex-VAT invoicing."},
   ])}</div>
 </div></section>
@@ -741,7 +761,7 @@ def page_bundles():
 <section class="page-hero"><img class="bg" src="{scene(B['le-mans-complete-kit']['scene'],1800)}" alt=""><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <span>Kits &amp; bundles</span></div><div class="eyebrow">Kits &amp; bundles</div><h1 class="h1">Everything in one box, <em class="serif" style="color:var(--gold-2);font-style:italic;font-weight:400">8 to 12% cheaper.</em></h1><p class="lead">We pre-match fan, switch, valve, filter and floor vent so nothing is missing when the hole saw comes out. Choose your voltage and colours on each kit page.</p></div></section>
 <section class="section dark-2"><div class="wrap"><div class="grid grid-3">{''.join(bundle_card(b) for b in BUNDLES)}</div></div></section>
 <section class="section ivory"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">How kits work</div><h2 class="h2">Pick the kit, pick the options, done.</h2></div></div>
-<div class="pain-grid"><div class="pain"><div class="num">01</div><b>Pre-matched by engineers</b><p>Every kit combines parts that share the same cut-out, voltage and connectors. No surprises on the roof.</p></div><div class="pain"><div class="num">02</div><b>Choose colour and voltage</b><p>Select 12V or 24V, white or black covers and the interior valve colour on the kit page. The price updates live.</p></div><div class="pain"><div class="num">03</div><b>One parcel, one invoice</b><p>Ships within 24h as a single consignment. Trade customers get the bundle price on top of their account terms.</p></div></div></div></section>
+<div class="pain-grid"><div class="pain"><div class="num">01</div><b>Pre-matched by engineers</b><p>Every kit combines parts that share the same cut-out, voltage and connectors. No surprises on the roof.</p></div><div class="pain"><div class="num">02</div><b>Choose colour and voltage</b><p>Select 12V or 24V, white or black covers and the interior valve colour on the kit page. The price updates live.</p></div><div class="pain"><div class="num">03</div><b>One parcel, one invoice</b><p>Your order ships from the Netherlands as a single consignment. Trade customers get the bundle price on top of their account terms.</p></div></div></div></section>
 {newsletter()}'''
     h += footer(0)
     return h
@@ -775,7 +795,9 @@ def page_product(p):
         return None
     seen_groups = set()
     for a in addon_ids:
-        ap = P[a]; priced = [v for v in ap['variants'] if v.get('price') is not None]; av = priced[0]
+        ap = P[a]; priced = [v for v in ap['variants'] if v.get('price') is not None and in_stock(v)]
+        if not priced: continue
+        av = priced[0]
         grp = addon_group(a)
         if grp and grp[0] in seen_groups: continue
         if grp and len([a] + [m for m in grp[3] if m != a]) == 1 and len(priced) == 1: seen_groups.add(grp[0]); grp = None
@@ -788,7 +810,8 @@ def page_product(p):
             title = grp[1] if len(members) > 1 else ap['short_name']
             caption = f'{grp[2]} · {len(members)} products' if len(members) > 1 else 'Choose your colour or version'
             for m in members:
-                mp = P[m]; mv = [v for v in mp['variants'] if v.get('price') is not None]
+                mp = P[m]; mv = [v for v in mp['variants'] if v.get('price') is not None and in_stock(v)]
+                if not mv: continue
                 groups_html += f'<optgroup label="{esc(mp["short_name"])}">' + ''.join(f'<option value="{v["sku"]}"{" selected" if v is av else ""}>{esc(v["label"])} · {money(v["price"])}</option>' for v in mv) + '</optgroup>'
                 tiles += f'<button type="button" class="tile{" on" if m == a else ""}" data-pid="{m}"><img src="{r}{sq(mp["images"][0],200)}" alt="{esc(mp["name"])}"><span>{esc(mp["short_name"])}</span><em>{"from " if len(mv) > 1 else ""}{money(min(v["price"] for v in mv))}</em></button>'
             addons += f'<div class="addon addon-group"><input type="checkbox" id="{uid}" data-sku="{av["sku"]}" data-price="{av["price"]}" data-product="{ap["id"]}"{checked}><label class="addon-main" for="{uid}"><img src="{r}{sq(ap["images"][0],200)}" data-pid="{ap["id"]}" alt="{esc(ap["name"])}"><div><b class="addon-title">{esc(title)}</b><span class="addon-sub">{esc(ap["short_name"])}{" · " + esc(av["label"]) if av["label"] != ap["short_name"] else ""} · {av["sku"]}</span></div><span class="p">+ {money(av["price"])}</span></label><div class="addon-pick"><div class="addon-cap">{esc(caption)}</div><div class="addon-tiles">{tiles if len(members) > 1 else ""}</div><div class="addon-vars"></div></div><select class="addon-var" data-user="0" hidden aria-hidden="true" tabindex="-1">{groups_html}</select></div>'
@@ -803,7 +826,7 @@ def page_product(p):
         b = in_bundles[0]; full, price = bundle_calc(b)
         upsell = f'<div class="upsell"><h6>Complete the set and save {int(b["discount"]*100)}%</h6><div class="up-row"><img src="{r}{sq(b["images"][0],200)}" alt=""><div><b>{esc(b["name"])}</b><span>{esc(b["tagline"])} <b style="display:inline;color:var(--gold-deep)">{money(ex_of(price))} ex VAT</b> <s class="muted">{money(ex_of(full))}</s> <span class="muted">({money(price)} incl.)</span></span></div><a class="btn btn-dark btn-sm" href="{r}bundles/{b["id"]}.html">View kit</a></div></div>'
     specs = ''.join(f'<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>' for k, v in (p.get('specs') or {}).items())
-    variants_table = '<table class="spec-table"><thead><tr><th>Article no.</th><th>Variant</th><th>Price incl. 21% VAT</th><th>Ex VAT</th></tr></thead><tbody>' + ''.join(f'<tr><td style="font-weight:700;color:var(--text)">{v["sku"]}</td><td>{esc(v["label"])}</td><td><b>{money(v["price"]) if v.get("price") is not None else "On request"}</b></td><td>{money(ex_price(v)) if v.get("price") is not None else "On request"}</td></tr>' for v in p['variants']) + '</tbody></table>'
+    variants_table = '<table class="spec-table"><thead><tr><th>Article no.</th><th>Variant</th><th>Price incl. 21% VAT</th><th>Ex VAT</th></tr></thead><tbody>' + ''.join(f'<tr><td style="font-weight:700;color:var(--text)">{v["sku"]}</td><td>{esc(v["label"])}{"" if in_stock(v) else "<br><small>Temporarily unavailable</small>"}</td><td><b>{money(v["price"]) if v.get("price") is not None else "On request"}</b></td><td>{money(ex_price(v)) if v.get("price") is not None else "On request"}</td></tr>' for v in p['variants']) + '</tbody></table>'
     dls = ''
     dls += f'<a href="{r}contact.html?datasheet={first["sku"]}">{ICON["doc"]} Request technical datasheet (PDF)</a>'
     if p.get('drawing'): dls += f'<a href="{r}{opt(p["drawing"],2000)}" target="_blank" rel="noopener">{ICON["ruler"]} Dimensional drawing</a>'
@@ -822,6 +845,7 @@ def page_product(p):
     faq_tab = f'<div class="tab-panel" id="t-faq">{faq_block(p["faq"])}</div>' if p.get('faq') else ''
     kits_html = ('<section class="section dark-2"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Kits with this product</div><h2 class="h2">Save up to ' + str(round(max(x['discount'] for x in in_bundles[:3]) * 100)) + '% in a kit.</h2></div></div><div class="grid grid-3">' + ''.join(bundle_card(b, depth) for b in in_bundles[:3]) + '</div></div></section>') if in_bundles else ''
     qty_html = '' if quote else '<div class="qty"><button id="qty-minus" aria-label="Less">−</button><input id="qty" value="1" inputmode="numeric"><button id="qty-plus" aria-label="More">+</button></div>'
+    out_html = f'<div class="out-note" id="out-note" hidden><p><b>Temporarily unavailable.</b> Ask us when this version is available again.</p><a class="btn btn-dark" id="out-link" href="{r}contact.html?levertijd={first["sku"]}">Ask for the delivery time</a></div>'
     sticky_btn = f'<a class="btn btn-gold" href="{r}contact.html">Request a quote</a>' if quote else '<button class="btn btn-gold" id="sticky-add">Add to cart</button>'
     oversize = p['category'] in BRAND['shipping'].get('oversize_categories', [])
     _zp = {z['id']: z['price'] for z in _zones}
@@ -833,7 +857,7 @@ def page_product(p):
                     else f'{_rates} · <span>outside the EU on quote</span>')
                  + f' <a href="{r}shipping-returns.html" {_dl}>Cost and delivery time per country</a><br>'
                  + hol('Order before 15:00 CET Monday to Wednesday or before 12:00 on Thursday: ships the same day, Netherlands and Belgium next working day. Ordered after Thursday 12:00? It ships on Monday and arrives on Tuesday.',
-                       'Holiday break: you can still order. Orders placed now will be delivered on 5 January.') + '</p>')
+                       'Holiday break: you can still order. We ship again from Monday 4 January: delivery in the Netherlands and Belgium on 5 January, in other EU countries 2 to 5 working days after dispatch.') + '</p>')
     biz_line = f'<p class="biz-line" style="font-size:13px;color:var(--text-2);margin:8px 2px 0;line-height:1.6"><b>Ordering for a business or 10+ units?</b> <a href="{r}trade.html#trade-form" data-umami-event="zakelijk-pdp" style="color:var(--gold);text-decoration:underline">Request a proforma invoice</a> in your company name.</p>'
     bol_line = (f'<p class="bol-line" style="font-size:13px;color:var(--text-2);margin:6px 2px 0;line-height:1.6"><b>Prefer to order via bol.com?</b> <a href="{p["bol_url"]}" target="_blank" rel="noopener" data-umami-event="bol-alternatief-klik" data-umami-event-product="{p["id"]}" style="color:var(--gold);text-decoration:underline">The {esc(p["short_name"])} is also in our own bol.com store</a>.</p>') if p.get('bol_url') and LANG == 'nl' else ''
     parts_line = (f'<p class="parts-line" style="font-size:13px;color:var(--text-2);margin:8px 2px 0;line-height:1.6"><b>Need a part for your Le Mans?</b> '
@@ -843,7 +867,7 @@ def page_product(p):
                   + '</p>') if p['id'] == 'le-mans' else ''
     _pf0 = price_from(p)
     vat_txt = ('<b id="pdp-ex">' + money(ex_from(p)) + '</b> ex VAT · ' if _pf0 is not None else '') + ('shipping ' + money(BRAND['shipping']['oversize_price']) + ' for one hatch, to every EU country' if oversize else 'shipping from €9.50 · ex-VAT invoicing for trade accounts')
-    rating_txt = ('EMC test report available · ' if 'EMC' in json.dumps(p) else ('Dimensional drawing on this page · ' if p.get('drawing') else '')) + '2-year warranty · 30-day returns'
+    rating_txt = ('EMC test report available · ' if p.get('emc_report') else ('Dimensional drawing on this page · ' if p.get('drawing') else '')) + '2-year warranty · 30-day returns'
     if 'New' in p.get('badges', []) or 'Nieuw' in p.get('badges', []): rating_txt = 'New in the range · 2-year warranty · 30-day returns'
     elif p['category'] == 'indoor-climate': rating_txt = 'Indoor climate · 2-year warranty · 30-day returns'
     _pv = [v for v in p['variants'] if v.get('price') is not None]
@@ -866,13 +890,14 @@ def page_product(p):
     {opts_html}
     {'<p class="motorless-note" id="motorless-note" hidden><b>This version has no motor.</b> It is a passive vent opening without powered airflow. Choose ' + ('12V' if p['id'] == 'winglet' else '12V or 24V') + ' if you want the fan to extract air.</p>' if any(v.get('motorless') for v in p['variants']) else ''}
     <div class="buy-row">{qty_html}{buy_btn}</div>
+    {'' if quote else out_html}
     {'' if quote else ship_line}
     {'' if quote else biz_line + bol_line + parts_line}
     {upsell}
     {addons_html}
-    <ul class="buy-meta"><li>{ICON['truck']}<span>{hol('<b>Ships within 24h</b> from stock in the Netherlands', '<b>From stock in the Netherlands</b>, delivery on 5 January')}</span></li><li>{ICON['shield']}<span><b>2-year warranty</b> and 30-day returns on unused items</span></li><li>{ICON['chat']}<span><b>Installation advice</b> by email, within one working day</span></li></ul>
+    <ul class="buy-meta"><li>{ICON['truck']}<span>{hol('<b>Ships within 24h</b> from stock in the Netherlands', '<b>From stock in the Netherlands</b>, we ship again from 4 January')}</span></li><li>{ICON['shield']}<span><b>2-year warranty</b> and 30-day returns on unused items</span></li><li>{ICON['chat']}<span><b>Installation advice</b> by email, within one working day</span></li></ul>
     <p style="margin-top:18px;font-size:15px;color:var(--text-2);line-height:1.65">{esc(p['summary'])}</p>
-    <p class="seller-line" style="margin-top:14px;font-size:12.5px;color:var(--text-3);line-height:1.6"><span>{'Sold by' if p['category'] == 'indoor-climate' else 'Sold under the Pegasus Depot brand by'}</span> {esc(BRAND['legal']['name'])}, {esc(BRAND['legal']['address'])}, {esc(BRAND['email'])}. <span id="seller-sku">Article no. {first['sku']}</span></p>
+    <p class="seller-line" style="margin-top:14px;font-size:12.5px;color:var(--text-3);line-height:1.6"><span>Sold by</span> {esc(BRAND['legal']['name'])}, {esc(BRAND['legal']['address'])}, {esc(BRAND['email'])}. <span id="seller-sku">Article no. {first['sku']}</span></p>
   </div>
 </section>
 <div class="wrap"><div class="tabs">
@@ -964,11 +989,11 @@ def simple_page(slug, title, desc, body, og=None, noindex=False):
 
 def page_about():
     body = f'''
-<section class="page-hero"><img class="bg" src="{scene('assets/media/magazijn-6.webp',1800)}" alt=""><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <span>About</span></div><div class="eyebrow">About Pegasus Depot</div><h1 class="h1">The ventilation specialist with the stock to prove it.</h1><p class="lead">Pegasus Depot is a Dutch online store for premium vehicle ventilation, roof hatches and interior lighting, based in Veenendaal, the Netherlands. We keep the range in stock in the Netherlands and ship across Europe, usually within 24 hours.</p></div></section>
+<section class="page-hero"><img class="bg" src="{scene('assets/media/magazijn-6.webp',1800)}" alt=""><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <span>About</span></div><div class="eyebrow">About Pegasus Depot</div><h1 class="h1">The ventilation specialist with the stock to prove it.</h1><p class="lead">Pegasus Depot is a Dutch online store for premium vehicle ventilation, roof hatches and interior lighting, based in Veenendaal, the Netherlands. We keep the range in stock in the Netherlands and ship across Europe.</p></div></section>
 <section class="section ivory"><div class="wrap"><div class="split"><div><div class="eyebrow">Our story</div><h2 class="h2" style="margin:12px 0 16px">Built for bodybuilders. Now open to everyone.</h2><p class="lead">The ventilators, valves, hatches and lights in this shop have been fitted for years by bus builders, ambulance converters, horsebox manufacturers and van outfitters across Europe, usually through trade channels only. Pegasus Depot opens that same OEM-grade catalogue to every workshop, fleet and owner who wants to order online, at a fair price, from stock.</p>
-<ul class="checks"><li>{ICON['check']}<div><b>OEM-grade quality</b>Every product comes from the same production line the vehicle builders rely on.</div></li><li>{ICON['check']}<div><b>Real stock, real speed</b>The range is in stock in the Netherlands. Order before 15:00 CET and it usually ships the same working day.</div></li><li>{ICON['check']}<div><b>Specialists, not call centres</b>Questions about cut-outs, airflow or voltage are answered by people who know the products inside out.</div></li></ul></div>
+<ul class="checks"><li>{ICON['check']}<div><b>OEM-grade quality</b>Every product comes from the same production line the vehicle builders rely on.</div></li><li>{ICON['check']}<div><b>Real stock, real speed</b>The range is in stock in the Netherlands. {hol('Order Monday to Wednesday before 15:00 CET, or Thursday before 12:00, and it ships the same day.', 'You can order now, we ship again from Monday 4 January.')}</div></li><li>{ICON['check']}<div><b>Specialists, not call centres</b>Questions about cut-outs, airflow or voltage are answered by people who know the products inside out.</div></li></ul></div>
 <div class="story-grid"><img src="{scene('assets/media/Le-Mans-ventilator-2.webp',1200)}" alt="Le Mans ventilators in the warehouse"><img src="{scene('assets/media/magazijn-6.webp',800)}" alt="Assembly of rooftop ventilators"><img src="{scene('assets/media/Magazijn-1.webp',800)}" alt="Stock shelves"></div></div></div></section>
-<section class="section dark"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">In numbers</div><h2 class="h2">Small company. Serious footprint.</h2></div></div><div class="hero-stats stats-4"><div class="stat"><b>{len(PRODUCTS)}</b><span>products, {sum(1 for p in PRODUCTS for v in p['variants'] if v.get('price') is not None)} article numbers</span></div><div class="stat"><b>3</b><span>add-on groups on every fan page: switch, valve, floor inlet</span></div><div class="stat"><b>{len(VEHICLES)}</b><span>vehicle types, from campers to coaches</span></div><div class="stat"><b>24h</b><span>dispatch from stock</span></div></div></div></section>
+<section class="section dark"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">In numbers</div><h2 class="h2">Small company. Serious footprint.</h2></div></div><div class="hero-stats stats-4"><div class="stat"><b>{len(PRODUCTS)}</b><span>products, {sum(1 for p in PRODUCTS for v in p['variants'] if v.get('price') is not None)} article numbers</span></div><div class="stat"><b>3</b><span>add-on groups on every fan page: switch, valve, floor inlet</span></div><div class="stat"><b>{len(VEHICLES)}</b><span>vehicle types, from campers to coaches</span></div><div class="stat"><b>27</b><span>EU countries you can order from online</span></div></div></div></section>
 <section class="section ivory"><div class="wrap"><div class="story-grid"><img src="{scene('assets/media/IMG_010422.webp',1400)}" alt="Warehouse logistics"><img src="{scene('assets/media/magazijn-6.webp',800)}" alt="Stock shelves"><img src="{scene('assets/media/assembly-line.webp',800)}" alt="Assembly of rooftop ventilators"></div></div></section>
 <section class="section ivory"><div class="wrap" style="max-width:820px"><div class="eyebrow">Company details</div><h2 class="h2" style="margin:12px 0 16px">Who you are buying from.</h2><div class="info-card"><b>Company</b><span>{esc(BRAND['legal']['name'])}, registered with the Netherlands Chamber of Commerce (KvK {BRAND['legal']['kvk']})</span><b>VAT number</b><span>{esc(BRAND['legal']['vat'])}</span><b>Address</b><span>{esc(BRAND['legal']['address'])}</span><b>Email</b><span>{esc(BRAND['email'])} · Mon to Fri 08:30 to 17:00 CET</span>{('<b>Phone</b><span>' + esc(BRAND['phone']) + '</span>') if BRAND.get('phone') else ''}<b>Payments and returns</b><span>Checkout and payments are processed securely by Shopify. Unused items can be returned within 30 days, see <a href="shipping-returns.html" style="text-decoration:underline">shipping &amp; returns</a> and our <a href="terms.html" style="text-decoration:underline">terms</a>.</span></div></div></section>
 {newsletter()}'''
@@ -979,7 +1004,7 @@ def page_trade():
 <section class="page-hero"><img class="bg" src="{scene('assets/media/IMG_010422.webp',1800)}" alt=""><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <span>Trade</span></div><div class="eyebrow">Trade &amp; fleet accounts</div><h1 class="h1">Volume pricing for the people who fit it for a living.</h1><p class="lead">Bodybuilders, van converters, horsebox manufacturers, ambulance outfitters, fleet workshops and dealers: open a trade account and buy at trade prices, ex-VAT, with a dedicated contact.</p></div></section>
 <section class="section"><div class="wrap"><div class="sec-head"><div><div class="eyebrow">Business orders</div><h2 class="h2">Order on proforma, without a trade account.</h2></div></div>
 <p class="lead" style="max-width:760px;margin:0 0 22px">Ordering for a company, a fleet or more than a handful of units? You do not have to go through the webshop. Send us what you need and we prepare a proforma invoice in your company name.</p>
-<div class="grid grid-3"><div class="info-card"><b>1. Send your list</b><p class="muted" style="margin-top:8px">Products, quantities, company name, VAT number and delivery address. Use the form below or email {esc(BRAND['email'])}.</p></div><div class="info-card"><b>2. Receive your proforma</b><p class="muted" style="margin-top:8px">Within one working day: a proforma invoice in your company name, prices ex VAT and shipping included.</p></div><div class="info-card"><b>3. Pay and we ship</b><p class="muted" style="margin-top:8px">Once paid, your order ships from stock in the Netherlands within 24 hours, with an invoice for your administration.</p></div></div>
+<div class="grid grid-3"><div class="info-card"><b>1. Send your list</b><p class="muted" style="margin-top:8px">Products, quantities, company name, VAT number and delivery address. Use the form below or email {esc(BRAND['email'])}.</p></div><div class="info-card"><b>2. Receive your proforma</b><p class="muted" style="margin-top:8px">Within one working day: a proforma invoice in your company name, prices ex VAT and shipping included.</p></div><div class="info-card"><b>3. Pay and we ship</b><p class="muted" style="margin-top:8px">{hol('Once paid, your order ships from stock in the Netherlands, usually within one working day, with an invoice for your administration.', 'Once paid, your order ships from stock in the Netherlands with an invoice for your administration. During the holiday break we ship again from Monday 4 January.')}</p></div></div>
 <p style="margin-top:18px"><a class="btn btn-gold" href="#trade-form" data-umami-event="zakelijk-proforma-knop">Request a proforma {ICON['arrow']}</a></p></div></section>
 <section class="section ivory"><div class="wrap contact-grid"><div><div class="eyebrow">What you get</div><h2 class="h2" style="margin:12px 0 18px">Built around your workshop, not our webshop.</h2>
 <ul class="checks"><li>{ICON['check']}<div><b>Tiered volume pricing</b>Discounts from the first 10 units, better at 50 and project pricing above.</div></li><li>{ICON['check']}<div><b>Ex-VAT invoicing and 30-day terms</b>For approved EU businesses with a valid VAT number.</div></li><li>{ICON['check']}<div><b>Project support</b>Drawings, EMC reports, cut-out templates and airflow advice for new vehicle designs.</div></li><li>{ICON['check']}<div><b>Custom colours and OEM options</b>Grilles and valves in your fleet colour and motorless versions, available on request for larger programmes.</div></li><li>{ICON['check']}<div><b>Call-off stock</b>Reserve quantities for a build programme and call them off as you need them.</div></li></ul></div>
@@ -989,7 +1014,7 @@ def page_trade():
 
 def page_contact():
     body = f'''
-<section class="page-hero" style="min-height:340px"><img class="bg" src="{scene('assets/media/Magazijn-1.webp',1800)}" alt=""><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <span>Contact</span></div><div class="eyebrow">Contact</div><h1 class="h1">Talk to an engineer, not a bot.</h1><p class="lead">Cut-out sizes, 12V or 24V, how many fans for a 7-metre body: ask us. We answer within 24 hours on working days, usually much faster.</p></div></section>
+<section class="page-hero" style="min-height:340px"><img class="bg" src="{scene('assets/media/Magazijn-1.webp',1800)}" alt=""><div class="wrap"><div class="crumbs"><a href="/{PREFIX}">Home</a> / <span>Contact</span></div><div class="eyebrow">Contact</div><h1 class="h1">Talk to an engineer, not a bot.</h1><p class="lead">Cut-out sizes, 12V or 24V, how many fans for a 7-metre body: ask us.</p><p class="muted">{hol('We answer within 24 hours on working days.', 'During the holiday break our answer can take longer.')}</p></div></section>
 <section class="section ivory"><div class="wrap contact-grid"><div class="info-card">{form_open('Contact form')}<div class="form-row"><div class="field"><label>Name</label><input name="name" required></div><div class="field"><label>Email</label><input type="email" name="email" required></div></div><div class="form-row"><div class="field"><label>Phone</label><input name="phone"></div><div class="field"><label>Vehicle type</label><select name="vehicle">{''.join(f'<option>{esc(v["name"])}</option>' for v in VEHICLES)}<option>Other</option></select></div></div><div class="field"><label>Message</label><textarea name="message" rows="6" placeholder="Tell us about the vehicle, the products you have in mind and any article numbers."></textarea></div><button class="btn btn-gold btn-block">Send message {ICON['arrow']}</button></form></div>
 <div style="display:grid;gap:16px"><div class="info-card"><b>Email</b><span>{esc(BRAND['email'])} · Mon to Fri 08:30 to 17:00 CET</span>{('<b>Phone</b><span>' + esc(BRAND['phone']) + '</span>') if BRAND.get('phone') else ''}<b>Address</b><span>{esc(BRAND['legal']['name'])}<br>{esc(BRAND['address'])}<br>KvK {BRAND['legal']['kvk']} · VAT {BRAND['legal']['vat']}</span></div><div class="info-card"><b>Technical documents</b><span>Most product pages carry a dimensional drawing; technical datasheets and EMC test reports are sent on request within one working day.</span></div><div class="info-card"><b>Returns</b><span>Unused items in original packaging can be returned within 30 days. See <a href="shipping-returns.html" style="text-decoration:underline">shipping &amp; returns</a>.</span></div></div></div></section>'''
     return simple_page('contact.html', 'Contact Us: Technical Advice & Quotes', 'Contact Pegasus Depot for technical advice on roof fans, roof hatches and wiring, for quotes and trade accounts. We reply within 24 hours on working days.', body)
@@ -1007,16 +1032,16 @@ NONEU = next(z for z in BRAND['shipping']['zones'] if z.get('price') is None)['c
 def page_shipping():
     over = money(BRAND['shipping']['oversize_price'])
     rows = ''.join(f'<tr><th>{esc(c)}</th><td>{money(z["price"])}</td><td>{over}</td><td>{DAYS_TXT[z["id"]]}</td></tr>' for z, c in eu_countries())
-    notice = hol('', '<p class="note" style="margin:0 0 22px"><b>Holiday break.</b> You can still order. Orders placed now will be delivered on 5 January. After that the delivery times below apply again.</p>') if HOLIDAY else ''
+    notice = hol('', '<p class="note" style="margin:0 0 22px"><b>Holiday break.</b> You can still order. We ship again from Monday 4 January. Delivery in the Netherlands and Belgium is on 5 January; for the other countries, count the delivery time in the table from 4 January.</p>') if HOLIDAY else ''
     body = f'''
 <section class="section ivory"><div class="wrap" style="max-width:860px"><div class="crumbs light-crumbs" style="padding:0 0 20px"><a href="/{PREFIX}">Home</a> / <span>Shipping &amp; returns</span></div><div class="eyebrow">Shipping &amp; returns</div><h1 class="h1" style="margin:12px 0 24px">Fast out, easy back.</h1>
 {notice}<h2 class="h3">Shipping</h2><p class="lead" style="margin:10px 0 22px">Orders placed before 15:00 CET Monday to Wednesday, or before 12:00 CET on Thursday, ship the same day from our warehouse in the Netherlands. Orders placed after Thursday 12:00 ship on Monday. Netherlands and Belgium: next working day after dispatch, so orders after Thursday 12:00 arrive on Tuesday.</p>
 <h2 class="h3" id="countries">Shipping cost and delivery time per country</h2><p class="lead" style="margin:10px 0 16px">You can order and pay online in all 27 EU countries. The rate is per order, not per product.</p>
 <div class="table-wrap"><table class="spec-table ship-table" style="margin-bottom:18px"><thead><tr><th>Country</th><th>Per order</th><th>One roof hatch</th><th>Delivery time after dispatch</th></tr></thead><tbody>{rows}</tbody></table></div>
 <ul class="post-list" style="margin:0 0 30px;padding-left:20px;line-height:1.8;color:var(--text-2)"><li>A roof hatch together with other products: the hatch rate plus the normal rate for your country, once. Example for Germany: a hatch and a Le Mans ship for €53.50.</li><li>Two roof hatches: you see the exact shipping cost in our secure checkout, before you pay.</li><li>Three or more roof hatches ship on a pallet. You receive a quote before you order.</li></ul>
-<h2 class="h3" id="outside-eu">Outside the EU</h2><p class="lead" style="margin:10px 0 14px">United Kingdom, Switzerland, Norway, Iceland, United States, Canada, Australia, New Zealand and other countries: put the products in your cart, choose your country at checkout and leave your details. Within one working day you receive a price by email including shipping. You only pay after you have agreed.</p><p class="lead" style="margin:0 0 14px">Import duties, local taxes and customs handling are not included in that price. The carrier or customs in your country charges them to you.</p><p style="margin:0 0 30px"><a class="btn btn-dark btn-sm" href="checkout.html">Go to checkout and choose your country {ICON['arrow']}</a></p>
-<h2 class="h3">Returns &amp; warranty</h2><p class="lead" style="margin:10px 0 22px">Unused products in original packaging can be returned within 30 days for a full refund. Products that have been installed or cut to size cannot be returned unless defective. All products carry a 2-year manufacturer warranty against defects in materials and workmanship. Electric motors are EMC approved and tested before dispatch.</p>
-<p class="lead" style="margin:0 0 22px"><b>Changed your mind?</b> Consumers can cancel an order within 14 days of delivery, without giving a reason: <a href="{withdraw_page()}" style="text-decoration:underline">Undo my purchase</a>.</p>
+<h2 class="h3" id="outside-eu">Outside the EU</h2><p class="lead" style="margin:10px 0 14px">United Kingdom, Switzerland, Norway, Iceland, United States, Canada, Australia, New Zealand and other countries: put the products in your cart, choose your country at checkout and leave your details. Within one working day you receive a price by email including shipping. {hol('', 'During the holiday break our answer can take longer.')} <span>You only pay after you have agreed.</span></p><p class="lead" style="margin:0 0 14px">Import duties, local taxes and customs handling are not included in that price. The carrier or customs in your country charges them to you. The prices on this site include 21% Dutch VAT; your quote states whether Dutch VAT applies to your order.</p><p style="margin:0 0 30px"><a class="btn btn-dark btn-sm" href="checkout.html">Go to checkout and choose your country {ICON['arrow']}</a></p>
+<h2 class="h3">Returns &amp; warranty</h2><p class="lead" style="margin:10px 0 22px">Unused products in original packaging can be returned within 30 days for a full refund. Under this 30-day scheme, products that have been installed or cut to size cannot be returned unless defective. All products carry a 2-year manufacturer warranty against defects in materials and workmanship. </p>
+<p class="lead" style="margin:0 0 22px"><b>Changed your mind?</b> Consumers can always cancel an order within 14 days of delivery, without giving a reason. If a product shows installation marks, a lower amount may be refunded.</p><p class="lead" style="margin:0 0 22px"><a href="{withdraw_page()}" style="text-decoration:underline">Undo my purchase</a></p>
 <p class="note">Trade customers: returns and warranty claims are handled through your account contact. Keep the article number and the batch label from the box.</p></div></section>'''
     return simple_page('shipping-returns.html', 'Shipping & returns', 'Shipping cost and delivery time for all 27 EU countries, from €9.50 per order, roof hatches €29. 30-day returns, 2-year warranty, quotes outside the EU.', body)
 
@@ -1032,18 +1057,19 @@ def page_withdraw():
 <div id="wd-step2" hidden><h2 class="h4" id="wd-h2" tabindex="-1" style="margin-bottom:10px">Check and confirm</h2><p id="wd-text" style="line-height:1.65;margin-bottom:12px">I hereby give notice that I withdraw from my contract of sale for the order below.</p><table class="spec-table" style="margin-bottom:16px"><tr><th>Order number</th><td id="wd-s-order"></td></tr><tr><th>Name</th><td id="wd-s-name"></td></tr><tr><th>Email address</th><td id="wd-s-email"></td></tr></table><p class="form-err" id="wd-err2" role="alert" hidden>Your withdrawal could not be sent and has not been registered yet. Try again, or email your name and order number to {esc(BRAND['email'])}.</p><button class="btn btn-gold btn-block" type="button" id="wd-confirm">Confirm withdrawal</button><button class="btn btn-ghost btn-block" type="button" id="wd-back" style="margin-top:10px">Change details</button></div>
 </form>
 <div id="wd-done" hidden><h2 class="h4" id="wd-h3" tabindex="-1" style="margin-bottom:10px">We have received your withdrawal</h2><p style="line-height:1.65;margin-bottom:12px">Keep this confirmation. It shows what you sent us and when.</p><table class="spec-table" style="margin-bottom:16px"><tr><th>Received on</th><td id="wd-d-time"></td></tr><tr><th>Order number</th><td id="wd-d-order"></td></tr><tr><th>Name</th><td id="wd-d-name"></td></tr><tr><th>Email address</th><td id="wd-d-email"></td></tr></table><button class="btn btn-dark btn-block" type="button" id="wd-save">Save this confirmation</button></div></div>
-<h2 class="h3" style="margin:36px 0 10px">What happens next</h2><ol style="padding-left:20px;line-height:1.8;color:var(--text-2)"><li>Send the products back within 14 days of your withdrawal to: {esc(BRAND['legal']['name'])}, {esc(BRAND['legal']['address'])}. Put your order number in the box.</li><li>Return shipping is at your cost, unless the product is faulty or we sent the wrong one.</li><li>We refund the purchase price and the standard shipping cost you paid within 14 days of receiving the goods or proof of dispatch, with the payment method you used.</li></ol>
+<h2 class="h3" style="margin:36px 0 10px">What happens next</h2><ol style="padding-left:20px;line-height:1.8;color:var(--text-2)"><li>Send the products back within 14 days of your withdrawal to: {esc(BRAND['legal']['name'])}, {esc(BRAND['legal']['address'])}. Put your order number in the box.</li><li>Return shipping is at your cost, unless the product is faulty or we sent the wrong one.</li><li>We refund the purchase price and the standard shipping cost within 14 days of your withdrawal, with the payment method you used. We may wait with the refund until we have received the products or your proof of dispatch.</li></ol>
 <p class="lead" style="margin:22px 0 10px">Rather use email? Write to {esc(BRAND['email'])} with your name, order number and the sentence that you want to cancel the order. That counts just as much.</p>
-<p class="note">Ordered as a business? The legal right of withdrawal is for consumers. You can return unused products in original packaging within 30 days, see <a href="shipping-returns.html" style="text-decoration:underline">shipping &amp; returns</a>.</p></div></section>'''
+<h2 class="h3" style="margin:36px 0 10px" id="model-form">Model withdrawal form</h2><p style="line-height:1.7;color:var(--text-2);margin-bottom:12px">You do not have to use this form. If you prefer paper or email, complete it and send it back only if you want to withdraw from the contract.</p><div class="info-card model-form"><p>To: {esc(BRAND['legal']['name'])}, {esc(BRAND['legal']['address'])}, {esc(BRAND['email'])}</p><p>I hereby give notice that I withdraw from my contract of sale of the following goods:</p><p>Ordered on / received on:</p><p>Name of consumer:</p><p>Address of consumer:</p><p>Signature of consumer (only if this form is sent on paper):</p><p>Date:</p></div>
+<p class="note" style="margin-top:22px">Ordered as a business? The legal right of withdrawal is for consumers. You can return unused products in original packaging within 30 days, see <a href="shipping-returns.html" style="text-decoration:underline">shipping &amp; returns</a>.</p></div></section>'''
     return simple_page(slug, 'Undo my purchase', 'Cancel your Pegasus Depot order within 14 days of delivery: fill in your name, email address and order number, confirm and save the dated confirmation.', body)
 
 def page_terms():
-    body = '''<section class="section ivory"><div class="wrap" style="max-width:860px"><div class="eyebrow">Terms &amp; warranty</div><h1 class="h1" style="margin:12px 0 24px">Terms of sale</h1>
+    body = f'''<section class="section ivory"><div class="wrap" style="max-width:860px"><div class="eyebrow">Terms &amp; warranty</div><h1 class="h1" style="margin:12px 0 24px">Terms of sale</h1>
 <p class="lead" style="margin-bottom:18px">These terms apply to all orders placed on pegasusdepot.com. By placing an order you agree to them.</p>
 <h3 class="h3">Seller</h3><p class="lead" style="margin:8px 0 18px">Pegasus Depot, Kazemat 7, 3905 NR Veenendaal, the Netherlands. Chamber of Commerce (KvK) 91594928, VAT NL004902591B17. E-mail martin@pegasusdepot.com.</p>
 <h3 class="h3">Prices and payment</h3><p class="lead" style="margin:8px 0 18px">All prices are in euro and include 21% Dutch VAT; the price ex VAT is shown underneath for business customers. The checkout charges the price including VAT. Trade accounts with a valid EU VAT number can be invoiced ex VAT. Payment by credit or debit card (Visa, Mastercard, American Express), Bancontact, Klarna, PayPal, Apple Pay or Google Pay; approved trade accounts may pay on 30-day terms.</p>
 <h3 class="h3">Delivery</h3><p class="lead" style="margin:8px 0 18px">Delivery times are estimates. Risk passes to you on delivery. Check the parcel on receipt and report transport damage within 48 hours.</p>
-<h3 class="h3">Right of withdrawal</h3><p class="lead" style="margin:8px 0 18px">Consumers in the EU may cancel an order within 14 days of delivery without giving a reason. Use the page <a href="withdraw.html" style="text-decoration:underline">Undo my purchase</a> or tell us by e-mail within that period and return the goods within 14 days of your notice; we refund the order including standard delivery within 14 days of receiving the goods (or proof of dispatch). Return shipping is at your cost unless the item is faulty. Items that show installation marks or are no longer complete may be refunded at a reduced value.</p><h3 class="h3">Warranty</h3><p class="lead" style="margin:8px 0 18px">Two years against defects in materials and workmanship from the date of delivery. Excluded: wear, incorrect installation, incorrect voltage, mechanical damage and modifications. Warranty is repair or replacement at our discretion. This does not affect your statutory rights under EU consumer law.</p>
+<h3 class="h3">Right of withdrawal</h3><p class="lead" style="margin:8px 0 18px">Consumers in the EU may cancel an order within 14 days of delivery without giving a reason. Use the page <a href="{withdraw_page()}" style="text-decoration:underline">Undo my purchase</a> or tell us by e-mail within that period and return the goods within 14 days of your notice; we refund the order including standard delivery within 14 days of your withdrawal, and may wait until we have received the goods or your proof of dispatch. Return shipping is at your cost unless the item is faulty. Items that show installation marks or are no longer complete may be refunded at a reduced value.</p><h3 class="h3">Warranty</h3><p class="lead" style="margin:8px 0 18px">Two years against defects in materials and workmanship from the date of delivery. Excluded: wear, incorrect installation, incorrect voltage, mechanical damage and modifications. Warranty is repair or replacement at our discretion. This does not affect your statutory rights under EU consumer law.</p>
 <h3 class="h3">Specifications</h3><p class="lead" style="margin:8px 0 18px">Technical data is taken from the manufacturer's datasheets and may be updated without notice. Always check the current drawing before cutting a roof.</p>
 <h3 class="h3">Governing law</h3><p class="lead" style="margin:8px 0 18px">Dutch law applies. Disputes are submitted to the competent court in the Netherlands.</p></div></section>'''
     return simple_page('terms.html', 'Terms & warranty', 'Terms of sale and warranty of Pegasus Depot: prices, payment, delivery, the 14-day right of withdrawal and two years of warranty on defects.', body)
@@ -1063,9 +1089,9 @@ def page_checkout():
 <section class="section ivory"><div class="wrap checkout"><div><div class="eyebrow">Checkout</div><h1 class="h1" style="margin:12px 0 8px">Review your order.</h1><p class="muted" style="margin-bottom:26px" id="co-next">Next: delivery address and payment on our secure checkout.</p>
 <form class="form" id="checkout-form"><h2 class="h4">Delivery country</h2><div class="field"><label>Country</label><select id="co-country"><optgroup label="European Union: order online">{eu_opts}</optgroup><optgroup label="Outside the EU: quote first">{out_opts}</optgroup></select></div><p class="muted" id="co-delivery" style="font-size:13px;margin:-4px 2px 14px;line-height:1.6" aria-live="polite"></p>
 <div id="co-pay"><h2 class="h4" style="margin-top:10px">Payment</h2><div class="pill-row"><span class="pill">Visa / Mastercard</span><span class="pill">American Express</span><span class="pill">Bancontact</span><span class="pill">Klarna</span><span class="pill">PayPal</span><span class="pill">Apple Pay / Google Pay</span></div>
-<button class="btn btn-gold btn-lg btn-block" id="co-btn" style="margin-top:18px"><span id="co-btn-lbl">Continue to secure checkout</span> {ICON['arrow']}</button><p class="muted" style="font-size:12.5px;text-align:center;margin-top:10px">{hol('Secured by Shopify · Ships within 24h · 30-day returns', 'Secured by Shopify · Delivery on 5 January · 30-day returns')}</p><p class="note">You will be taken to our secure checkout to enter your delivery address and payment. All prices include VAT. Delivery outside the EU? Choose your country above and you receive a price by email first.</p></div></form>
-<div id="co-quote" hidden><h2 class="h4" id="cq-title" style="margin-bottom:8px">Request a price with shipping</h2><p class="muted" style="font-size:14px;line-height:1.65;margin-bottom:16px"><span id="cq-why"></span> <span>Leave your details and you receive a price by email including shipping, within one working day. The request commits you to nothing.</span></p>
-{form_open('Shipping quote', 0, 'form', 'id="quote-form"')}<input type="hidden" name="country"><input type="hidden" name="order"><input type="hidden" name="order_value"><div class="field" id="cq-other" hidden><label>Which country?</label><input name="other_country" autocomplete="country-name" maxlength="80"></div><div class="form-row"><div class="field"><label>Name</label><input name="name" autocomplete="name" required maxlength="120"></div><div class="field"><label>Email</label><input type="email" name="email" autocomplete="email" required maxlength="180"></div></div><div class="form-row"><div class="field"><label>Postcode</label><input name="postcode" autocomplete="postal-code" required maxlength="20"></div><div class="field"><label>City</label><input name="city" autocomplete="address-level2" required maxlength="80"></div></div><div class="field"><label>Company (optional)</label><input name="company" autocomplete="organization" maxlength="120"></div><p class="form-err" id="cq-err" role="alert" hidden>Your request could not be sent. Try again, or email your order to {esc(BRAND['email'])}.</p><button class="btn btn-gold btn-lg btn-block" id="cq-btn">Request my price {ICON['arrow']}</button></form><p class="note" id="cq-duties" style="margin-top:14px">Import duties, local taxes and customs handling are not included in our price. The carrier or customs in your country charges them to you.</p></div></div>
+<button class="btn btn-gold btn-lg btn-block" id="co-btn" style="margin-top:18px"><span id="co-btn-lbl">Continue to secure checkout</span> {ICON['arrow']}</button><p class="muted" style="font-size:12.5px;text-align:center;margin-top:10px">{hol('Secured by Shopify · Ships within 24h · 30-day returns', 'Secured by Shopify · We ship from 4 January · 30-day returns')}</p><p class="note">You will be taken to our secure checkout to enter your delivery address and payment. All prices include VAT. Delivery outside the EU? Choose your country above and you receive a price by email first.</p></div></form>
+<div id="co-quote" hidden><h2 class="h4" id="cq-title" style="margin-bottom:8px">Request a price with shipping</h2><p class="muted" style="font-size:14px;line-height:1.65;margin-bottom:16px"><span id="cq-why"></span> <span>Leave your details and you receive a price by email including shipping, within one working day.</span> {hol('', 'During the holiday break our answer can take longer.')} <span>The request commits you to nothing.</span></p>
+{form_open('Shipping quote', 0, 'form', 'id="quote-form"')}<input type="hidden" name="country"><input type="hidden" name="order"><input type="hidden" name="order_value"><div class="field" id="cq-other" hidden><label>Which country?</label><input name="other_country" autocomplete="country-name" maxlength="80"></div><div class="form-row"><div class="field"><label>Name</label><input name="name" autocomplete="name" required maxlength="120"></div><div class="field"><label>Email</label><input type="email" name="email" autocomplete="email" required maxlength="180"></div></div><div class="form-row"><div class="field" id="cq-postcode"><label>Postcode</label><input name="postcode" autocomplete="postal-code" required maxlength="20"></div><div class="field"><label>City</label><input name="city" autocomplete="address-level2" required maxlength="80"></div></div><div class="field"><label>Company (optional)</label><input name="company" autocomplete="organization" maxlength="120"></div><p class="form-err" id="cq-err" role="alert" hidden>Your request could not be sent. Try again, or email your order to {esc(BRAND['email'])}.</p><button class="btn btn-gold btn-lg btn-block" id="cq-btn">Request my price {ICON['arrow']}</button></form><p class="note" id="cq-duties" style="margin-top:14px">Import duties, local taxes and customs handling are not included in our price. The carrier or customs in your country charges them to you. The prices on this site include 21% Dutch VAT; your quote states whether Dutch VAT applies to your order.</p></div></div>
 <aside class="summary"><h2 class="h4" style="margin-bottom:14px">Order summary</h2><div id="co-lines"></div><div class="hr" style="margin:16px 0"></div><div class="row"><span>Subtotal</span><b id="co-sub">€0</b></div><div class="row"><span>Shipping</span><b id="co-ship">–</b></div><div class="row total"><span>Total incl. VAT</span><b id="co-total">€0</b></div><p class="muted" style="font-size:12.5px;margin-top:14px">{hol('Ships within 24h · 30-day returns · 2-year warranty', 'From stock · 30-day returns · 2-year warranty')}</p></aside></div></section>'''
     return simple_page('checkout.html', 'Checkout', 'Secure checkout.', body, noindex=True)
 
@@ -1104,7 +1130,7 @@ def page_post(a):
     others = [x for x in BLOG if x['slug'] != a['slug']][:3]
     more = ''.join(blog_card(x, depth) for x in others)
     vid = a.get('vehicle') if a.get('vehicle') in VEH else None
-    cta = f'<div class="upsell" style="margin-top:40px"><h6>Ready to specify?</h6><div class="up-row"><div><b>{esc(VEH[vid]["name"]) if vid else "Complete ventilation systems"}</b><span>Products, kits and advice for your vehicle, shipped from stock within 24h.</span></div><a class="btn btn-dark btn-sm" href="{r}{"vehicles/" + vid + ".html" if vid else "shop.html"}">Shop now</a></div></div>'
+    cta = f'<div class="upsell" style="margin-top:40px"><h6>Ready to specify?</h6><div class="up-row"><div><b>{esc(VEH[vid]["name"]) if vid else "Complete ventilation systems"}</b><span>Products, kits and advice for your vehicle, shipped from stock in the Netherlands.</span></div><a class="btn btn-dark btn-sm" href="{r}{"vehicles/" + vid + ".html" if vid else "shop.html"}">Shop now</a></div></div>'
     date_txt = fmt_date(a['date'])
     # 2 dec 2026 blogmotor: kort antwoord bovenaan (AI-zoekmachines en featured snippets citeren dit blok)
     short = f'<div class="short-answer"><b>Short answer</b><p>{fix_rel(a["answer"])}</p></div>' if a.get('answer') else ''
@@ -1132,19 +1158,19 @@ def page_de_lemans():
     LBL = {'02-2200': '12V · Weiß', '02-2200-ZW': '12V · Schwarz', '02-2300': '24V · Weiß', '02-2300-ZW': '24V · Schwarz', '02-2900': 'Ohne Motor · Weiß'}
     vs = [v for v in t['variants'] if v['sku'] in LBL and v.get('price') is not None and buyable(v)]
     motor = [v for v in vs if v['sku'] != '02-2900']; pmin = min(v['price'] for v in motor)
-    rows = ''.join(f'<tr><th>{LBL[v["sku"]]}<br><small style="font-weight:400;color:var(--text-2)">Art.-Nr. {v["sku"]}</small></th><td><b>{de_money(v["price"])}</b> inkl. MwSt.<br><small style="color:var(--text-2)">{de_money(ex_price(v))} netto</small></td><td style="text-align:right"><button class="btn {"btn-dark" if i == 0 else "btn-ghost"}" data-add-sku="{v["sku"]}" data-product="le-mans" data-umami-event="koopknop-klik" data-umami-event-plek="de-lemans" data-umami-event-sku="{v["sku"]}">In den Warenkorb</button></td></tr>' for i, v in enumerate(vs))
+    rows = ''.join(f'<tr><th>{LBL[v["sku"]]}<br><small style="font-weight:400;color:var(--text-2)">Art.-Nr. {v["sku"]}</small></th><td><b>{de_money(v["price"])}</b> inkl. MwSt.<br><small style="color:var(--text-2)">{de_money(ex_price(v))} netto</small></td><td style="text-align:right">' + (f'<button class="btn {"btn-dark" if i == 0 else "btn-ghost"}" data-add-sku="{v["sku"]}" data-product="le-mans" data-umami-event="koopknop-klik" data-umami-event-plek="de-lemans" data-umami-event-sku="{v["sku"]}">In den Warenkorb</button>' if in_stock(v) else f'<a class="btn btn-ghost" href="{r}contact.html?levertijd={v["sku"]}">Zurzeit nicht verfügbar: Lieferzeit anfragen</a>') + f'</td></tr>' for i, v in enumerate(vs))
     specs = [('Luftleistung', '850 m³/h'), ('Funktion', 'Saugen und Blasen (umkehrbar)'), ('Spannung', '12V oder 24V DC'), ('Leistung', '80 W (ca. 6 A bei 12V)'), ('Nenndrehzahl', '2600 U/min'), ('Geräusch', '52 dB(A) bei voller Drehzahl'),
-             ('Dachausschnitt', 'Ø 230 mm (Außenring Ø 245 mm)'), ('Außenmaße', '385 x 312 mm, 64 mm hoch'), ('Gewicht', '1,3 kg'), ('Material', 'Dachring aus ABS, Haube aus PA6'), ('Farben', 'Weiß RAL 9010 oder Schwarz RAL 9005'), ('Prüfung', 'EMV-geprüfter Motor, Prüfbericht verfügbar')]
+             ('Dachausschnitt', 'Ø 230 mm (Außenring Ø 245 mm)'), ('Außenmaße', '385 x 312 mm, 64 mm hoch'), ('Gewicht', '1,3 kg'), ('Material', 'Dachring aus ABS, Haube aus PA6'), ('Farben', 'Weiß RAL 9010 oder Schwarz RAL 9005'), ('Prüfung', 'EMV-geprüfter Motor')]
     faq = [("12V oder 24V: welche Spannung brauche ich?", "12V für Pkw, Kastenwagen und die meisten Wohnmobile, 24V für Lkw, Reisebusse und Linienbusse. Prüfen Sie vor der Bestellung die Bordspannung Ihres Fahrzeugs."),
            ("Passt der Le Mans neben Solarmodule?", "Der Lüfter ragt nur 64 mm über das Dach, bei einer Grundfläche von 385 x 312 mm. Der Dachausschnitt beträgt 230 mm, der Dachring deckt bis 245 mm ab."),
            ("Wie laut ist der Lüfter?", "Bei voller Drehzahl misst der Le Mans 52 dB(A). Mit dem optionalen Drehzahlregler läuft er mit einem Bruchteil der Drehzahl und entsprechend leiser."),
-           ("Was kostet der Versand nach Deutschland?", f"{ship} pro Bestellung, auch nach Österreich. Die Lieferzeit beträgt 2 bis 3 Werktage. Bestellungen, die montags bis mittwochs vor 15:00 Uhr oder donnerstags vor 12:00 Uhr eingehen, verlassen unser Lager in den Niederlanden am selben Tag. Spätere Bestellungen ab Donnerstag 12:00 Uhr versenden wir am Montag.")]
+           ("Was kostet der Versand nach Deutschland?", f"{ship} pro Bestellung, auch nach Österreich. Die Lieferzeit beträgt 2 bis 3 Werktage. {'Während der Feiertage ruht der Versand, er startet wieder am 4. Januar. Sonst gilt: ' if HOLIDAY else ''}Bestellungen, die montags bis mittwochs vor 15:00 Uhr oder donnerstags vor 12:00 Uhr eingehen, verlassen unser Lager in den Niederlanden am selben Tag. Spätere Bestellungen ab Donnerstag 12:00 Uhr versenden wir am Montag.")]
     url = f'{SITE_URL}/{slug}'
-    offers = [{"@type": "Offer", "sku": v['sku'], "name": LBL[v['sku']], "price": f"{v['price']:.2f}", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": url, "shippingDetails": SHIPPING_LD, "hasMerchantReturnPolicy": RETURN_LD, **({"gtin13": v['gtin']} if v.get('gtin') else {})} for v in vs]
+    offers = [{"@type": "Offer", "sku": v['sku'], "name": LBL[v['sku']], "price": f"{v['price']:.2f}", "priceCurrency": "EUR", "availability": avail([v]), "itemCondition": "https://schema.org/NewCondition", "url": url, "shippingDetails": SHIPPING_LD, "hasMerchantReturnPolicy": RETURN_LD, **({"gtin13": v['gtin']} if v.get('gtin') else {})} for v in vs]
     prices = [float(o['price']) for o in offers]
     desc = f'Elektrischer Dachlüfter Le Mans: 850 m³/h saugen und blasen, 12V oder 24V, nur 64 mm hoch, EMV-geprüft. Versand nach Deutschland in 2 bis 3 Werktagen.'
     ld = [{"@context": "https://schema.org", "@type": "Product", "name": "Le Mans Dachlüfter 850 m³/h", "sku": t['variants'][0]['sku'], "description": desc, "brand": {"@type": "Brand", "name": "Pegasus Depot"}, "image": [f"{SITE_URL}/{sq(t['images'][0], 1400)}"], "url": url, "inLanguage": "de",
-           "offers": {"@type": "AggregateOffer", "lowPrice": f"{min(prices):.2f}", "highPrice": f"{max(prices):.2f}", "priceCurrency": "EUR", "offerCount": len(offers), "offers": offers, "availability": "https://schema.org/InStock", "url": url}},
+           "offers": {"@type": "AggregateOffer", "lowPrice": f"{min(prices):.2f}", "highPrice": f"{max(prices):.2f}", "priceCurrency": "EUR", "offerCount": len(offers), "offers": offers, "availability": avail(vs), "url": url}},
           {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
     acc = [('switch-fan', '3-Wege-Schalter (Blasen / Aus / Saugen)'), ('speedcontrol', 'Drehzahlregler'), ('v12-valve', 'Innenventil'), ('snowfilter', 'Schneefilter')]
     acc_html = ''.join(f'<li><a href="{r}products/{i}.html" hreflang="en" style="color:var(--gold);text-decoration:underline">{n}</a></li>' for i, n in acc if i in P)
@@ -1154,7 +1180,7 @@ def page_de_lemans():
   <div class="split"><div class="media"><img src="{r}{sq(t['images'][0],1000)}" alt="Le Mans Dachlüfter in Weiß" fetchpriority="high"><span class="tag">Le Mans · 850 m³/h</span></div>
   <div><div class="eyebrow">Unser Bestseller · 12V und 24V</div><h1 class="h1" style="margin:12px 0 16px">Le Mans Dachlüfter für Wohnmobil, Pferdetransporter und Kastenwagen</h1>
   <p class="lead">Elektrischer Dachlüfter mit 850 m³/h, der in beide Richtungen arbeitet: warme und feuchte Luft absaugen oder frische Luft einblasen. Die flache Haube ragt nur 64 mm über das Dach.</p>
-  <ul class="checks"><li>{ICON['check']}<div><b>Saugen und Blasen</b>Umkehrbar, 850 m³/h, 80 W, 2600 U/min.</div></li><li>{ICON['check']}<div><b>EMV-geprüfter Motor</b>Prüfbericht verfügbar, als 12V und als 24V.</div></li><li>{ICON['check']}<div><b>Versand nach Deutschland</b>{ship} pro Bestellung, Lieferzeit 2 bis 3 Werktage.</div></li></ul>
+  <ul class="checks"><li>{ICON['check']}<div><b>Saugen und Blasen</b>Umkehrbar, 850 m³/h, 80 W, 2600 U/min.</div></li><li>{ICON['check']}<div><b>EMV-geprüfter Motor</b>Erhältlich als 12V und als 24V.</div></li><li>{ICON['check']}<div><b>Versand nach Deutschland</b>{ship} pro Bestellung, Lieferzeit 2 bis 3 Werktage{hol('', ' ab dem Versand am 4. Januar')}.</div></li></ul>
   <div class="price" style="margin:6px 0 6px"><span class="pr"><b>ab {de_money(pmin)}</b><small>inkl. MwSt.</small></span></div>
   <p class="note" style="margin:0 0 4px">Mit Motor ab {de_money(pmin)}, zuzüglich {ship} Versand pro Bestellung.</p></div></div>
 </div></section>
@@ -1168,14 +1194,15 @@ def page_de_lemans():
   <p style="margin-top:18px"><a class="link" href="{r}products/le-mans.html" hreflang="en" data-umami-event="de-naar-productpagina">Alle Details und Maßzeichnung auf der englischen Produktseite {ICON['arrow']}</a></p>
 </div></section>
 <section class="section"><div class="wrap" style="max-width:860px"><h2 class="h2" style="margin-bottom:18px">Versand nach Deutschland und Österreich</h2>
-  <p class="lead" style="margin-bottom:14px">Wir versenden aus unserem Lager in den Niederlanden. Bestellungen, die montags bis mittwochs vor 15:00 Uhr oder donnerstags vor 12:00 Uhr eingehen, gehen am selben Tag raus. Bestellungen ab Donnerstag 12:00 Uhr versenden wir am Montag. Nach Deutschland und Österreich beträgt die Lieferzeit 2 bis 3 Werktage, der Versand kostet {ship} pro Bestellung. Für die Schweiz erstellen wir vor der Bestellung ein persönliches Angebot.</p>
+  <p class="lead" style="margin-bottom:14px">Wir versenden aus unserem Lager in den Niederlanden. {hol('', 'Während der Feiertage ruht der Versand, ab Montag, dem 4. Januar, geht es weiter.')} Bestellungen, die montags bis mittwochs vor 15:00 Uhr oder donnerstags vor 12:00 Uhr eingehen, gehen am selben Tag raus. Bestellungen ab Donnerstag 12:00 Uhr versenden wir am Montag. Nach Deutschland und Österreich beträgt die Lieferzeit 2 bis 3 Werktage, der Versand kostet {ship} pro Bestellung. Für die Schweiz erstellen wir vor der Bestellung ein persönliches Angebot.</p>
   <p class="lead" style="margin-bottom:26px">Unbenutzte Ware in der Originalverpackung können Sie innerhalb von 30 Tagen zurückgeben. Auf alle Produkte gilt eine Herstellergarantie von 2 Jahren. Alle Bedingungen stehen auf der Seite <a href="{r}shipping-returns.html" hreflang="en" style="color:var(--gold);text-decoration:underline">Shipping &amp; returns</a> (Englisch).</p>
   <h2 class="h2" style="margin-bottom:18px">Häufige Fragen</h2>{faq_block([{'q': q, 'a': a} for q, a in faq])}
   <p class="note" style="margin-top:22px">Fragen zum Produkt? Schreiben Sie an <a href="mailto:{esc(BRAND['email'])}" style="color:var(--gold)">{esc(BRAND['email'])}</a>.</p>
 </div></section>"""
     h = head('Le Mans Dachlüfter 850 m³/h, 12V/24V · Pegasus Depot', desc, 1, t['images'][2], slug, og_type='product', extra_meta=''.join(jsonld(x) for x in ld))
     html = h + header(1) + body + footer(1)
-    html = html.replace('<b>Holiday break:</b> you can still order. Orders placed now will be delivered on 5 January.', '<b>Feiertage:</b> Sie können weiterhin bestellen. Bestellungen ab jetzt werden am 5. Januar geliefert.')
+    html = html.replace('<b>Holiday break:</b> you can still order. Delivery in the Netherlands and Belgium on 5 January, in other EU countries a few days later.', '<b>Feiertage:</b> Sie können weiterhin bestellen. Wir versenden wieder ab dem 4. Januar, die Lieferung nach Deutschland und Österreich dauert dann 2 bis 3 Werktage.')
+    assert 'Holiday break' not in html, 'Duitse pagina: Engelse feestdagentekst'
     en_u, nl_u = f'{SITE_URL}/products/le-mans.html', f'{SITE_URL}/nl/products/le-mans.html'
     html = html.replace('<html lang="en"', '<html lang="de"', 1).replace('__ALT_URL__', nl_u)
     return html.replace('__HREFLANG__', f'<link rel="alternate" hreflang="de" href="{url}"><link rel="alternate" hreflang="en" href="{en_u}"><link rel="alternate" hreflang="nl" href="{nl_u}"><link rel="alternate" hreflang="x-default" href="{en_u}">')
@@ -1187,8 +1214,8 @@ def page_404():
 # ---------------------------------------------------------------- catalog.js + csv + sitemap
 def write_catalog_js():
     slim = {
-        'brand': BRAND, 'iso': ISO, 'days': DAYS_TXT, 'holiday': XMAS_END.isoformat() if HOLIDAY else None,
-        'products': [{**{k: p[k] for k in ['id', 'name', 'short_name', 'category', 'tagline', 'summary']}, 'variants': [{k: x for k, x in v.items() if k in ('sku', 'label', 'price', 'price_ex', 'options', 'motorless')} for v in p['variants']], 'images': [sq(i, 400) for i in p['images']], 'image_by_option': p.get('image_by_option') or {}, 'quote_only': p.get('quote_only', False)} for p in PRODUCTS],
+        'brand': BRAND, 'iso': ISO, 'days': DAYS_TXT, 'holiday': HOLIDAY_END if HOLIDAY else None,
+        'products': [{**{k: p[k] for k in ['id', 'name', 'short_name', 'category', 'tagline', 'summary']}, 'variants': [{k: x for k, x in v.items() if k in ('sku', 'label', 'price', 'price_ex', 'options', 'motorless')} | ({} if in_stock(v) else {'out': True}) for v in p['variants']], 'images': [sq(i, 400) for i in p['images']], 'image_by_option': p.get('image_by_option') or {}, 'quote_only': p.get('quote_only', False)} for p in PRODUCTS],
         'bundles': [{**{k: b[k] for k in ['id', 'name', 'tagline', 'summary', 'discount', 'items']}, 'images': [sq(b['images'][0], 400)]} for b in BUNDLES],
         'shopify': ({**SHOPIFY, 'variants': {**SHOPIFY['variants'], **{new: SHOPIFY['variants'][old] for new, old in SKU_ALIAS.items() if old in SHOPIFY['variants']}}, 'alias': SKU_ALIAS} if SHOPIFY else None),
     }
@@ -1283,7 +1310,8 @@ GCAT = {'rooftop-ventilators': 2805, 'interior-valves': 2805, 'floor-ventilation
 GCAT_PRODUCT = {'speedcontrol': 2805, 'seal-foam': 505300, 'ceilingflow-frame': 5089, 'air-purifier-small': 606, 'air-purifier-large': 606}  # ids: google.com/basepages/producttype/taxonomy-with-ids.en-US.txt
 FEED_OPT = {'en': {'No LED': 'without LED', 'Without': 'without speed control', 'Integrated': 'with speed control', 'No': 'without light', '12/24V light': 'with 12/24V light', 'LED 12V': 'with 12V LED', 'LED 24V': 'with 24V LED'},
             'nl': {'Zonder LED': 'zonder LED', 'Zonder': 'zonder toerenregeling', 'Ingebouwd': 'met toerenregeling', 'Nee': 'zonder verlichting', '12/24V verlichting': 'met 12/24V verlichting', 'LED 12V': 'met LED 12V', 'LED 24V': 'met LED 24V', 'Wit': 'wit', 'Zwart': 'zwart', 'Grijs': 'grijs', 'Lichtgrijs': 'lichtgrijs', 'Donkergrijs': 'donkergrijs', 'Handbediend': 'handbediend', 'Elektrisch 12/24V': 'elektrisch 12/24V'}}
-_MOTOR_RX = re.compile(r'm³/h|motor|rpm|tpm|dB|EMC|\bW\b|12V|24V|speed|toeren|switch|schakel', re.I)
+NO_PHOTO = set()
+_MOTOR_RX = re.compile(r'\bkg\b|m³/h|motor|rpm|tpm|dB|EMC|\bW\b|12V|24V|speed|toeren|switch|schakel', re.I)
 def feed_title(p, v):
     """Product title for Google: product and size first, then only the option values that are not in it yet, at most 150 characters."""
     if v.get('feed_title'): return v['feed_title_nl'] if LANG == 'nl' else v['feed_title']
@@ -1319,13 +1347,14 @@ def write_merchant_feed():
         for v in p['variants']:
             if v.get('price') is None or not buyable(v): continue  # only what the online checkout can really sell
             vi = variant_image_index(p, v); mi = vi if vi is not None else 0
+            if vi is None and len(colours(p)) > 1: NO_PHOTO.add(v['sku']); continue  # Google wants the photo of this colour, not of another one
             more = [photo(f) for i, f in enumerate(p['images']) if i != mi and i not in mapped] + ([SITE_URL + '/' + opt(p['drawing'], 1400)] if p.get('drawing') else [])
             opts = v.get('options') or {}; sp = p.get('specs') or {}
             col = opts.get('Colour') or opts.get('Kleur') or re.sub(r' RAL \d+', '', sp.get('Colour') or sp.get('Kleur') or '')
             hl = [f for f in p['features'] if len(f) <= 150 and not (v.get('motorless') and _MOTOR_RX.search(f))][:5]
             wt = None if v.get('motorless') else (v.get('weight_kg') or p.get('weight_kg'))
             cat = GCAT_PRODUCT.get(p['id'], GCAT[p['category']])
-            items.append(f"<item><g:id>{X.escape(v['sku'])}</g:id><g:item_group_id>{p['id']}</g:item_group_id><g:title>{X.escape(feed_title(p, v))}</g:title><g:description>{X.escape((feed_desc(p, v) + compat)[:4900])}</g:description><g:link>{SITE_URL}/{PREFIX}products/{p['id']}.html</g:link><g:image_link>{photo(p['images'][mi])}</g:image_link>" + ''.join(f'<g:additional_image_link>{u}</g:additional_image_link>' for u in more[:10]) + f"<g:availability>in_stock</g:availability><g:price>{v['price']:.2f} EUR</g:price><g:brand>Pegasus Depot</g:brand><g:mpn>{X.escape(v['sku'])}</g:mpn>" + (f"<g:gtin>{v['gtin']}</g:gtin>" if v.get('gtin') else "<g:identifier_exists>no</g:identifier_exists>") + f"<g:condition>new</g:condition><g:google_product_category>{cat}</g:google_product_category><g:product_type>{X.escape(CAT[p['category']]['name'])}</g:product_type>" + (f'<g:color>{X.escape(col)}</g:color>' if col else '') + (f'<g:product_weight>{wt:g} kg</g:product_weight>' if wt else '') + ship + (''.join(f'<g:product_highlight>{X.escape(x)}</g:product_highlight>' for x in hl) if len(hl) > 1 else '') + ''.join(f"<g:product_detail><g:attribute_name>{X.escape(k)}</g:attribute_name><g:attribute_value>{X.escape(str(val))}</g:attribute_value></g:product_detail>" for k, val in opts.items()) + "</item>")
+            items.append(f"<item><g:id>{X.escape(v['sku'])}</g:id><g:item_group_id>{p['id']}</g:item_group_id><g:title>{X.escape(feed_title(p, v))}</g:title><g:description>{X.escape((feed_desc(p, v) + compat)[:4900])}</g:description><g:link>{variant_url(p, v, SITE_URL + '/' + PREFIX)}</g:link><g:image_link>{photo(p['images'][mi])}</g:image_link>" + ''.join(f'<g:additional_image_link>{u}</g:additional_image_link>' for u in more[:10]) + f"<g:availability>{'in_stock' if in_stock(v) else 'out_of_stock'}</g:availability><g:price>{v['price']:.2f} EUR</g:price><g:brand>{X.escape(p.get('brand') or 'Pegasus Depot')}</g:brand><g:mpn>{X.escape(v['sku'])}</g:mpn>" + (f"<g:gtin>{v['gtin']}</g:gtin>" if v.get('gtin') else "<g:identifier_exists>no</g:identifier_exists>") + f"<g:condition>new</g:condition><g:google_product_category>{cat}</g:google_product_category><g:product_type>{X.escape(CAT[p['category']]['name'])}</g:product_type>" + (f'<g:color>{X.escape(col)}</g:color>' if col else '') + (f'<g:product_weight>{wt:g} kg</g:product_weight>' if wt else '') + ship + (''.join(f'<g:product_highlight>{X.escape(x)}</g:product_highlight>' for x in hl) if len(hl) > 1 else '') + ''.join(f"<g:product_detail><g:attribute_name>{X.escape(k)}</g:attribute_name><g:attribute_value>{X.escape(str(val))}</g:attribute_value></g:product_detail>" for k, val in opts.items()) + "</item>")
     (ROOT / 'feeds').mkdir(exist_ok=True)
     (ROOT / f'feeds/google-merchant-{LANG}.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Pegasus Depot</title><link>' + SITE_URL + '/' + PREFIX + '</link><description>Vehicle ventilation, roof hatches and LED lighting</description>' + ''.join(items) + '</channel></rss>\n', encoding='utf-8')
 

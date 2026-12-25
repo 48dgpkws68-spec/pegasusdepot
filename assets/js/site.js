@@ -33,8 +33,8 @@
     bar.querySelector('a').addEventListener('click', () => { try { localStorage.setItem('pegasus_lang', want); } catch (e) {} });
     bar.querySelector('.x').addEventListener('click', () => { try { localStorage.setItem('pegasus_lang', cur); } catch (e) {} bar.hidden = true; });
   })();
-  /* holiday break: build.py renders both texts, the regular one comes back on 5 January (same moment as the bar on top) */
-  const HOLIDAY_END = new Date('2027-01-05T00:00:00+01:00');
+  /* holiday break: build.py renders both texts, the regular one comes back at HOLIDAY_END (same moment as the bar on top) */
+  const HOLIDAY_END = new Date('2027-01-04T15:00:00+01:00');
   if (new Date() >= HOLIDAY_END) { $$('[data-hol]').forEach(e => { e.hidden = true; }); $$('[data-hol-off]').forEach(e => { e.hidden = false; }); }
   /* send a form to our own receiver without leaving the page; resolves only when the receiver confirmed it */
   const postForm = (endpoint, data) => fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams(data) }).then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status))).then(j => { if (String(j.success) !== 'true') throw new Error('not accepted'); return j; });
@@ -80,7 +80,7 @@
     'Decrease': 'Minder', 'Increase': 'Meer', 'Remove': 'Verwijderen', 'Shipping': 'Verzending', 'Quoted': 'Op offerte', 'Free': 'Gratis',
         'You have unlocked free EU shipping.': 'Je hebt gratis verzending in de EU behaald.', 'Add': 'Nog', 'for free EU shipping': 'voor gratis verzending in de EU',
     'Shipping calculated for': 'Verzending berekend voor', '; change your country at checkout.': '; kies je land bij het afrekenen.', 'Your cart is empty.': 'Je winkelwagen is leeg.',
-    'In your quote': 'In je offerte', 'Exact amount in the next step': 'Exact bedrag in de volgende stap', 'shipping': 'verzending', 'Your shipping price comes by email before you order.': 'Je verzendprijs krijg je per mail voordat je bestelt.', 'Two hatches: you see the exact shipping cost at checkout, before you pay.': 'Twee dakluiken: je ziet de exacte verzendkosten bij het afrekenen, voordat je betaalt.', 'per order': 'per bestelling', 'Orders placed now will be delivered on 5 January.': 'Bestellingen vanaf nu worden op 5 januari geleverd.', 'after dispatch': 'na verzending', 'Next working day': 'Volgende werkdag', '2 to 3 working days': '2 tot 3 werkdagen', '3 to 5 working days': '3 tot 5 werkdagen', 'Delivery time': 'Levertijd', 'We state the delivery time in your quote.': 'De levertijd staat in je offerte.', 'Orders outside the EU go by quote, because the carrier price depends on your address.': 'Bestellingen buiten de EU gaan per offerte, omdat de prijs van de vervoerder van je adres afhangt.', 'Three or more roof hatches ship on a pallet, so we work out the shipping cost for your address.': 'Drie of meer dakluiken gaan op een pallet, daarom rekenen we de verzendkosten voor jouw adres uit.', 'One product in your cart is not in our online checkout. You order it by email at the price shown here.': 'Eén product in je winkelwagen staat niet in onze online kassa. Je bestelt het per mail voor de prijs die je hier ziet.', 'Continue to secure checkout': 'Doorgaan naar veilig afrekenen', 'Order kit via proforma': 'Kit bestellen via proforma', 'Kits are not in our online checkout yet. Send your order and we reply within one working day with a proforma: kit price as shown, shipping included. You pay and we ship from stock.': 'Kits zitten nog niet in onze online kassa. Stuur je bestelling en je krijgt binnen één werkdag een proforma: kitprijs zoals getoond, verzending inbegrepen. Je betaalt en wij verzenden uit voorraad.', 'Kits are ordered via proforma. Taking you to the order form.': 'Kits bestel je via proforma. We sturen je door naar het bestelformulier.', 'Please send me a proforma for this order:': 'Stuur mij een proforma voor deze bestelling:', 'Delivery country:': 'Bezorgland:',
+    'In your quote': 'In je offerte', 'Exact amount in the next step': 'Exact bedrag in de volgende stap', 'shipping': 'verzending', 'Your shipping price comes by email before you order.': 'Je verzendprijs krijg je per mail voordat je bestelt.', 'Two hatches: you see the exact shipping cost at checkout, before you pay.': 'Twee dakluiken: je ziet de exacte verzendkosten bij het afrekenen, voordat je betaalt.', 'per order': 'per bestelling', 'Holiday break: delivery on 5 January.': 'Feestdagen: levering op 5 januari.', 'Holiday break: we ship again from 4 January.': 'Feestdagen: we verzenden weer vanaf 4 januari.', 'Outside the EU you receive a price with shipping by email first. Choose your country at checkout.': 'Buiten de EU krijg je eerst per mail een prijs met verzending. Kies je land bij het afrekenen.', 'One product in your cart is temporarily unavailable. We tell you the delivery time by email before you order.': 'Eén product in je winkelwagen is tijdelijk niet leverbaar. We mailen je de levertijd voordat je bestelt.', 'Postcode': 'Postcode', 'Postcode (if you have one)': 'Postcode (als je die hebt)', 'Please tell me when this product is available again:': 'Laat mij weten wanneer dit product weer leverbaar is:', 'after dispatch': 'na verzending', 'Next working day': 'Volgende werkdag', '2 to 3 working days': '2 tot 3 werkdagen', '3 to 5 working days': '3 tot 5 werkdagen', 'Delivery time': 'Levertijd', 'We state the delivery time in your quote.': 'De levertijd staat in je offerte.', 'Orders outside the EU go by quote, because the carrier price depends on your address.': 'Bestellingen buiten de EU gaan per offerte, omdat de prijs van de vervoerder van je adres afhangt.', 'Three or more roof hatches ship on a pallet, so we work out the shipping cost for your address.': 'Drie of meer dakluiken gaan op een pallet, daarom rekenen we de verzendkosten voor jouw adres uit.', 'One product in your cart is not in our online checkout. You order it by email at the price shown here.': 'Eén product in je winkelwagen staat niet in onze online kassa. Je bestelt het per mail voor de prijs die je hier ziet.', 'Continue to secure checkout': 'Doorgaan naar veilig afrekenen', 'Order kit via proforma': 'Kit bestellen via proforma', 'Kits are not in our online checkout yet. Send your order and we reply within one working day with a proforma: kit price as shown, shipping included. You pay and we ship from stock.': 'Kits zitten nog niet in onze online kassa. Stuur je bestelling en je krijgt binnen één werkdag een proforma: kitprijs zoals getoond, verzending inbegrepen. Je betaalt en wij verzenden uit voorraad.', 'Kits are ordered via proforma. Taking you to the order form.': 'Kits bestel je via proforma. We sturen je door naar het bestelformulier.', 'Please send me a proforma for this order:': 'Stuur mij een proforma voor deze bestelling:', 'Delivery country:': 'Bezorgland:',
     'Cart restored': 'Winkelwagen hersteld', 'See all': 'Bekijk alle', 'results': 'resultaten', 'No results. Try "Le Mans", "12V", "hatch" or an article number.': 'Geen resultaten. Probeer "Le Mans", "12V", "dakluik" of een artikelnummer.',
     'Article no.': 'Artikelnr.', 'Quote': 'Offerte', 'ex VAT': 'excl. btw', 'incl. VAT': 'incl. btw', 'for': 'voor', 'sets': 'sets',
     'Not available with the current selection; selecting it switches the other option': 'Niet beschikbaar bij de huidige keuze; als je dit kiest wisselt de andere optie mee',
@@ -122,17 +122,23 @@
   const SHIP = C.brand.shipping || { zones: [], oversize_categories: [], oversize_price: 0 };
   const zoneOf = (country) => SHIP.zones.find(z => z.countries.includes(country)) || SHIP.zones.find(z => z.id === 'eu') || { price: 0 };
   // country: the customer's own choice, else a guess from the browser time zone, else the Netherlands
-  const TZ = { Amsterdam: 'Netherlands', Brussels: 'Belgium', Berlin: 'Germany', Busingen: 'Germany', Paris: 'France', Luxembourg: 'Luxembourg', Vienna: 'Austria', Copenhagen: 'Denmark', Rome: 'Italy', Madrid: 'Spain', Lisbon: 'Portugal', Stockholm: 'Sweden', Helsinki: 'Finland', Dublin: 'Ireland', Warsaw: 'Poland', Prague: 'Czechia', Bratislava: 'Slovakia', Budapest: 'Hungary', Ljubljana: 'Slovenia', Zagreb: 'Croatia', Bucharest: 'Romania', Sofia: 'Bulgaria', Athens: 'Greece', Tallinn: 'Estonia', Riga: 'Latvia', Vilnius: 'Lithuania', Malta: 'Malta', Nicosia: 'Cyprus', London: 'United Kingdom', Zurich: 'Switzerland', Oslo: 'Norway', Reykjavik: 'Iceland' };
+  const TZ = { Amsterdam: 'Netherlands', Brussels: 'Belgium', Berlin: 'Germany', Busingen: 'Germany', Paris: 'France', Luxembourg: 'Luxembourg', Vienna: 'Austria', Copenhagen: 'Denmark', Rome: 'Italy', Madrid: 'Spain', Lisbon: 'Portugal', Stockholm: 'Sweden', Helsinki: 'Finland', Dublin: 'Ireland', Warsaw: 'Poland', Prague: 'Czechia', Bratislava: 'Slovakia', Budapest: 'Hungary', Ljubljana: 'Slovenia', Zagreb: 'Croatia', Bucharest: 'Romania', Sofia: 'Bulgaria', Athens: 'Greece', Tallinn: 'Estonia', Riga: 'Latvia', Vilnius: 'Lithuania', Malta: 'Malta', Nicosia: 'Cyprus', London: 'United Kingdom', Belfast: 'United Kingdom', Longyearbyen: 'Norway', Famagusta: 'Cyprus', Zurich: 'Switzerland', Oslo: 'Norway', Reykjavik: 'Iceland' };
+  const CA_TZ = /^(Toronto|Montreal|Vancouver|Edmonton|Calgary|Winnipeg|Halifax|Regina|Moncton|St_Johns|Glace_Bay|Goose_Bay|Whitehorse|Dawson|Dawson_Creek|Fort_Nelson|Yellowknife|Inuvik|Iqaluit|Rankin_Inlet|Resolute|Cambridge_Bay|Swift_Current|Thunder_Bay|Nipigon|Rainy_River|Atikokan|Creston)$/;
+  const US_TZ = /^America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Boise|Juneau|Sitka|Nome|Adak|Metlakatla|Yakutat|Menominee|Indianapolis|Louisville|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)$/;
   const KNOWN = SHIP.zones.flatMap(z => z.countries).filter(c => c !== 'Other EU');
   function getCountry() {
     let c = null; try { c = localStorage.getItem('pegasus_country'); } catch (e) {}
     if (KNOWN.includes(c)) return c;
-    try { const g = TZ[Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()]; if (KNOWN.includes(g)) return g; } catch (e) {}
+    try {
+      const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '', area = z.split('/')[0], city = z.split('/').pop();
+      const g = TZ[city] || (area === 'Australia' ? 'Australia' : /^(Auckland|Chatham)$/.test(city) ? 'New Zealand' : /^(Canary|Ceuta)$/.test(city) ? 'Spain' : /^(Madeira|Azores)$/.test(city) ? 'Portugal' : area === 'Canada' || (area === 'America' && CA_TZ.test(city)) ? 'Canada' : area === 'US' || (area === 'America' && US_TZ.test(z)) || city === 'Honolulu' ? 'United States' : /^(America|Asia|Africa|Pacific|Indian|Atlantic|Antarctica|Europe)$/.test(area) ? 'Another country' : null);
+      if (KNOWN.includes(g)) return g;
+    } catch (e) {}
     return 'Netherlands';
   }
   // Same rule as the Shopify checkout: the normal rate once per order, a roof hatch EUR 29. Two hatches: only Shopify knows the exact amount. Three or more: pallet quote.
   function shipping(st, country) {
-    const zone = zoneOf(country); const short = C.iso[country] || country;
+    const zone = zoneOf(country); const short = C.iso[country] || (country === 'Another country' ? '' : t(country));
     const isHatch = (l) => SHIP.oversize_categories.includes((byId[l.id] || {}).category);
     const hatches = cart.reduce((n, l) => n + (isHatch(l) ? l.qty : 0), 0);
     if (zone.price == null) return { price: 0, quote: true, reason: 'country', short, hatches };
@@ -142,7 +148,8 @@
   }
   // products without a Shopify variant cannot go through the online checkout
   const variantId = (l) => { const S = C.shopify; const sku = (l.skus || [])[0]; return S && S.variants && S.variants[(S.alias && S.alias[sku]) || sku]; };
-  const quoteReason = (sh) => sh.reason || (cart.some(l => l.type === 'product' && !variantId(l)) ? 'item' : null);
+  const isOut = (l) => ((bySku[(l.skus || [])[0]] || {}).v || {}).out;
+  const quoteReason = (sh) => (cart.some(isOut) ? 'stock' : null) || sh.reason || (cart.some(l => l.type === 'product' && !variantId(l)) ? 'item' : null);
   const count = () => cart.reduce((s, l) => s + l.qty, 0);
 
   function renderCart() {
@@ -167,12 +174,12 @@
     const sh = shipping(st, country);
     const ship = sh.price || 0;
     $('#cart-sub').textContent = money(st);
-    const lbl = $('#cart-ship-lbl'); if (lbl) lbl.textContent = t('Shipping') + ' (' + sh.short + ')';
+    const lbl = $('#cart-ship-lbl'); if (lbl) lbl.textContent = t('Shipping') + (sh.short ? ' (' + sh.short + ')' : '');
     const shipTxt = st === 0 ? '–' : sh.quote ? t('In your quote') : sh.unknown ? t('Exact amount in the next step') : money(ship);
     const totalTxt = money(st + ship) + (st && (sh.quote || sh.unknown) ? ' + ' + t('shipping') : '');
     $('#cart-ship').textContent = shipTxt; $('#cart-total').textContent = totalTxt;
     const txt = $('#ship-txt'); if (txt) { txt.textContent = !st ? '' : sh.quote ? t('Your shipping price comes by email before you order.') : sh.unknown ? t('Two hatches: you see the exact shipping cost at checkout, before you pay.') : ''; txt.parentElement.style.display = txt.textContent ? '' : 'none'; }
-    const dn = $('#drawer-note'); if (dn) dn.textContent = t('Shipping calculated for') + ' ' + t(country) + t('; change your country at checkout.');
+    const dn = $('#drawer-note'); if (dn) dn.textContent = zoneOf(country).price == null ? t('Outside the EU you receive a price with shipping by email first. Choose your country at checkout.') : t('Shipping calculated for') + ' ' + t(country) + t('; change your country at checkout.');
     const co = $('#checkout-btn'); if (co) co.classList.toggle('disabled', !cart.length);
     body.onclick = (e) => {
       const q = e.target.closest('[data-q]'); if (q) { const [i, d] = q.dataset.q.split(':').map(Number); setQty(i, cart[i].qty + d); }
@@ -193,14 +200,14 @@
   function renderQuote(st, sh, country) {
     const z = zoneOf(country); const why = cart.length ? quoteReason(sh) : null;
     const cd = $('#co-delivery');
-    if (cd) cd.textContent = z.price == null || sh.quote ? t('We state the delivery time in your quote.') : (sh.unknown ? '' : t('Shipping') + ': ' + (ship0(sh, z)) + ' ' + t('per order') + '. ') + (C.holiday && new Date() < HOLIDAY_END ? t('Orders placed now will be delivered on 5 January.') : t('Delivery time') + ': ' + t(C.days[z.id]).toLowerCase() + ' ' + t('after dispatch') + '.');
+    if (cd) cd.textContent = z.price == null || sh.quote ? t('We state the delivery time in your quote.') : (sh.unknown ? '' : t('Shipping') + ': ' + (ship0(sh, z)) + ' ' + t('per order') + '. ') + (C.holiday && new Date() < HOLIDAY_END ? (z.id === 'nl' || z.id === 'be' ? t('Holiday break: delivery on 5 January.') : t('Holiday break: we ship again from 4 January.') + ' ' + t('Delivery time') + ': ' + t(C.days[z.id]).toLowerCase() + ' ' + t('after dispatch') + '.') : t('Delivery time') + ': ' + t(C.days[z.id]).toLowerCase() + ' ' + t('after dispatch') + '.');
     const q = $('#co-quote'); if (!q) return;
     q.hidden = !why; $('#co-pay').hidden = !!why; $('#co-next').hidden = !!why;
     if (!why) return;
-    $('#cq-why').textContent = t({ country: 'Orders outside the EU go by quote, because the carrier price depends on your address.', pallet: 'Three or more roof hatches ship on a pallet, so we work out the shipping cost for your address.', item: 'One product in your cart is not in our online checkout. You order it by email at the price shown here.' }[why]);
+    $('#cq-why').textContent = t({ country: 'Orders outside the EU go by quote, because the carrier price depends on your address.', pallet: 'Three or more roof hatches ship on a pallet, so we work out the shipping cost for your address.', item: 'One product in your cart is not in our online checkout. You order it by email at the price shown here.', stock: 'One product in your cart is temporarily unavailable. We tell you the delivery time by email before you order.' }[why]);
     $('#cq-duties').hidden = z.price != null;
     const f = $('#quote-form'); const other = country === 'Another country';
-    $('#cq-other').hidden = !other; f.elements.other_country.required = other;
+    $('#cq-other').hidden = !other; f.elements.other_country.required = other; f.elements.postcode.required = !other; $('#cq-postcode label').textContent = t(other ? 'Postcode (if you have one)' : 'Postcode');
     f.elements.country.value = country;
     f.elements.order.value = cart.map(l => l.qty + ' x ' + l.title + (l.sub ? ' (' + l.sub + ')' : '') + ' = ' + money(l.price * l.qty)).join('\n');
     f.elements.order_value.value = money(st) + ' ' + t('incl. VAT');
@@ -218,7 +225,7 @@
     const a = e.target.closest('[data-add-sku]'); if (!a) return;
     e.preventDefault();
     const { p, v } = bySku[a.dataset.addSku] || {};
-    if (!p || v.price == null) { location.href = PAGES + 'products/' + a.dataset.product + '.html'; return; }
+    if (!p || v.price == null || v.out) { location.href = PAGES + 'products/' + a.dataset.product + '.html'; return; }
     addLine({ type: 'product', id: p.id, skus: [v.sku], title: p.name, sub: v.label + ' · ' + v.sku, price: v.price, qty: 1, image: imgFor(p, v) });
   });
 
@@ -250,7 +257,8 @@
   if (pdp) {
     const p = byId[pdp.dataset.pdp];
     const optNames = Object.keys(p.variants[0].options || {});
-    let sel = { ...p.variants[0].options };
+    const want0 = new URLSearchParams(location.search).get('sku');  // feed links open the page on the advertised variant
+    let sel = { ...(p.variants.find(v => v.sku === want0) || p.variants[0]).options };
     const cur = () => p.variants.find(v => optNames.every(k => v.options[k] === sel[k])) || p.variants.find(v => v.options[optNames[0]] === sel[optNames[0]]) || p.variants[0];
     function renderOpts() {
       optNames.forEach(k => {
@@ -272,6 +280,7 @@
       const ii = imgIndex(p, v); if (ii != null) { const th = $$('.thumbs button')[ii]; if (th && !th.classList.contains('on')) th.click(); }
       const pn = $('#photo-note'); if (pn) pn.hidden = !(ii == null && optNames.some(k => /colour|kleur/i.test(k) && new Set(p.variants.map(x => x.options[k])).size > 1));
       const ml = $('#motorless-note'); if (ml) ml.hidden = !v.motorless;
+      const out = $('#out-note'); if (out) { out.hidden = !v.out; $('.buy-row').hidden = !!v.out; const sa = $('#sticky-add'); if (sa) sa.hidden = !!v.out; $('#out-link').href = PAGES + 'contact.html?levertijd=' + encodeURIComponent(v.sku); }
       const ss = $('#seller-sku'); if (ss) ss.textContent = t('Article no.') + ' ' + v.sku;
       updateAddons();
     }
@@ -299,13 +308,13 @@
       const pick = i.parentElement.querySelector('.addon-var');
       if (pick && pick.dataset.user === '1' && bySku[pick.value]) return bySku[pick.value];
       const want = cur().options || {};
-      const match = ap.variants.find(v => v.price != null && Object.keys(v.options || {}).every(k => !want[k] || v.options[k] === want[k]) && Object.keys(want).some(k => v.options && v.options[k] === want[k]));
+      const match = ap.variants.find(v => v.price != null && !v.out && Object.keys(v.options || {}).every(k => !want[k] || v.options[k] === want[k]) && Object.keys(want).some(k => v.options && v.options[k] === want[k]));
       return match ? { p: ap, v: match } : bySku[i.dataset.sku];
     }
     function renderPick(row, ap, v) {
       const tiles = row.querySelector('.addon-tiles'); const vars = row.querySelector('.addon-vars'); if (!tiles || !vars) return;
       $$('.tile', tiles).forEach(t => t.classList.toggle('on', t.dataset.pid === ap.id));
-      const priced = ap.variants.filter(x => x.price != null);
+      const priced = ap.variants.filter(x => x.price != null && !x.out);
       const key = ap.id + '|' + v.sku; if (vars.dataset.key === key) return; vars.dataset.key = key;
       vars.innerHTML = priced.length > 1 ? priced.map(x => { const col = (x.options || {}).Colour || (x.options || {}).Kleur; const hasImg = imgIndex(ap, x) != null; return `<button type="button" class="opt vchip${x.sku === v.sku ? ' on' : ''}" data-sku="${x.sku}">${hasImg ? `<img src="${ROOT + imgFor(ap, x)}" alt="">` : col ? `<i class="sw" style="background:${swatch(col)}"></i>` : ''}${x.label} <small>${money(x.price)}</small></button>`; }).join('') : '';
     }
@@ -337,11 +346,11 @@
     const chooseAddon = (row, sku) => { const s = row.querySelector('.addon-var'); const hit = bySku[sku]; if (!s || !hit) return; s.value = sku; s.dataset.user = '1'; const i = row.querySelector('input'); i.dataset.sku = hit.v.sku; i.dataset.product = hit.p.id; i.checked = true; updateAddons(); };
     $$('.addon-var').forEach(s => s.addEventListener('change', () => chooseAddon(s.parentElement, s.value)));
     $$('.addon').forEach(row => row.addEventListener('click', (e) => {
-      const t = e.target.closest('.tile'); if (t) { const tp = byId[t.dataset.pid]; const first = tp && tp.variants.find(x => x.price != null); if (first) chooseAddon(row, first.sku); return; }
+      const t = e.target.closest('.tile'); if (t) { const tp = byId[t.dataset.pid]; const first = tp && tp.variants.find(x => x.price != null && !x.out); if (first) chooseAddon(row, first.sku); return; }
       const ch = e.target.closest('.vchip'); if (ch) chooseAddon(row, ch.dataset.sku);
     }));
     const add = () => {
-      const v = cur(); if (v.price == null) return;
+      const v = cur(); if (v.price == null || v.out) return;
       const q = getQ();
       addLine({ type: 'product', id: p.id, skus: [v.sku], title: p.name, sub: v.label + ' · ' + v.sku, price: v.price, qty: q, image: imgFor(p, v) });
       $$('.addon input:checked').forEach(i => { const { p: ap, v: av } = addonVariant(i); const aq = ap.id === 'control-unit' && p.category === 'roof-hatches' ? Math.ceil(q / 2) : q; addLine({ type: 'product', id: ap.id, skus: [av.sku], title: ap.name, sub: av.label + ' · ' + av.sku, price: av.price, qty: aq, image: imgFor(ap, av) }); i.checked = false; });
@@ -499,6 +508,7 @@
     const ta = $('.contact-grid textarea'); if (!ta) return;
     const q = new URLSearchParams(location.search);
     if (q.get('datasheet')) ta.value = t('Please send me the technical datasheet and drawing for article') + ' ' + q.get('datasheet') + '.';
+    if (bySku[q.get('levertijd')]) { const { p, v } = bySku[q.get('levertijd')]; ta.value = t('Please tell me when this product is available again:') + ' ' + p.name + (v.label !== p.short_name ? ' (' + v.label + ')' : '') + ', ' + v.sku + '.'; }
     if (q.get('product') && byId[q.get('product')]) ta.value = t('Please send me a quote for:') + ' ' + byId[q.get('product')].name + '. ' + t('Vehicle / application:') + ' ';
     if (q.get('quote') && cart.length) {
       const country = getCountry();

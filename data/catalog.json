@@ -137,7 +137,7 @@
       "id": "lighting",
       "name": "Interior LED Lighting",
       "short": "IP67 dome lights with white and blue night mode, 12/24V",
-      "image": "assets/products/92-GC06-foto-scaled.webp"
+      "image": "assets/products/92-PD06-foto-scaled.webp"
     },
     {
       "id": "fans-blowers",
@@ -166,7 +166,7 @@
       ],
       "summary": "The most popular electric roof fan for ambulances, horse trucks, buses and commercial vehicles. 850 m³/h of suction or blowing power under a streamlined cover, available in 12V and 24V, white or black.",
       "description": [
-        "The Le Mans is where style meets raw airflow. A sleek, low-profile cover (only 64 mm above the roof, so it sits happily next to solar panels) hides a motor that moves 850 m³/h in either direction: suck hot, humid or contaminated air out, or blow fresh air in. It is the ventilator that bodybuilders across Europe specify when a vehicle simply has to stay fresh.",
+        "The Le Mans is where style meets raw airflow. A sleek, low-profile cover (only 64 mm above the roof, so it sits happily next to solar panels) hides a motor that moves 850 m³/h in either direction: suck hot, humid or contaminated air out, or blow fresh air in. It suits vans, campers, horse trailers, ambulances and buses.",
         "Choose 12V for vans, campers and passenger vehicles, or 24V for trucks, coaches and buses. Both versions are EMC approved, so they are tested not to interfere with your vehicle electronics. Prefer a passive solution? The motorless version uses the same 230 mm roof cut-out and can be upgraded to electric later.",
         "Finish the installation with a 3-way switch (blow / off / suck), an optional speed controller and one of our interior valves or grilles. Everything fits the same 230 mm opening."
       ],
@@ -177,7 +177,7 @@
         "Low profile: 64 mm above the roof, 385 x 312 mm footprint",
         "Streamlined ABS roof ring with PA6 cover, 1.3 kg",
         "Roof opening 230 mm (245 mm with ring)",
-        "EMC approved motor, test report available",
+        "EMC approved motor",
         "Rain-resistant design, snow filter optional"
       ],
       "specs": {
@@ -1725,9 +1725,9 @@
       ],
       "images": [
         "assets/products/89-4005-new.webp",
-        "assets/products/GC-switch-002-89-4005-NEW.webp"
+        "assets/products/PD-switch-002-89-4005-NEW.webp"
       ],
-      "drawing": "assets/media/GC-switch-002-89-4005-NEW.jpg",
+      "drawing": "assets/media/PD-switch-002-89-4005-NEW.jpg",
       "applications": [
         "commercial-vans",
         "campers",
@@ -1814,6 +1814,7 @@
     },
     {
       "id": "control-unit",
+      "emc_report": true,
       "name": "Roof Hatch Control Unit 30-6000",
       "short_name": "Control Unit",
       "category": "controls",
@@ -2182,6 +2183,7 @@
     },
     {
       "id": "roof-hatch-electric-small",
+      "emc_report": true,
       "name": "Roof Hatch Electric 530 x 530",
       "short_name": "Roof Hatch Electric 530",
       "category": "roof-hatches",
@@ -2248,6 +2250,7 @@
     },
     {
       "id": "roof-hatch-electric-large",
+      "emc_report": true,
       "name": "Roof Hatch Electric 970 x 530 Emergency Exit",
       "short_name": "Roof Hatch Electric 970",
       "category": "roof-hatches",
@@ -2316,6 +2319,7 @@
     },
     {
       "id": "lighting-round",
+      "emc_report": true,
       "name": "Dome LED Light Round Ø 150 mm",
       "short_name": "LED Light Round",
       "category": "lighting",
@@ -2375,11 +2379,11 @@
         }
       ],
       "images": [
-        "assets/products/92-GC01-foto.webp",
-        "assets/products/92-GC02-foto.webp",
+        "assets/products/92-PD01-foto.webp",
+        "assets/products/92-PD02-foto.webp",
         "assets/media/DSC_0841-1-1280x853-1-1.webp"
       ],
-      "drawing": "assets/products/92-GC01-tekening-scaled.webp",
+      "drawing": "assets/products/92-PD01-tekening-scaled.webp",
       "applications": [
         "horse-trailers",
         "ambulance-emergency",
@@ -2405,6 +2409,7 @@
     },
     {
       "id": "lighting-rectangle",
+      "emc_report": true,
       "name": "Dome LED Light Rectangle 350 x 140 mm",
       "short_name": "LED Light Rectangle",
       "category": "lighting",
@@ -2465,11 +2470,11 @@
         }
       ],
       "images": [
-        "assets/products/92-GC06-foto-scaled.webp",
-        "assets/products/92-GC05-foto-1-scaled.webp",
+        "assets/products/92-PD06-foto-scaled.webp",
+        "assets/products/92-PD05-foto-1-scaled.webp",
         "assets/media/Jozef-scaled.jpg"
       ],
-      "drawing": "assets/products/92-GC05-tekening-scaled.webp",
+      "drawing": "assets/products/92-PD05-tekening-scaled.webp",
       "applications": [
         "buses-coaches",
         "ambulance-emergency",
@@ -2651,6 +2656,7 @@
     },
     {
       "id": "ceilingflow",
+      "brand": "Ceilingflow",
       "name": "Ceilingflow Ceiling Fan",
       "short_name": "Ceilingflow",
       "category": "indoor-climate",
@@ -2735,6 +2741,7 @@
     },
     {
       "id": "ceilingflow-frame",
+      "brand": "Ceilingflow",
       "name": "Ceilingflow Frame for Solid Ceilings",
       "short_name": "Ceilingflow Frame",
       "category": "indoor-climate",
@@ -2839,9 +2846,9 @@
         }
       ],
       "images": [
-        "assets/products/GC125-3.webp"
+        "assets/products/PD125-3.webp"
       ],
-      "drawing": "assets/products/Technical-drawing-GC-125-Correct.webp",
+      "drawing": "assets/products/Technical-drawing-PD-125-Correct.webp",
       "applications": [],
       "accessories": [
         "ceilingflow",
@@ -2899,9 +2906,9 @@
         }
       ],
       "images": [
-        "assets/products/GC600-grijs-2.webp"
+        "assets/products/PD600-grijs-2.webp"
       ],
-      "drawing": "assets/products/Technical-drawing-GC-600-correct.webp",
+      "drawing": "assets/products/Technical-drawing-PD-600-correct.webp",
       "applications": [],
       "accessories": [
         "ceilingflow",

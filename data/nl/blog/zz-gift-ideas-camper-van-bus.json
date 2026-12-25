@@ -42,7 +42,8 @@
   },
   {
    "h2": "Op tijd bestellen",
-   "html": "<p>Bestellingen worden verzonden vanuit Nederland. Levertijden en retourneren staan op <a href='shipping-returns.html'>verzending en retour</a>. Koop je voor Sinterklaas (5 december) of kerst? Bestel dan in november, zodat er tijd is om te ruilen als de spanning toch anders blijkt.</p>"
+   "html": "<p>Bestellingen worden verzonden vanuit Nederland. Levertijden en retourneren staan op <a href='shipping-returns.html'>verzending en retour</a>. Koop je voor Sinterklaas (5 december) of kerst? Bestel dan in november, zodat er tijd is om te ruilen als de spanning toch anders blijkt.</p>",
+   "id": "christmas"
   }
  ],
  "faq": [

@@ -4,7 +4,7 @@
   "meta_title": "Quiet Roof Fan for a Van: Noise in dB(A)",
   "meta": "How loud is a 12V roof fan while you sleep? Compare 32, 52 and 65 dB(A) fans, see how speed control lowers noise and pick the quietest setup for your van.",
   "excerpt": "Roof fan noise ranges from a whisper to a hairdryer depending on the model and the speed. This guide compares real dB(A) figures and shows how to set up a van that stays quiet at night.",
-  "answer": "A 12V roof fan is 32 to 65 dB(A) at full speed: the Winglet 32 dB(A), the <a href=\"products/le-mans.html\">Le Mans</a> 52 dB(A) and the Le Mans LL 65 dB(A). A speed controller makes any of them quieter at night. Pegasus Depot ships the Le Mans in 12V and 24V from stock in the Netherlands, from € 66.55 incl. VAT.",
+  "answer": "A 12V roof fan is 32 to 65 dB(A) at full speed: the Winglet 32 dB(A), the <a href=\"products/le-mans.html\">Le Mans</a> 52 dB(A) and the Le Mans LL 65 dB(A). A speed controller makes any of them quieter at night. Pegasus Depot ships the Le Mans in 12V and 24V from stock in the Netherlands, for € 127.05 incl. VAT.",
   "date": "2026-12-11",
   "keywords": [
     "quiet roof fan for van",
@@ -23,7 +23,7 @@
     },
     {
       "h2": "Noise comparison table",
-      "html": "<p>The table below puts the noise rating next to the airflow, because a quiet fan that moves too little air will not keep a van dry overnight.</p><table><tr><th>Fan</th><th>Noise</th><th>Airflow</th><th>Power</th><th>Price incl. VAT</th></tr><tr><td>Winglet</td><td>32 dB(A)</td><td>65 m³/h</td><td>3 W</td><td>€ 89.00 to € 102.85</td></tr><tr><td>Le Mans</td><td>52 dB(A)</td><td>850 m³/h</td><td>80 W</td><td>€ 66.55 to € 127.05</td></tr><tr><td>Round</td><td>52 dB(A)</td><td>850 m³/h</td><td>80 W</td><td>€ 72.60 to € 127.05</td></tr><tr><td>Le Mans LL</td><td>65 dB(A)</td><td>515 m³/h (12V)</td><td>34 W</td><td>€ 187.55 to € 199.65</td></tr></table><p>The Le Mans LL trades noise for efficiency: it uses 34 W instead of 80 W, which matters on a small battery, but it is the loudest of the four at full speed.</p>"
+      "html": "<p>The table below puts the noise rating next to the airflow, because a quiet fan that moves too little air will not keep a van dry overnight.</p><table><tr><th>Fan</th><th>Noise</th><th>Airflow</th><th>Power</th><th>Price incl. VAT</th></tr><tr><td>Winglet</td><td>32 dB(A)</td><td>65 m³/h</td><td>3 W</td><td>€ 102.85 (€ 89.00 without motor)</td></tr><tr><td>Le Mans</td><td>52 dB(A)</td><td>850 m³/h</td><td>80 W</td><td>€ 127.05 (€ 66.55 without motor)</td></tr><tr><td>Round</td><td>52 dB(A)</td><td>850 m³/h</td><td>80 W</td><td>€ 127.05 (€ 72.60 without motor)</td></tr><tr><td>Le Mans LL</td><td>65 dB(A)</td><td>515 m³/h (12V)</td><td>34 W</td><td>€ 187.55 to € 199.65</td></tr></table><p>The Le Mans LL trades noise for efficiency: it uses 34 W instead of 80 W, which matters on a small battery, but it is the loudest of the four at full speed.</p>"
     },
     {
       "h2": "What do the dB(A) numbers mean in practice?",
@@ -35,7 +35,7 @@
     },
     {
       "h2": "Worked example: a quiet night setup for a two-person van",
-      "html": "<p>A two-person panel van with a bed under the rear roof needs steady extraction at night and strong airflow after cooking. One way to cover both:</p><ol><li>Fit a Le Mans 12V over the kitchen area, away from the bed, for 850 m³/h when you need it.</li><li>Wire it through the Speedcontrol so you can run it slowly overnight instead of switching it off.</li><li>Add a Winglet at 32 dB(A) above the bed if you want a near-silent extra outlet, drawing only 3 W.</li><li>Make sure fresh air can come in low down, otherwise the fan works harder and louder for the same result.</li></ol><p>Parts cost in this example: Le Mans from € 66.55, Speedcontrol € 90.75 and Winglet from € 89.00, so from € 246.30 incl. VAT before shipping (€ 9.50 per order within the Netherlands).</p>"
+      "html": "<p>A two-person panel van with a bed under the rear roof needs steady extraction at night and strong airflow after cooking. One way to cover both:</p><ol><li>Fit a Le Mans 12V over the kitchen area, away from the bed, for 850 m³/h when you need it.</li><li>Wire it through the Speedcontrol so you can run it slowly overnight instead of switching it off.</li><li>Add a Winglet at 32 dB(A) above the bed if you want a near-silent extra outlet, drawing only 3 W.</li><li>Make sure fresh air can come in low down, otherwise the fan works harder and louder for the same result.</li></ol><p>Parts cost in this example: Le Mans € 127.05, Speedcontrol € 90.75 and Winglet € 102.85, together € 320.65 incl. VAT before shipping (€ 9.50 per order within the Netherlands).</p>"
     },
     {
       "h2": "Other ways to reduce roof fan noise",

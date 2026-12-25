@@ -594,7 +594,7 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 .card--post .thumb img{width:100%;height:100%;object-fit:cover}
 .card--post h3{font-family:var(--serif);font-size:24px;margin:8px 0 8px;font-weight:500}
 .card--post .cat{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);font-weight:700}
-@media(max-width:900px){.post-grid{grid-template-columns:1fr}.post-aside{position:static}}
+@media(max-width:900px){.post-grid{grid-template-columns:minmax(0,1fr)}.post-aside{position:static}}
 
 /* ex / incl VAT price display */
 .pr{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px}
@@ -657,3 +657,10 @@ h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.01em}
 #co-pay{display:grid;gap:14px}#co-pay>*{margin:0!important}
 @media(max-width:1040px){.hdr-actions{justify-self:end}}
 @media(min-width:1041px){.announce{font-size:11px;letter-spacing:.03em}}
+
+/* 25 dec 2026: wide tables scroll inside the guide, narrow screens, unavailable variants, model form */
+.post{min-width:0}
+.checkout>*{min-width:0}.checkout select,.checkout input{min-width:0;max-width:100%}
+.out-note{border:1px solid var(--line);border-left:3px solid var(--gold-deep);border-radius:12px;padding:14px 16px;margin:16px 0;background:#fff}.out-note p{margin:0 0 12px;font-size:14.5px;line-height:1.6}
+.model-form p{margin:0 0 14px;line-height:1.6}.model-form p:last-child{margin:0}
+@media(max-width:360px){.ship-table th,.ship-table td{padding:8px 5px;font-size:12px}.ship-table th{width:auto}}
