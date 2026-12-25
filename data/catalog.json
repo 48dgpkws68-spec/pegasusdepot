@@ -2054,7 +2054,7 @@
       "category": "controls",
       "tagline": "Controls one or two electric roof hatches",
       "badges": [
-        "EMC approved"
+        "EMC tested"
       ],
       "summary": "The 24V control panel for our electric roof hatches. Opens and closes the front and rear of one or two hatches, shows dome position on green LEDs, auto-closes when the ignition goes off, and still allows ventilation when parked.",
       "description": [
@@ -2542,7 +2542,7 @@
       "badges": [
         "Electric 24V",
         "ECE 43R glass",
-        "EMC approved"
+        "EMC tested"
       ],
       "summary": "Glass roof hatch for an opening of 530 x 530 mm in roofs of 30 to 70 mm thick. Electric, 24V, front and rear open separately. Works with control unit 30-6000, sold separately.",
       "description": [
