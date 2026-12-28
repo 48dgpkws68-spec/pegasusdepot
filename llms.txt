@@ -127,8 +127,9 @@ Alle 35 producten met de prijs uit de productfeed. Prijzen excl. btw staan op el
 
 
 <!-- blogmotor:start -->
-## Guides (44, Dutch versions under /nl/blog/)
+## Guides (45, Dutch versions under /nl/blog/)
 
+- [Spring Roof Vent and Hatch Check Before the Camping Season](https://pegasusdepot.com/blog/spring-roof-vent-and-hatch-check-before-the-camping-season.html): A spring roof vent check takes about an hour: inspect the sealant and foam under the base, run the fan in both directions, test the switch, open and close every hatch and look for cracks in cover or glass. Pegasus Depot ships the Le Mans fan from € 66.55 and Super Seal foam for € 30.25 from stock in the Netherlands.
 - [Roof Fan or Air Conditioning in a Van: Cost and Power Compared](https://pegasusdepot.com/blog/roof-fan-or-air-conditioning-in-a-van-cost-and-power-compared.html): A roof fan is enough in most vans unless you need the interior below outside temperature. The Le Mans moves 850 m³/h at 80 W, about 6 A at 12V, and the Winglet uses only 3 W. Pegasus Depot ships both from stock in the Netherlands, see the Le Mans page for the current price.
 - [Brushless vs Brushed Roof Fans for Vans and Buses](https://pegasusdepot.com/blog/brushless-vs-brushed-roof-fans-for-vans-and-buses.html): Choose a brushless roof fan when battery runtime matters most: the Le Mans LL draws 34 W against 80 W for the brushed Le Mans. Choose brushed when you need maximum airflow (850 m³/h) or blowing in as well as extracting. Pegasus Depot ships both in 12V and 24V from stock in the Netherlands.
 - [Winter Restoration Checklist: Parts to Order Before Spring for a Classic Bus or Horsebox](https://pegasusdepot.com/blog/winter-restoration-checklist-parts-to-order-for-a-classic-bus-or-horsebox.html): Order the parts that are tied to an existing hole or voltage first: roof vents, roof hatches and switches. Measure each roof cut-out, the roof thickness and the system voltage before you order. Pegasus Depot ships vents, hatches, valves and lights from stock in the Netherlands, from €9.68 for a snow filter.
