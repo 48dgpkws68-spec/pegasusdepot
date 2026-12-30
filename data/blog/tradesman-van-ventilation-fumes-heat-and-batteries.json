@@ -1,0 +1,67 @@
+{
+ "slug": "tradesman-van-ventilation-fumes-heat-and-batteries",
+ "title": "Tradesman Van Ventilation: Fumes, Heat and Batteries",
+ "meta_title": "Tradesman Van Ventilation: Fumes, Heat, Batteries",
+ "meta": "How to ventilate a tradesman van: wind-driven extractor for driving, 12V roof fan for parked work and a low inlet, with real airflow and amp figures.",
+ "excerpt": "A service van full of solvents, chargers and hot tools needs air moving out of it, also when it is parked. This guide combines a wind-driven extractor, a powered roof fan and a low inlet into one working setup.",
+ "answer": "A tradesman van needs one continuous extractor high in the roof plus a low inlet, and a powered fan for parked work. A Turbo II moves about 245 m³/h at 100 km/h without power; a <a href=\"products/le-mans.html\">Le Mans</a> moves 850 m³/h at about 6 A on 12V. Pegasus Depot ships both from stock in the Netherlands.",
+ "date": "2026-12-30",
+ "keywords": [
+  "tradesman van ventilation",
+  "workshop van ventilation",
+  "van roof vent for fumes",
+  "ventilate van with battery charger",
+  "service van roof fan",
+  "wind driven van roof vent"
+ ],
+ "vehicle": "commercial-vans",
+ "read_min": 7,
+ "sections": [
+  {
+   "h2": "What does a tradesman van need to ventilate?",
+   "html": "<p>A tradesman van needs to get rid of three things: solvent and adhesive fumes, heat from tools and the sun, and the gases and warmth that come off batteries on charge. All three build up fastest when the van is closed and parked, which is exactly when nobody is driving air through it.</p><ul><li><strong>Fumes</strong> from paint, sealant, PU foam, thinners and fuel cans sitting in racking.</li><li><strong>Heat</strong> from a steel roof in summer, from compressors, inverters and from tools that were just used.</li><li><strong>Battery charging</strong> of tool packs, a leisure battery or a lithium power station, which all give off heat and in the case of lead acid batteries also gas.</li></ul><p>The practical answer is always the same pattern: extract high, let fresh air in low, and keep something running when the engine is off. Check the rules for your vehicle type and for the products you carry, such as storage of gas bottles or flammable liquids.</p>"
+  },
+  {
+   "h2": "Why combine a wind-driven extractor with a powered fan?",
+   "html": "<p>A wind-driven extractor works for free every kilometre you drive, while a powered fan does the work when the van stands still. Together they cover the whole working day without leaving the battery flat.</p><p>The <a href=\"products/turbo-ii.html\">Turbo II</a> spins on two ball bearings and extracts about 245 m³/h at 100 km/h through a Ø 128 mm roof cut-out. It needs no wiring at all and comes with an interior grille and shutter. For a smaller van or a second extract point the <a href=\"products/turbo-iii.html\">Turbo III</a> needs only a Ø 80 mm cut-out and moves about 120 m³/h at 100 km/h.</p><p>A powered fan such as the <a href=\"products/le-mans.html\">Le Mans</a> pushes 850 m³/h at 80 W, roughly 6 A on 12V, and is reversible so it can blow fresh air in on a hot site as well. If the fan has to run for hours on a battery, the brushless <a href=\"products/le-mans-ll.html\">Le Mans LL</a> uses 34 W for 515 m³/h on 12V or 565 m³/h on 24V.</p>"
+  },
+  {
+   "h2": "How many air changes does a typical load area get?",
+   "html": "<p>A medium van load area of about 3.4 x 1.7 x 1.4 metres holds roughly 8 m³ of air, so even modest extractors change that air many times per hour. The table uses the rated airflow from the product sheets; real flow is lower once you add grilles, racking and an inlet that is too small.</p><table><tr><th>Product</th><th>Power</th><th>Rated airflow</th><th>Air changes per hour in 8 m³</th><th>Price incl. VAT</th></tr><tr><td>Turbo III</td><td>None (wind)</td><td>approx. 120 m³/h at 100 km/h</td><td>about 15</td><td>€ 96.80</td></tr><tr><td>Turbo II</td><td>None (wind)</td><td>approx. 245 m³/h at 100 km/h</td><td>about 30</td><td>€ 108.90</td></tr><tr><td>Exhaust Ventilator (venturi)</td><td>None</td><td>Depends on speed</td><td>Only while driving</td><td>€ 66.55</td></tr><tr><td>Le Mans LL 12V</td><td>34 W</td><td>515 m³/h</td><td>about 64</td><td>€ 187.55 to € 199.65</td></tr><tr><td>Le Mans 12V</td><td>80 W</td><td>850 m³/h</td><td>about 106</td><td>€ 66.55 to € 127.05</td></tr></table><p>Business buyers see the ex VAT price on each product page; the Turbo II is € 90.00 ex VAT and the Le Mans starts at € 55.00 ex VAT. Treat the air change figures as a ceiling, not a promise: they show which product has headroom, not the flow at your bench.</p>"
+  },
+  {
+   "h2": "Worked example: an electrician's van with a charging shelf",
+   "html": "<p>An electrician's van that charges tool packs all day needs extraction near the charging shelf, a low inlet at the opposite end and a fan that can run while parked. Here is a setup we would fit and what it costs on the battery.</p><ol><li><strong>Turbo II above the rear racking</strong> (€ 108.90) for continuous extraction while driving, Ø 128 mm cut-out.</li><li><strong>Le Mans LL 12V above the charging shelf</strong> (€ 187.55 and up) on a <a href=\"products/switch-fan.html\">Fan Switch 89-4008</a> (€ 14.52) for parked work.</li><li><strong>Floor Ventilator Ø 129 mm</strong> near the bulkhead (€ 60.50) as the fresh air inlet, so the fans pull air across the whole load area.</li></ol><p>Battery maths: 34 W on 12V is about 2.8 A. Two hours of extraction during a lunch stop and a site visit uses about 5.7 Ah. The standard Le Mans at about 6 A would use about 12 Ah for the same two hours, so the brushless version is the better choice when the van often stands with the engine off. Add a <a href=\"products/speedcontrol.html\">Speedcontrol 30-3004</a> (€ 90.75) if you want to run the fan slower and quieter.</p>"
+  },
+  {
+   "h2": "Where should the inlet and outlet go?",
+   "html": "<p>The outlet goes high above the source of fumes or heat and the inlet goes low at the far end of the load area. Warm air and most solvent vapour from hot work rise, while the inlet makes sure the fan is not simply fighting a sealed box.</p><ul><li>Fit the extractor above the charging shelf, the spray or glue area, or the compressor, not above the cab.</li><li>Keep at least one van length between inlet and outlet where you can, so the air sweeps the floor and the racking.</li><li>A roof fan without an inlet moves only a fraction of its rated flow; a <a href=\"products/floor-ventilator-80.html\">Floor Ventilator Ø 80 mm</a> (€ 54.45) or Ø 129 mm solves that cheaply.</li><li>Heavy vapours can sit low, so do not stack open solvent tins next to a floor inlet.</li></ul><p>Our <a href=\"blog/van-conversion-ventilation-checklist-before-you-cut-the-roof.html\">checklist before you cut the roof</a> covers roof ribs, sealing and cut-out sizes in more detail.</p>"
+  },
+  {
+   "h2": "Which product fits which kind of van?",
+   "html": "<p>The right mix depends on how long the van stands still and how much heat or vapour it produces. Use this decision rule as a starting point.</p><ul><li><strong>Mostly driving, light fumes</strong>: one Turbo II or Turbo III plus a floor inlet. No wiring, low cost.</li><li><strong>Parked at sites for hours, chargers on board</strong>: a Turbo for driving plus a Le Mans LL on its own switch.</li><li><strong>Hot work, compressors or summer heat</strong>: a Le Mans, reversible to blow fresh air in when you work inside, with a <a href=\"products/v12-valve.html\">V12 Interior Ventilation Valve</a> to close it off.</li><li><strong>Fleet with mixed 12V and 24V vehicles</strong>: every powered fan here comes in both voltages; see <a href=\"vehicles/commercial-vans.html\">ventilation for commercial vans</a> and the <a href=\"trade.html\">trade account</a>.</li></ul>"
+  },
+  {
+   "h2": "How do you keep the system working in a dusty van?",
+   "html": "<p>Dust from drilling and sanding is the main reason extractors slow down, so clean grilles and check the fan blades every few months. A Turbo that turns slowly in a strong wind usually has a dirty bearing area or a blocked grille.</p><p>Check the roof seals once a year and after any roof rack work, and keep the inlet clear of boxes and cable drums. Our guide to <a href=\"blog/maintenance-of-vehicle-ventilation-cleaning-and-troubleshooting.html\">cleaning and troubleshooting vehicle ventilation</a> lists the common faults. Delivery from stock in the Netherlands costs € 9.50 per order in the Netherlands and € 18.50 to Belgium:</p>{{shipping_table}}"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I need ventilation in a van where I charge batteries?",
+   "a": "Yes, charging gives off heat and lead acid batteries also give off gas, so a closed van should always have an extractor and an inlet. A brushless Le Mans LL uses about 2.8 A on 12V and can run during charging. Check the charger and battery manual and the rules for your vehicle type."
+  },
+  {
+   "q": "Does a wind-driven roof vent work when the van is parked?",
+   "a": "Only a little, because it relies on wind and driving speed. The Turbo II is rated at about 245 m³/h at 100 km/h, so for parked work you add a powered fan."
+  },
+  {
+   "q": "How big is the roof hole for a Turbo II?",
+   "a": "The Turbo II needs a Ø 128 mm cut-out and fits roofs from 1 to 21 mm thick. The compact Turbo III needs Ø 80 mm."
+  },
+  {
+   "q": "Can a 12V roof fan blow fresh air into the van as well?",
+   "a": "The Le Mans and the Round are reversible and can suck or blow. The Le Mans LL is extraction only."
+  }
+ ]
+}

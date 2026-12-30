@@ -1,0 +1,67 @@
+{
+ "slug": "ventilatie-werkbus-dampen-warmte-en-accus",
+ "title": "Ventilatie in een werkbus: dampen, warmte en accu's",
+ "meta_title": "Ventilatie werkbus: dampen, warmte en accu's",
+ "meta": "Zo ventileer je een werkbus of servicebus: windgedreven afzuiger tijdens het rijden, 12V dakventilator als je stilstaat en een lage inlaat, met echte cijfers.",
+ "excerpt": "Een servicebus vol oplosmiddelen, laders en warm gereedschap moet lucht afvoeren, ook als hij stilstaat. Deze gids combineert een windgedreven afzuiger, een elektrische dakventilator en een lage inlaat tot één werkende opstelling.",
+ "answer": "Een werkbus heeft één continue afzuiger hoog in het dak nodig plus een lage inlaat, met een elektrische ventilator voor werk als je stilstaat. Een Turbo II verplaatst zonder stroom ongeveer 245 m³/h bij 100 km/h; een <a href=\"products/le-mans.html\">Le Mans</a> verplaatst 850 m³/h bij ongeveer 6 A op 12V. Pegasus Depot levert beide uit voorraad in Nederland.",
+ "date": "2026-12-30",
+ "keywords": [
+  "ventilatie werkbus",
+  "ventilatie bestelbus",
+  "dakventilator bedrijfsbus",
+  "afzuiging servicebus",
+  "accu laden in bus ventilatie",
+  "windgedreven dakventilator"
+ ],
+ "vehicle": "commercial-vans",
+ "read_min": 7,
+ "sections": [
+  {
+   "h2": "Wat moet je ventileren in een werkbus?",
+   "html": "<p>Een werkbus moet drie dingen kwijt: dampen van oplosmiddelen en lijm, warmte van gereedschap en zon, plus de gassen en warmte die vrijkomen bij het laden van accu's. Alle drie stapelen zich het snelst op als de bus dicht en geparkeerd staat, precies wanneer er geen rijwind door gaat.</p><ul><li><strong>Dampen</strong> van verf, kit, PU-schuim, verdunner en jerrycans in de stelling.</li><li><strong>Warmte</strong> van een stalen dak in de zomer, van compressoren, omvormers en net gebruikt gereedschap.</li><li><strong>Accu's laden</strong>: gereedschapsaccu's, een huishoudaccu of een lithium powerstation geven warmte af, loodzuuraccu's ook gas.</li></ul><p>Het praktische antwoord is steeds hetzelfde patroon: hoog afzuigen, laag verse lucht binnenlaten en iets laten draaien als de motor uit staat. Controleer de regels voor jouw voertuigtype en voor wat je vervoert, zoals gasflessen of brandbare vloeistoffen.</p>"
+  },
+  {
+   "h2": "Waarom een windgedreven afzuiger combineren met een elektrische ventilator?",
+   "html": "<p>Een windgedreven afzuiger werkt gratis bij elke kilometer die je rijdt, terwijl een elektrische ventilator het werk doet als de bus stilstaat. Samen dekken ze de hele werkdag zonder dat je accu leeg raakt.</p><p>De <a href=\"products/turbo-ii.html\">Turbo II</a> draait op twee kogellagers en zuigt ongeveer 245 m³/h af bij 100 km/h via een dakgat van Ø 128 mm. Hij heeft geen bedrading nodig en wordt geleverd met binnenrooster en afsluiter. Voor een kleinere bus of een tweede afzuigpunt heeft de <a href=\"products/turbo-iii.html\">Turbo III</a> maar Ø 80 mm nodig voor ongeveer 120 m³/h bij 100 km/h.</p><p>Een elektrische dakventilator zoals de <a href=\"products/le-mans.html\">Le Mans</a> verplaatst 850 m³/h bij 80 W, ongeveer 6 A op 12V. Hij is omkeerbaar, dus op een warme bouwplaats kan hij ook verse lucht inblazen. Moet de ventilator urenlang op de accu draaien, dan gebruikt de borstelloze <a href=\"products/le-mans-ll.html\">Le Mans LL</a> 34 W voor 515 m³/h op 12V of 565 m³/h op 24V.</p>"
+  },
+  {
+   "h2": "Hoe vaak wordt de lucht in een laadruimte ververst?",
+   "html": "<p>Een middelgrote laadruimte van ongeveer 3,4 x 1,7 x 1,4 meter bevat zo'n 8 m³ lucht, dus zelfs bescheiden afzuigers verversen die lucht vele keren per uur. De tabel gebruikt het opgegeven luchtdebiet uit de productbladen; in de praktijk is het lager door roosters, stellingen of een te kleine inlaat.</p><table><tr><th>Product</th><th>Vermogen</th><th>Opgegeven debiet</th><th>Luchtwisselingen per uur in 8 m³</th><th>Prijs incl. btw</th></tr><tr><td>Turbo III</td><td>Geen (wind)</td><td>ca. 120 m³/h bij 100 km/h</td><td>ongeveer 15</td><td>€ 96,80</td></tr><tr><td>Turbo II</td><td>Geen (wind)</td><td>ca. 245 m³/h bij 100 km/h</td><td>ongeveer 30</td><td>€ 108,90</td></tr><tr><td>Exhaust Ventilator (venturi)</td><td>Geen</td><td>Afhankelijk van snelheid</td><td>Alleen tijdens het rijden</td><td>€ 66,55</td></tr><tr><td>Le Mans LL 12V</td><td>34 W</td><td>515 m³/h</td><td>ongeveer 64</td><td>€ 187,55 tot € 199,65</td></tr><tr><td>Le Mans 12V</td><td>80 W</td><td>850 m³/h</td><td>ongeveer 106</td><td>€ 66,55 tot € 127,05</td></tr></table><p>Zakelijke kopers zien op elke productpagina de prijs excl. btw; de Turbo II kost € 90,00 excl. btw en de Le Mans begint bij € 55,00 excl. btw. Zie de luchtwisselingen als bovengrens, niet als belofte: ze laten zien welk product ruimte over heeft, niet het debiet bij jouw werkbank.</p>"
+  },
+  {
+   "h2": "Rekenvoorbeeld: bus van een elektricien met laadplank",
+   "html": "<p>Een elektriciensbus die de hele dag gereedschapsaccu's laadt, heeft afzuiging bij de laadplank nodig, een lage inlaat aan de andere kant en een ventilator die draait als je stilstaat. Dit is een opstelling die wij zouden monteren, met het verbruik op de accu.</p><ol><li><strong>Turbo II boven de achterste stelling</strong> (€ 108,90) voor continue afzuiging tijdens het rijden, dakgat Ø 128 mm.</li><li><strong>Le Mans LL 12V boven de laadplank</strong> (vanaf € 187,55) op een <a href=\"products/switch-fan.html\">ventilatorschakelaar 89-4008</a> (€ 14,52) voor werk als je stilstaat.</li><li><strong>Vloerventilator Ø 129 mm</strong> bij het schot (€ 60,50) als inlaat voor verse lucht, zodat de ventilatoren lucht door de hele laadruimte trekken.</li></ol><p>Accurekening: 34 W op 12V is ongeveer 2,8 A. Twee uur afzuigen tijdens een lunchpauze en een klus kost ongeveer 5,7 Ah. De gewone Le Mans gebruikt bij ongeveer 6 A zo'n 12 Ah in dezelfde twee uur, dus de borstelloze versie is de betere keus als de bus vaak met de motor uit staat. Neem er een <a href=\"products/speedcontrol.html\">Speedcontrol 30-3004</a> (€ 90,75) bij als je de ventilator langzamer en stiller wilt laten draaien.</p>"
+  },
+  {
+   "h2": "Waar komen de inlaat en de uitlaat?",
+   "html": "<p>De uitlaat komt hoog boven de bron van dampen of warmte en de inlaat laag aan het andere eind van de laadruimte. Warme lucht en de meeste dampen van warm werk stijgen op, terwijl de inlaat zorgt dat de ventilator niet tegen een dichte doos vecht.</p><ul><li>Monteer de afzuiger boven de laadplank, de lijm- of spuithoek of de compressor, niet boven de cabine.</li><li>Houd waar het kan een buslengte tussen inlaat en uitlaat, zodat de lucht over de vloer en de stellingen strijkt.</li><li>Een dakventilator zonder inlaat haalt maar een fractie van zijn debiet; een <a href=\"products/floor-ventilator-80.html\">vloerventilator Ø 80 mm</a> (€ 54,45) of Ø 129 mm lost dat goedkoop op.</li><li>Zware dampen kunnen laag blijven hangen, dus zet geen open blikken oplosmiddel naast een vloerinlaat.</li></ul><p>Onze <a href=\"blog/camperbouw-ventilatie-checklist-voordat-je-het-dak-zaagt.html\">checklist voordat je het dak inzaagt</a> behandelt dakribben, afdichting en gatmaten uitgebreider.</p>"
+  },
+  {
+   "h2": "Welk product past bij welke bus?",
+   "html": "<p>De juiste combinatie hangt af van hoe lang de bus stilstaat en hoeveel warmte of damp er ontstaat. Gebruik deze beslisregel als vertrekpunt.</p><ul><li><strong>Vooral rijden, weinig dampen</strong>: één Turbo II of Turbo III plus een vloerinlaat. Geen bedrading, lage kosten.</li><li><strong>Uren op de bouwplaats, laders aan boord</strong>: een Turbo voor het rijden plus een Le Mans LL op een eigen schakelaar.</li><li><strong>Warm werk, compressoren of zomerhitte</strong>: een Le Mans die omkeerbaar is om verse lucht in te blazen als je binnen werkt, met een <a href=\"products/v12-valve.html\">V12 binnenventiel</a> om hem af te sluiten.</li><li><strong>Wagenpark met 12V- en 24V-voertuigen</strong>: elke elektrische ventilator hier bestaat in beide spanningen; zie <a href=\"vehicles/commercial-vans.html\">ventilatie voor bedrijfswagens</a> en het <a href=\"trade.html\">zakelijke account</a>.</li></ul>"
+  },
+  {
+   "h2": "Hoe houd je het systeem werkend in een stoffige bus?",
+   "html": "<p>Stof van boren en schuren is de belangrijkste reden dat afzuigers trager worden, dus maak de roosters schoon en controleer de schoepen om de paar maanden. Een Turbo die bij harde wind langzaam draait, heeft meestal vuil rond de lagers of een verstopt rooster.</p><p>Controleer de dakafdichting één keer per jaar en na werk aan een imperiaal. Houd de inlaat vrij van dozen en kabelhaspels. Onze gids over <a href=\"blog/onderhoud-voertuigventilatie-schoonmaken-en-storingen-oplossen.html\">schoonmaken en storingen van voertuigventilatie</a> noemt de bekende problemen. Verzending uit voorraad in Nederland kost € 9,50 per bestelling in Nederland en € 18,50 naar België:</p>{{shipping_table}}"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Heb ik ventilatie nodig in een bus waar ik accu's laad?",
+   "a": "Ja, laden geeft warmte af en loodzuuraccu's geven ook gas af, dus een dichte bus hoort altijd een afzuiger en een inlaat te hebben. Een borstelloze Le Mans LL gebruikt ongeveer 2,8 A op 12V en kan tijdens het laden draaien. Kijk in de handleiding van lader en accu en controleer de regels voor jouw voertuigtype."
+  },
+  {
+   "q": "Werkt een windgedreven dakventilator als de bus stilstaat?",
+   "a": "Maar een beetje, want hij draait op wind en rijsnelheid. De Turbo II haalt ongeveer 245 m³/h bij 100 km/h, dus voor werk tijdens stilstand voeg je een elektrische ventilator toe."
+  },
+  {
+   "q": "Hoe groot is het dakgat voor een Turbo II?",
+   "a": "De Turbo II heeft een dakgat van Ø 128 mm nodig en past op daken van 1 tot 21 mm dik. De compacte Turbo III heeft Ø 80 mm nodig."
+  },
+  {
+   "q": "Kan een 12V dakventilator ook verse lucht inblazen?",
+   "a": "De Le Mans en de Round zijn omkeerbaar en kunnen zuigen of blazen. De Le Mans LL zuigt alleen af."
+  }
+ ]
+}

@@ -127,8 +127,9 @@ Alle 35 producten met de prijs uit de productfeed. Prijzen excl. btw staan op el
 
 
 <!-- blogmotor:start -->
-## Guides (46, Dutch versions under /nl/blog/)
+## Guides (47, Dutch versions under /nl/blog/)
 
+- [Tradesman Van Ventilation: Fumes, Heat and Batteries](https://pegasusdepot.com/blog/tradesman-van-ventilation-fumes-heat-and-batteries.html): A tradesman van needs one continuous extractor high in the roof plus a low inlet, and a powered fan for parked work. A Turbo II moves about 245 m³/h at 100 km/h without power; a Le Mans moves 850 m³/h at about 6 A on 12V. Pegasus Depot ships both from stock in the Netherlands.
 - [Campervan Upgrades Before Spring 2027: Roof Vent, Hatch and Lighting First](https://pegasusdepot.com/blog/campervan-upgrades-before-spring-2027.html): The first campervan upgrade before spring is a powered roof fan: a Le Mans moves 850 m³/h from €66.55 incl. VAT. Add a roof hatch for light and a low-power LED ceiling light next. Pegasus Depot ships these from stock in the Netherlands, in 12V and 24V.
 - [Spring Roof Vent and Hatch Check Before the Camping Season](https://pegasusdepot.com/blog/spring-roof-vent-and-hatch-check-before-the-camping-season.html): A spring roof vent check takes about an hour: inspect the sealant and foam under the base, run the fan in both directions, test the switch, open and close every hatch and look for cracks in cover or glass. Pegasus Depot ships the Le Mans fan from € 66.55 and Super Seal foam for € 30.25 from stock in the Netherlands.
 - [Roof Fan or Air Conditioning in a Van: Cost and Power Compared](https://pegasusdepot.com/blog/roof-fan-or-air-conditioning-in-a-van-cost-and-power-compared.html): A roof fan is enough in most vans unless you need the interior below outside temperature. The Le Mans moves 850 m³/h at 80 W, about 6 A at 12V, and the Winglet uses only 3 W. Pegasus Depot ships both from stock in the Netherlands, see the Le Mans page for the current price.
