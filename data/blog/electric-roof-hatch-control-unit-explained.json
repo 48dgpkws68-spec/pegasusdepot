@@ -1,0 +1,70 @@
+{
+  "slug": "electric-roof-hatch-control-unit-explained",
+  "title": "Electric Roof Hatch Control Unit Explained: One Unit, Two Hatches",
+  "meta_title": "Electric Roof Hatch Control Unit Explained",
+  "meta": "What the 30-6000 control unit does for an electric roof hatch, why one unit runs two hatches, 24V wiring basics and real prices for bus and ambulance builds.",
+  "excerpt": "Every electric roof hatch we sell needs the 30-6000 control unit. Here is what it does, how many you need and what a complete bus or ambulance set costs.",
+  "answer": "An electric roof hatch needs a control unit to drive its motor: the 30-6000 opens the front or rear side separately, shows the position on green LEDs and closes the hatch when the ignition goes off. One unit runs one or two hatches. Pegasus Depot ships the <a href=\"products/control-unit.html\">30-6000 control unit</a> from stock in the Netherlands for € 211.75 incl. VAT.",
+  "date": "2027-01-01",
+  "keywords": [
+    "electric roof hatch control unit",
+    "roof hatch controller 24v",
+    "bus roof hatch control",
+    "30-6000 control unit",
+    "electric roof hatch wiring"
+  ],
+  "vehicle": "buses-coaches",
+  "read_min": 7,
+  "sections": [
+    {
+      "h2": "What does a roof hatch control unit do?",
+      "html": "<p>A roof hatch control unit sits between the driver's buttons and the hatch motor and tells the motor what to do. The <a href=\"products/control-unit.html\">30-6000 control unit</a> lets you open the front side or the rear side of the glass independently, shows the position of each hatch on green LEDs and closes the hatch when the ignition is switched off.</p><p>Without a control unit the motor in an electric hatch has nothing to manage it. The unit handles the direction of travel, the end positions and the automatic close, so the driver only has to press a button. The orange LEDs light the buttons, so they are easy to find on a dark dashboard.</p>"
+    },
+    {
+      "h2": "Which hatches need the 30-6000?",
+      "html": "<p>Both electric glass roof hatches in our range need the 30-6000 control unit, and the unit is sold separately. The manual hatches do not need it at all.</p><table><tr><th>Hatch</th><th>Roof opening</th><th>Operation</th><th>Control unit</th><th>Price incl. VAT</th></tr><tr><td><a href=\"products/roof-hatch-electric-small.html\">Electric 530 x 530</a></td><td>530 x 530 mm</td><td>Electric 24V</td><td>Required</td><td>€ 623.15</td></tr><tr><td><a href=\"products/roof-hatch-electric-large.html\">Electric 970 x 530</a></td><td>970 x 530 mm</td><td>Electric 24V</td><td>Required</td><td>€ 659.45</td></tr><tr><td><a href=\"products/roof-hatch-manual-small.html\">Manual 530 x 530</a></td><td>530 x 530 mm</td><td>By hand</td><td>Not needed</td><td>€ 320.65</td></tr><tr><td><a href=\"products/roof-hatch-manual-large.html\">Manual 970 x 530</a></td><td>970 x 530 mm</td><td>By hand</td><td>Not needed</td><td>€ 356.95</td></tr></table><p>All four hatches fit roofs of 30 to 70 mm thick and use dark ECE 43R glass. The glass comes up about 44 mm at the front, the rear or both; it does not swing fully open.</p>"
+    },
+    {
+      "h2": "How many control units do you need?",
+      "html": "<p>One 30-6000 control unit runs one or two electric roof hatches. A coach with a hatch at the front and one at the rear of the saloon therefore needs one unit, not two.</p><p>Use this rule when you order:</p><ul><li>1 electric hatch: 1 control unit.</li><li>2 electric hatches: 1 control unit.</li><li>3 or 4 electric hatches: 2 control units, each running a pair.</li></ul><p>On a build with more than two hatches, tell us the layout through the <a href=\"contact.html\">contact page</a> and we confirm how the units are split before you order.</p>"
+    },
+    {
+      "h2": "Worked example: what a complete set costs",
+      "html": "<p>A complete electric set costs the hatch price plus one control unit per pair of hatches. Three typical builds, with prices incl. 21% VAT:</p><table><tr><th>Build</th><th>Parts</th><th>Incl. VAT</th><th>Ex VAT</th></tr><tr><td>Ambulance, one small hatch</td><td>1 x electric 530 x 530 + 1 x 30-6000</td><td>€ 834.90</td><td>€ 690.00</td></tr><tr><td>Coach, two large hatches</td><td>2 x electric 970 x 530 + 1 x 30-6000</td><td>€ 1,530.65</td><td>€ 1,265.00</td></tr><tr><td>Coach, two large manual hatches</td><td>2 x manual 970 x 530</td><td>€ 713.90</td><td>€ 590.00</td></tr></table><p>The second control unit you would otherwise buy for a two-hatch coach is € 211.75 you keep. Shipping in the Netherlands is € 9.50 per order plus the € 29 oversize surcharge for roof hatches; see <a href=\"shipping-returns.html\">shipping and returns</a> for other countries. Bodybuilders and fleets can order at ex-VAT prices through a <a href=\"trade.html\">trade account</a>.</p>"
+    },
+    {
+      "h2": "Does the control unit work on 12V?",
+      "html": "<p>The 30-6000 is a 24V control unit, and the electric hatches run on 24V as well. That matches most buses, coaches and heavier ambulances, which use a 24V system.</p><p>On a 12V vehicle the unit can run via a converter, which we supply on request. Check which voltage your vehicle uses before you order; the guide <a href=\"blog/12v-or-24v-which-voltage-does-your-vehicle-use.html\">12V or 24V: which voltage does your vehicle use</a> shows how to tell. If the vehicle is 12V and the hatches sit within reach, a manual hatch is often the simpler choice.</p>"
+    },
+    {
+      "h2": "Where to mount the unit and the buttons",
+      "html": "<p>Mount the control unit in a dry place close to the dashboard, where the driver can see the LEDs and reach the buttons without leaving the seat. The housing measures 96 x 49 x 28 mm, small enough for a dashboard panel or a spot beside the other switches.</p><p>Practical points from installations:</p><ol><li>Plan the cable route from the dashboard to each hatch before the headlining goes in.</li><li>Take the supply from a fused 24V circuit and connect the ignition signal, so the automatic close works.</li><li>Label the front and rear hatch cables at both ends.</li><li>Test open, ventilation position and close on each hatch before you fit the trim.</li></ol><p>Follow the wiring diagram supplied with the unit for the connections themselves.</p>"
+    },
+    {
+      "h2": "What to check when a hatch does not respond",
+      "html": "<p>When an electric hatch does not move, start with the supply and the wiring before you suspect the motor or the control unit. Most faults after a new installation come from a loose connector, a blown fuse or a missing ignition signal.</p><p>Work through the checks in this order:</p><ol><li>Measure the voltage at the control unit with the ignition on. It should read the vehicle's 24V supply.</li><li>Check the fuse on the supply circuit and replace it with the same rating.</li><li>Look at the green LEDs. If they show a position, the unit has power and the fault is more likely on the hatch side.</li><li>Check the connectors between the unit and the hatch for corrosion or a cable that worked loose during trim fitting.</li><li>Swap the front and rear hatch cables at the unit. If the fault moves with the cable, the problem is in that hatch or its wiring.</li></ol><p>Still stuck? Send us the hatch type, the voltage you measured and what the LEDs show through the <a href=\"contact.html\">contact page</a>. A replacement 30-6000 ships from stock, so one spare unit in the workshop keeps a fleet on the road.</p>"
+    },
+    {
+      "h2": "Why the automatic close matters",
+      "html": "<p>The automatic close shuts the hatch when the ignition is switched off, so a parked bus or ambulance is never left with the roof open. Rain, theft and a cold saloon in the morning are the usual results of a forgotten hatch.</p><p>For operators with several drivers the feature removes one item from the end-of-shift checklist. It is also a reason to choose electric over manual on a full-size coach, where the hatches are far from the cab and hard to check from the driver's seat. More on that choice in the <a href=\"blog/roof-hatch-buying-guide-manual-vs-electric-emergency-exit.html\">roof hatch buying guide</a> and on the <a href=\"vehicles/buses-coaches.html\">buses and coaches page</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need a control unit for an electric roof hatch?",
+      "a": "Yes. Both electric glass roof hatches we sell need the 30-6000 control unit, which is sold separately. Manual hatches do not need a control unit."
+    },
+    {
+      "q": "Can one control unit run two roof hatches?",
+      "a": "Yes. One 30-6000 controls one or two electric roof hatches, so a coach with two hatches needs one unit. For three or four hatches you need two units."
+    },
+    {
+      "q": "Does the 30-6000 work on 12 volts?",
+      "a": "The unit is built for 24V systems. On a 12V vehicle it can run via a converter, which is available on request."
+    },
+    {
+      "q": "What does the control unit cost?",
+      "a": "The 30-6000 control unit costs 211.75 euros incl. VAT, or 175 euros ex VAT, and ships from stock in the Netherlands."
+    }
+  ]
+}
